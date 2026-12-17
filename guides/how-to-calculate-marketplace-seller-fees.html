@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Calculate Total Marketplace Seller Fees and the Effective Fee Rate: Two Worked Examples | Preflight Lab</title>
+<meta name="description" content="Percentage, fixed and other fees on one sale added up to total seller fees, the amount left and the effective fee rate. Two worked examples from the free Marketplace Fee Calculator.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:1rem}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:650;width:58%}td{font-variant-numeric:tabular-nums;font-weight:700}caption{text-align:left;font-weight:700;padding:4px 0}
+li{margin:4px 0}code{overflow-wrap:anywhere}.cta{font-size:1.1rem;font-weight:700}
+a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}small{color:var(--muted)}.wide th,.wide td{width:auto;overflow-wrap:normal}</style>
+<link rel="canonical" href="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-marketplace-seller-fees.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Preflight Lab">
+<meta property="og:title" content="How to Calculate Total Marketplace Seller Fees and the Effective Fee Rate: Two Worked Examples | Preflight Lab">
+<meta property="og:description" content="Percentage, fixed and other fees on one sale added up to total seller fees, the amount left and the effective fee rate. Two worked examples from the free Marketplace Fee Calculator.">
+<meta property="og:url" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-marketplace-seller-fees.html">
+<meta property="og:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preflight Lab: Free quick-check calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate Total Marketplace Seller Fees and the Effective Fee Rate: Two Worked Examples | Preflight Lab">
+<meta name="twitter:description" content="Percentage, fixed and other fees on one sale added up to total seller fees, the amount left and the effective fee rate. Two worked examples from the free Marketplace Fee Calculator.">
+<meta name="twitter:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to calculate total marketplace seller fees and the effective fee rate","description":"Percentage, fixed and other fees on one sale added up to total seller fees, the amount left and the effective fee rate. Two worked examples from the free Marketplace Fee Calculator.","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-marketplace-seller-fees.html","mainEntityOfPage":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-marketplace-seller-fees.html","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Preflight Lab"},"about":{"@type":"WebApplication","name":"Marketplace Fee Calculator","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/marketplace-fee-calculator.html"},"isPartOf":{"@type":"WebSite","@id":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/#website","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/"}}</script>
+</head>
+<body><main>
+<p><a href="../index.html#guides">← All free calculators and guides</a></p>
+<p class="badge">Worked-example guide · free · no tracking</p>
+<h1>How to calculate total marketplace seller fees and the effective fee rate</h1>
+<p class="lede">One sale can carry a percentage fee, a fixed fee and other fees. Adding them up and dividing by the amount gives a single effective rate. This guide shows how the free Marketplace Fee Calculator does it, using fictional fees you replace with your own.</p>
+<p>Every number in the examples below was produced by running the calculator’s own code with the inputs shown. The starting numbers are the calculator’s fictional example, not averages, typical figures or recommendations.</p>
+<section class="panel"><h2>The formula in words</h2>
+<ul><li><strong>Percentage fee</strong> = amount the fee is charged on × your percentage ÷ 100</li><li><strong>Total fees</strong> = percentage fee + fixed fee + other fees</li><li><strong>Left after these fees</strong> = amount − total fees (negative if the fees are more than the amount)</li><li><strong>Effective fee rate</strong> = total fees ÷ amount × 100</li></ul>
+<p>The calculator holds no marketplace’s rates. What a marketplace charges its percentage on, and the rates themselves, differ by marketplace and category; copy them from your own seller account.</p></section>
+<section class="panel"><h2>Example 1: the calculator’s starting numbers</h2>
+<p>These fees are made up and are not any marketplace’s current fees.</p>
+<table><caption>Inputs</caption><tbody><tr><th scope="row">Amount the percentage fee is charged on</th><td data-ex="start" data-in="base">40</td></tr><tr><th scope="row">Your percentage fee (%)</th><td data-ex="start" data-in="pct">12</td></tr><tr><th scope="row">Fixed fee per sale</th><td data-ex="start" data-in="fixed">0.30</td></tr><tr><th scope="row">Other fees on this sale</th><td data-ex="start" data-in="other">0.20</td></tr></tbody></table>
+<table><caption>What the calculator shows</caption><tbody><tr><th scope="row">Percentage fee</th><td data-ex="start" data-k="Percentage fee">4.80</td></tr><tr><th scope="row">Total fees</th><td data-ex="start" data-k="Total fees">5.30</td></tr><tr><th scope="row">Left after these fees</th><td data-ex="start" data-k="Left after these fees">34.70</td></tr><tr><th scope="row">Effective fee rate</th><td data-ex="start" data-k="Effective fee rate">13.25%</td></tr></tbody></table>
+<p>The percentage fee is <span data-ex="start" data-k="Percentage fee">4.80</span>; with the fixed and other fees the total is <span data-ex="start" data-k="Total fees">5.30</span>, leaving <span data-ex="start" data-k="Left after these fees">34.70</span>. Because the fixed fees come on top, the effective rate (<span data-ex="start" data-k="Effective fee rate">13.25%</span>) is higher than the <span data-ex="start" data-in="pct">12</span>% percentage.</p></section>
+<section class="panel"><h2>Example 2: a higher percentage fee</h2>
+<p>Your percentage fee changes from <span data-ex="start" data-in="pct">12</span>% to <span data-ex="second" data-in="pct">15</span>%. Everything else stays at the starting numbers.</p>
+<table><caption>What the calculator shows</caption><tbody><tr><th scope="row">Percentage fee</th><td data-ex="second" data-k="Percentage fee">6.00</td></tr><tr><th scope="row">Total fees</th><td data-ex="second" data-k="Total fees">6.50</td></tr><tr><th scope="row">Left after these fees</th><td data-ex="second" data-k="Left after these fees">33.50</td></tr><tr><th scope="row">Effective fee rate</th><td data-ex="second" data-k="Effective fee rate">16.25%</td></tr></tbody></table>
+<p>The percentage fee rises to <span data-ex="second" data-k="Percentage fee">6.00</span> and total fees to <span data-ex="second" data-k="Total fees">6.50</span>, leaving <span data-ex="second" data-k="Left after these fees">33.50</span>. The effective rate becomes <span data-ex="second" data-k="Effective fee rate">16.25%</span>.</p></section>
+<section class="panel"><h2>Rounding and edge cases to watch</h2>
+<ul><li><strong>Blank “other fees” counts as 0, blank fixed fee does not.</strong> With other fees blank the starting example’s total fees are <span data-ex="edge-blank-other" data-k="Total fees">5.10</span>; a blank fixed fee stops the calculation until you enter a number (0 if none).</li><li><strong>Amount of 0.</strong> The effective rate is shown as <span data-ex="edge-zero-amount" data-k="Effective fee rate">—</span>, and with fixed and other fees still charged, what is left is <span data-ex="edge-zero-amount" data-k="Left after these fees">-0.50</span>.</li><li><strong>Percentage limits.</strong> Your percentage must be from 0 to 100; no field can be negative.</li><li><strong>Rounding.</strong> Amounts and the effective rate are shown to 2 decimal places.</li><li><strong>Not profit, not payout.</strong> “Left after these fees” is before product cost, shipping, ads and returns, and is not the payout you will receive.</li>
+<li>Figures here are copied as the calculator shows them in a browser set to English (United States). The page formats numbers with your browser’s own language settings, so separators can look different on your screen; the calculation is the same.</li></ul></section>
+<section class="panel"><h2>Try it with your own numbers</h2>
+<p class="cta"><a href="../marketplace-fee-calculator.html">Open the free Marketplace Fee Calculator</a></p>
+<p>It runs in your browser, has no account or tracking code, and does not send your entries anywhere.</p>
+<p>Related published tool: <strong>Marketplace Seller Fee &amp; Listing Auditor</strong> — a fuller paid tool for the same kind of job. See the product page for exactly what it covers:<br><a href="https://preflightlab.gumroad.com/l/vjvpwd">https://preflightlab.gumroad.com/l/vjvpwd</a></p></section>
+<footer><p>Estimates from the numbers you enter only. Not a guarantee of profit or payout, and not tax, accounting, legal, or financial advice. Not affiliated with or endorsed by any marketplace. Built with AI assistance; the example figures were produced by running the calculator’s own code.</p></footer>
+</main></body></html>

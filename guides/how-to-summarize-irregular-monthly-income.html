@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Find the Median and Average of Irregular Monthly Income: Two Worked Examples | Preflight Lab</title>
+<meta name="description" content="Lowest, median, average and highest month of irregular income, and why a blank month and a 0 month differ. Two worked examples from the free Irregular Income Calculator.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:1rem}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:650;width:58%}td{font-variant-numeric:tabular-nums;font-weight:700}caption{text-align:left;font-weight:700;padding:4px 0}
+li{margin:4px 0}code{overflow-wrap:anywhere}.cta{font-size:1.1rem;font-weight:700}
+a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}small{color:var(--muted)}.wide th,.wide td{width:auto;overflow-wrap:normal}</style>
+<link rel="canonical" href="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-summarize-irregular-monthly-income.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Preflight Lab">
+<meta property="og:title" content="How to Find the Median and Average of Irregular Monthly Income: Two Worked Examples | Preflight Lab">
+<meta property="og:description" content="Lowest, median, average and highest month of irregular income, and why a blank month and a 0 month differ. Two worked examples from the free Irregular Income Calculator.">
+<meta property="og:url" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-summarize-irregular-monthly-income.html">
+<meta property="og:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preflight Lab: Free quick-check calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Find the Median and Average of Irregular Monthly Income: Two Worked Examples | Preflight Lab">
+<meta name="twitter:description" content="Lowest, median, average and highest month of irregular income, and why a blank month and a 0 month differ. Two worked examples from the free Irregular Income Calculator.">
+<meta name="twitter:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to summarise irregular monthly income: median, average and gap","description":"Lowest, median, average and highest month of irregular income, and why a blank month and a 0 month differ. Two worked examples from the free Irregular Income Calculator.","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-summarize-irregular-monthly-income.html","mainEntityOfPage":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-summarize-irregular-monthly-income.html","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Preflight Lab"},"about":{"@type":"WebApplication","name":"Irregular Income Calculator","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/irregular-income-calculator.html"},"isPartOf":{"@type":"WebSite","@id":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/#website","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/"}}</script>
+</head>
+<body><main>
+<p><a href="../index.html#guides">← All free calculators and guides</a></p>
+<p class="badge">Worked-example guide · free · no tracking</p>
+<h1>How to summarise irregular monthly income: median, average and gap</h1>
+<p class="lede">When every month pays differently, the average alone hides a lot. This guide shows how the free Irregular Income Calculator works out the lowest, median, average and highest month and the gap between them, and why leaving a month blank is not the same as entering 0.</p>
+<p>Every number in the examples below was produced by running the calculator’s own code with the inputs shown. The starting numbers are the calculator’s fictional example, not averages, typical figures or recommendations.</p>
+<section class="panel"><h2>The formula in words</h2>
+<ul><li><strong>Months counted</strong> = months with a number entered. Blank months are skipped; a 0 counts as a real month.</li><li><strong>Lowest / Highest month</strong> = the smallest / largest month entered</li><li><strong>Median month</strong> = the middle month after sorting from low to high. With an even number of months, the average of the two middle months.</li><li><strong>Average month</strong> = total of the months entered ÷ months counted</li><li><strong>Gap</strong> = highest month − lowest month</li></ul>
+</section>
+<section class="panel"><h2>Example 1: the calculator’s starting numbers</h2>
+
+<table><caption>Inputs</caption><tbody><tr><th scope="row">Month 1</th><td data-ex="start" data-in="m1">4200</td></tr><tr><th scope="row">Month 2</th><td data-ex="start" data-in="m2">1800</td></tr><tr><th scope="row">Month 3</th><td data-ex="start" data-in="m3">3100</td></tr><tr><th scope="row">Month 4</th><td data-ex="start" data-in="m4">0</td></tr><tr><th scope="row">Month 5</th><td data-ex="start" data-in="m5">5600</td></tr><tr><th scope="row">Month 6</th><td data-ex="start" data-in="m6">2400</td></tr></tbody></table>
+<table><caption>What the calculator shows</caption><tbody><tr><th scope="row">Months counted</th><td data-ex="start" data-k="Months counted">6</td></tr><tr><th scope="row">Lowest month</th><td data-ex="start" data-k="Lowest month">0.00</td></tr><tr><th scope="row">Median month</th><td data-ex="start" data-k="Median month">2,750.00</td></tr><tr><th scope="row">Average month</th><td data-ex="start" data-k="Average month">2,850.00</td></tr><tr><th scope="row">Highest month</th><td data-ex="start" data-k="Highest month">5,600.00</td></tr><tr><th scope="row">Gap, highest − lowest</th><td data-ex="start" data-k="Gap, highest − lowest">5,600.00</td></tr></tbody></table>
+<p>All <span data-ex="start" data-k="Months counted">6</span> months count, including the month with <span data-ex="start" data-in="m4">0</span>. Sorted, the two middle months average to a median of <span data-ex="start" data-k="Median month">2,750.00</span>; the average is <span data-ex="start" data-k="Average month">2,850.00</span>; and the months span from <span data-ex="start" data-k="Lowest month">0.00</span> to <span data-ex="start" data-k="Highest month">5,600.00</span>.</p></section>
+<section class="panel"><h2>Example 2: a blank month instead of 0</h2>
+<p>Month 4 changes from <span data-ex="start" data-in="m4">0</span> to blank. Everything else stays at the starting numbers.</p>
+<table><caption>What the calculator shows</caption><tbody><tr><th scope="row">Months counted</th><td data-ex="second" data-k="Months counted">5</td></tr><tr><th scope="row">Lowest month</th><td data-ex="second" data-k="Lowest month">1,800.00</td></tr><tr><th scope="row">Median month</th><td data-ex="second" data-k="Median month">3,100.00</td></tr><tr><th scope="row">Average month</th><td data-ex="second" data-k="Average month">3,420.00</td></tr><tr><th scope="row">Highest month</th><td data-ex="second" data-k="Highest month">5,600.00</td></tr><tr><th scope="row">Gap, highest − lowest</th><td data-ex="second" data-k="Gap, highest − lowest">3,800.00</td></tr></tbody></table>
+<p>A blank month is left out, so only <span data-ex="second" data-k="Months counted">5</span> months count. The lowest month becomes <span data-ex="second" data-k="Lowest month">1,800.00</span>, the median <span data-ex="second" data-k="Median month">3,100.00</span>, the average <span data-ex="second" data-k="Average month">3,420.00</span> and the gap <span data-ex="second" data-k="Gap, highest − lowest">3,800.00</span>. Leave a month blank only if you really do not want it counted; enter 0 for a month in which nothing came in.</p></section>
+<section class="panel"><h2>Rounding and edge cases to watch</h2>
+<ul><li><strong>Blank and 0 are different.</strong> Example 2 shows how much one blank month changes every figure.</li><li><strong>The order of months does not matter.</strong> The months are sorted before the median is taken.</li><li><strong>Even number of months.</strong> The median is the average of the two middle months, so it may not equal any month you entered.</li><li><strong>Negative months are not accepted.</strong> Enter 0 for a month with no income.</li><li><strong>Up to six months</strong>, and at least one must be filled in.</li><li><strong>Rounding.</strong> Results are shown to 2 decimal places.</li><li><strong>Past entries only.</strong> This is a summary of what you typed in, not a budget, a forecast or a suggested amount to live on.</li>
+<li>Figures here are copied as the calculator shows them in a browser set to English (United States). The page formats numbers with your browser’s own language settings, so separators can look different on your screen; the calculation is the same.</li></ul></section>
+<section class="panel"><h2>Try it with your own numbers</h2>
+<p class="cta"><a href="../irregular-income-calculator.html">Open the free Irregular Income Calculator</a></p>
+<p>It runs in your browser, has no account or tracking code, and does not send your entries anywhere.</p>
+<p>Related published tool: <strong>Irregular Income Budget Planner</strong> — a fuller paid tool for the same kind of job. See the product page for exactly what it covers:<br><a href="https://preflightlab.gumroad.com/l/orxjey">https://preflightlab.gumroad.com/l/orxjey</a></p></section>
+<footer><p>This is a summary of past numbers you entered, not a forecast. It does not provide tax, legal, or financial advice. Built with AI assistance; the example figures were produced by running the calculator’s own code.</p></footer>
+</main></body></html>

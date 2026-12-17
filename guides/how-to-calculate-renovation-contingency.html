@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Calculate a Renovation Contingency and Total Budget: Two Worked Examples | Preflight Lab</title>
+<meta name="description" content="Contingency amount and total budget from your own contingency percentage, and a cost forecast read against both. Two worked examples from the free Renovation Contingency Calculator.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:1rem}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:650;width:58%}td{font-variant-numeric:tabular-nums;font-weight:700}caption{text-align:left;font-weight:700;padding:4px 0}
+li{margin:4px 0}code{overflow-wrap:anywhere}.cta{font-size:1.1rem;font-weight:700}
+a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}small{color:var(--muted)}.wide th,.wide td{width:auto;overflow-wrap:normal}</style>
+<link rel="canonical" href="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-renovation-contingency.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Preflight Lab">
+<meta property="og:title" content="How to Calculate a Renovation Contingency and Total Budget: Two Worked Examples | Preflight Lab">
+<meta property="og:description" content="Contingency amount and total budget from your own contingency percentage, and a cost forecast read against both. Two worked examples from the free Renovation Contingency Calculator.">
+<meta property="og:url" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-renovation-contingency.html">
+<meta property="og:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preflight Lab: Free quick-check calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate a Renovation Contingency and Total Budget: Two Worked Examples | Preflight Lab">
+<meta name="twitter:description" content="Contingency amount and total budget from your own contingency percentage, and a cost forecast read against both. Two worked examples from the free Renovation Contingency Calculator.">
+<meta name="twitter:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to calculate a renovation contingency and total budget","description":"Contingency amount and total budget from your own contingency percentage, and a cost forecast read against both. Two worked examples from the free Renovation Contingency Calculator.","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-renovation-contingency.html","mainEntityOfPage":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-renovation-contingency.html","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Preflight Lab"},"about":{"@type":"WebApplication","name":"Renovation Contingency Calculator","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/renovation-contingency-calculator.html"},"isPartOf":{"@type":"WebSite","@id":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/#website","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/"}}</script>
+</head>
+<body><main>
+<p><a href="../index.html#guides">← All free calculators and guides</a></p>
+<p class="badge">Worked-example guide · free · no tracking</p>
+<h1>How to calculate a renovation contingency and total budget</h1>
+<p class="lede">A contingency is a percentage you choose on top of the base budget. Once you have a current cost forecast, the question is whether it is still inside the base budget, using the contingency, or past the total. This guide shows how the free Renovation Contingency Calculator answers that.</p>
+<p>Every number in the examples below was produced by running the calculator’s own code with the inputs shown. The starting numbers are the calculator’s fictional example, not averages, typical figures or recommendations.</p>
+<section class="panel"><h2>The formula in words</h2>
+<ul><li><strong>Contingency amount</strong> = base budget × contingency % ÷ 100</li><li><strong>Total budget</strong> = base budget + contingency amount</li><li><strong>Over base budget</strong> (only with a forecast) = forecast − base budget, shown as 0 when the forecast is at or under the base budget</li><li><strong>Left to total budget</strong> (only with a forecast) = total budget − forecast; a forecast past the total is shown as an amount “over”</li><li><strong>Status</strong>: OVER TOTAL BUDGET if the forecast is more than the total budget; AT TOTAL BUDGET if it equals the total exactly; WITHIN BASE BUDGET if it is at or under the base budget; otherwise USING CONTINGENCY.</li></ul>
+</section>
+<section class="panel"><h2>Example 1: the calculator’s starting numbers</h2>
+<p>The <span data-ex="start" data-in="pct">10</span>% here is the calculator’s example, not advice on what rate to use.</p>
+<table><caption>Inputs</caption><tbody><tr><th scope="row">Base budget</th><td data-ex="start" data-in="base">40000</td></tr><tr><th scope="row">Contingency (%)</th><td data-ex="start" data-in="pct">10</td></tr><tr><th scope="row">Current forecast total cost</th><td data-ex="start" data-in="forecast">42500</td></tr></tbody></table>
+<table><caption>What the calculator shows</caption><tbody><tr><th scope="row">Contingency amount</th><td data-ex="start" data-k="Contingency amount">4,000.00</td></tr><tr><th scope="row">Total budget (base + contingency)</th><td data-ex="start" data-k="Total budget (base + contingency)">44,000.00</td></tr><tr><th scope="row">Status</th><td data-ex="start" data-k="Status">USING CONTINGENCY</td></tr><tr><th scope="row">Over base budget</th><td data-ex="start" data-k="Over base budget">2,500.00</td></tr><tr><th scope="row">Left to total budget</th><td data-ex="start" data-k="Left to total budget">1,500.00</td></tr></tbody></table>
+<p>The contingency is <span data-ex="start" data-k="Contingency amount">4,000.00</span>, so the total budget is <span data-ex="start" data-k="Total budget (base + contingency)">44,000.00</span>. The forecast is <span data-ex="start" data-k="Over base budget">2,500.00</span> over the base budget and leaves <span data-ex="start" data-k="Left to total budget">1,500.00</span> to the total: <span data-ex="start" data-k="Status">USING CONTINGENCY</span>.</p></section>
+<section class="panel"><h2>Example 2: a forecast that uses the whole contingency</h2>
+<p>Current forecast total cost changes from <span data-ex="start" data-in="forecast">42500</span> to <span data-ex="second" data-in="forecast">44000</span>. Everything else stays at the starting numbers.</p>
+<table><caption>What the calculator shows</caption><tbody><tr><th scope="row">Contingency amount</th><td data-ex="second" data-k="Contingency amount">4,000.00</td></tr><tr><th scope="row">Total budget (base + contingency)</th><td data-ex="second" data-k="Total budget (base + contingency)">44,000.00</td></tr><tr><th scope="row">Status</th><td data-ex="second" data-k="Status">AT TOTAL BUDGET</td></tr><tr><th scope="row">Over base budget</th><td data-ex="second" data-k="Over base budget">4,000.00</td></tr><tr><th scope="row">Left to total budget</th><td data-ex="second" data-k="Left to total budget">0.00</td></tr></tbody></table>
+<p>The forecast now equals the total budget exactly. Over base budget is <span data-ex="second" data-k="Over base budget">4,000.00</span>, left to total budget is <span data-ex="second" data-k="Left to total budget">0.00</span>, and the status is <span data-ex="second" data-k="Status">AT TOTAL BUDGET</span>: nothing left, but not over.</p></section>
+<section class="panel"><h2>Rounding and edge cases to watch</h2>
+<ul><li><strong>No forecast, no status.</strong> With the forecast blank, the calculator shows only the contingency amount (<span data-ex="edge-no-forecast" data-k="Contingency amount">4,000.00</span>) and total budget (<span data-ex="edge-no-forecast" data-k="Total budget (base + contingency)">44,000.00</span>).</li><li><strong>0% contingency.</strong> The total budget equals the base budget, so a forecast equal to the base budget shows as AT TOTAL BUDGET.</li><li><strong>Exactly at the total is not over.</strong> A tiny tolerance only absorbs decimal rounding inside the computer.</li><li><strong>“Over base budget” never goes negative.</strong> It shows 0 when the forecast is at or under the base budget.</li><li><strong>Limits.</strong> The base budget must be greater than 0; the contingency % and forecast cannot be negative.</li><li><strong>Rounding.</strong> Amounts are shown to 2 decimal places.</li><li><strong>No recommended rate.</strong> The page does not suggest a contingency percentage or typical renovation costs; the forecast is a number you supply.</li>
+<li>Figures here are copied as the calculator shows them in a browser set to English (United States). The page formats numbers with your browser’s own language settings, so separators can look different on your screen; the calculation is the same.</li></ul></section>
+<section class="panel"><h2>Try it with your own numbers</h2>
+<p class="cta"><a href="../renovation-contingency-calculator.html">Open the free Renovation Contingency Calculator</a></p>
+<p>It runs in your browser, has no account or tracking code, and does not send your entries anywhere.</p>
+<p>Related published tool: <strong>Renovation Change-Order &amp; Contingency Auditor</strong> — a fuller paid tool for the same kind of job. See the product page for exactly what it covers:<br><a href="https://preflightlab.gumroad.com/l/ocadwy">https://preflightlab.gumroad.com/l/ocadwy</a></p></section>
+<footer><p>For planning and estimation only. Results depend entirely on the numbers you enter. This page is not a quote or valuation and does not provide construction, tax, legal, accounting, or financial advice. Built with AI assistance; the example figures were produced by running the calculator’s own code.</p></footer>
+</main></body></html>

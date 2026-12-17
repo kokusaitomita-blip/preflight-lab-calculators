@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Calculate Freelance Weekly Capacity With Holds: Two Worked Examples | Preflight Lab</title>
+<meta name="description" content="Hours left in one week after confirmed work and if every hold confirms, and when a week is open, full, tight or overbooked. Two worked examples from the free Freelance Capacity Calculator.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:1rem}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:650;width:58%}td{font-variant-numeric:tabular-nums;font-weight:700}caption{text-align:left;font-weight:700;padding:4px 0}
+li{margin:4px 0}code{overflow-wrap:anywhere}.cta{font-size:1.1rem;font-weight:700}
+a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}small{color:var(--muted)}.wide th,.wide td{width:auto;overflow-wrap:normal}</style>
+<link rel="canonical" href="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-freelance-weekly-capacity.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Preflight Lab">
+<meta property="og:title" content="How to Calculate Freelance Weekly Capacity With Holds: Two Worked Examples | Preflight Lab">
+<meta property="og:description" content="Hours left in one week after confirmed work and if every hold confirms, and when a week is open, full, tight or overbooked. Two worked examples from the free Freelance Capacity Calculator.">
+<meta property="og:url" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-freelance-weekly-capacity.html">
+<meta property="og:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preflight Lab: Free quick-check calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate Freelance Weekly Capacity With Holds: Two Worked Examples | Preflight Lab">
+<meta name="twitter:description" content="Hours left in one week after confirmed work and if every hold confirms, and when a week is open, full, tight or overbooked. Two worked examples from the free Freelance Capacity Calculator.">
+<meta name="twitter:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to calculate freelance weekly capacity with holds","description":"Hours left in one week after confirmed work and if every hold confirms, and when a week is open, full, tight or overbooked. Two worked examples from the free Freelance Capacity Calculator.","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-freelance-weekly-capacity.html","mainEntityOfPage":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-freelance-weekly-capacity.html","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Preflight Lab"},"about":{"@type":"WebApplication","name":"Freelance Capacity Calculator","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/freelance-capacity-calculator.html"},"isPartOf":{"@type":"WebSite","@id":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/#website","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/"}}</script>
+</head>
+<body><main>
+<p><a href="../index.html#guides">← All free calculators and guides</a></p>
+<p class="badge">Worked-example guide · free · no tracking</p>
+<h1>How to calculate freelance weekly capacity with holds</h1>
+<p class="lede">A week can look half empty and still be oversold once pencilled holds turn into yeses. This guide shows how the free Freelance Capacity Calculator compares confirmed work and holds with the hours you can work, and how it labels the week.</p>
+<p>Every number in the examples below was produced by running the calculator’s own code with the inputs shown. The starting numbers are the calculator’s fictional example, not averages, typical figures or recommendations.</p>
+<section class="panel"><h2>The formula in words</h2>
+<ul><li><strong>Hours left after confirmed work</strong> = hours you can work − confirmed hours</li><li><strong>Hours left if every hold confirms</strong> = hours you can work − confirmed hours − hold hours</li><li><strong>Load now</strong> = confirmed hours ÷ hours you can work × 100</li><li><strong>Load if every hold confirms</strong> = (confirmed + hold hours) ÷ hours you can work × 100</li><li><strong>Status</strong>: OVERBOOKED if confirmed hours alone are more than the hours you can work; otherwise TIGHT IF HOLDS CONFIRM if confirmed + holds are more; FULL IF HOLDS CONFIRM if they are exactly equal; OPEN if they are less. With no holds and confirmed hours exactly at the limit, the status is FULL.</li></ul>
+</section>
+<section class="panel"><h2>Example 1: the calculator’s starting numbers</h2>
+
+<table><caption>Inputs</caption><tbody><tr><th scope="row">Hours you can work this week</th><td data-ex="start" data-in="available">32</td></tr><tr><th scope="row">Confirmed hours this week</th><td data-ex="start" data-in="confirmed">20</td></tr><tr><th scope="row">Hold / pencilled hours this week</th><td data-ex="start" data-in="holds">16</td></tr></tbody></table>
+<table><caption>What the calculator shows</caption><tbody><tr><th scope="row">Status</th><td data-ex="start" data-k="Status">TIGHT IF HOLDS CONFIRM</td></tr><tr><th scope="row">Hours left after confirmed work</th><td data-ex="start" data-k="Hours left after confirmed work">12</td></tr><tr><th scope="row">Hours left if every hold confirms</th><td data-ex="start" data-k="Hours left if every hold confirms">4 over</td></tr><tr><th scope="row">Load now</th><td data-ex="start" data-k="Load now">62.5%</td></tr><tr><th scope="row">Load if every hold confirms</th><td data-ex="start" data-k="Load if every hold confirms">112.5%</td></tr></tbody></table>
+<p>Confirmed work leaves <span data-ex="start" data-k="Hours left after confirmed work">12</span> hours, a load of <span data-ex="start" data-k="Load now">62.5%</span>. If every hold confirmed, the week would be <span data-ex="start" data-k="Hours left if every hold confirms">4 over</span> (<span data-ex="start" data-k="Load if every hold confirms">112.5%</span>), so the status is <span data-ex="start" data-k="Status">TIGHT IF HOLDS CONFIRM</span>.</p></section>
+<section class="panel"><h2>Example 2: fewer hold hours</h2>
+<p>Hold / pencilled hours changes from <span data-ex="start" data-in="holds">16</span> to <span data-ex="second" data-in="holds">12</span>. Everything else stays at the starting numbers.</p>
+<table><caption>What the calculator shows</caption><tbody><tr><th scope="row">Status</th><td data-ex="second" data-k="Status">FULL IF HOLDS CONFIRM</td></tr><tr><th scope="row">Hours left after confirmed work</th><td data-ex="second" data-k="Hours left after confirmed work">12</td></tr><tr><th scope="row">Hours left if every hold confirms</th><td data-ex="second" data-k="Hours left if every hold confirms">0</td></tr><tr><th scope="row">Load now</th><td data-ex="second" data-k="Load now">62.5%</td></tr><tr><th scope="row">Load if every hold confirms</th><td data-ex="second" data-k="Load if every hold confirms">100.0%</td></tr></tbody></table>
+<p>Now confirmed + holds exactly match the hours you can work. Hours left if every hold confirms is <span data-ex="second" data-k="Hours left if every hold confirms">0</span>, load <span data-ex="second" data-k="Load if every hold confirms">100.0%</span>, and the status becomes <span data-ex="second" data-k="Status">FULL IF HOLDS CONFIRM</span>: full, but not over.</p></section>
+<section class="panel"><h2>Rounding and edge cases to watch</h2>
+<ul><li><strong>Exactly at the limit is full, not overbooked.</strong> Even slightly over (for example 32.5 hours against 32) counts as over. A tiny tolerance only absorbs decimal rounding inside the computer.</li><li><strong>A blank field is not 0.</strong> Leaving holds empty gives “<span data-ex="edge-blank-holds" data-err="0">Hold hours must be filled in (enter 0 if none).</span>”</li><li><strong>Negative hours are shown as “over”.</strong> The starting example shows <span data-ex="start" data-k="Hours left if every hold confirms">4 over</span>, not a minus sign.</li><li><strong>Limits.</strong> Hours you can work must be greater than 0, and no field can be more than 168, the hours in a week.</li><li><strong>Rounding.</strong> Hours are shown to at most 2 decimal places and loads to 1.</li><li><strong>One week of totals only.</strong> It does not read dates, split bookings across weeks, or weight holds by how likely they are.</li>
+<li>Figures here are copied as the calculator shows them in a browser set to English (United States). The page formats numbers with your browser’s own language settings, so separators can look different on your screen; the calculation is the same.</li></ul></section>
+<section class="panel"><h2>Try it with your own numbers</h2>
+<p class="cta"><a href="../freelance-capacity-calculator.html">Open the free Freelance Capacity Calculator</a></p>
+<p>It runs in your browser, has no account or tracking code, and does not send your entries anywhere.</p>
+<p>Related published tool: <strong>Freelance Hold &amp; Capacity Planner</strong> — a fuller paid tool for the same kind of job. See the product page for exactly what it covers:<br><a href="https://preflightlab.gumroad.com/l/opicxz">https://preflightlab.gumroad.com/l/opicxz</a></p></section>
+<footer><p>For planning and estimation only. Results depend entirely on the numbers you enter and do not guarantee income or availability. This page does not provide tax, legal, or financial advice. Built with AI assistance; the example figures were produced by running the calculator’s own code.</p></footer>
+</main></body></html>

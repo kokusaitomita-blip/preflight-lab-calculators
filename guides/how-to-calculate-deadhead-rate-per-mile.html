@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Calculate Rate per Mile Including Deadhead Miles: Two Worked Examples | Preflight Lab</title>
+<meta name="description" content="How a load offer becomes a rate per loaded mile and a rate per total mile once deadhead miles are counted, plus the deadhead share, with two worked examples from the free Deadhead Rate Calculator.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:1rem}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:650;width:58%}td{font-variant-numeric:tabular-nums;font-weight:700}caption{text-align:left;font-weight:700;padding:4px 0}
+li{margin:4px 0}code{overflow-wrap:anywhere}.cta{font-size:1.1rem;font-weight:700}
+a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}small{color:var(--muted)}.wide th,.wide td{width:auto;overflow-wrap:normal}</style>
+<link rel="canonical" href="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-deadhead-rate-per-mile.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Preflight Lab">
+<meta property="og:title" content="How to Calculate Rate per Mile Including Deadhead Miles: Two Worked Examples | Preflight Lab">
+<meta property="og:description" content="How a load offer becomes a rate per loaded mile and a rate per total mile once deadhead miles are counted, plus the deadhead share, with two worked examples from the free Deadhead Rate Calculator.">
+<meta property="og:url" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-deadhead-rate-per-mile.html">
+<meta property="og:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preflight Lab: Free quick-check calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate Rate per Mile Including Deadhead Miles: Two Worked Examples | Preflight Lab">
+<meta name="twitter:description" content="How a load offer becomes a rate per loaded mile and a rate per total mile once deadhead miles are counted, plus the deadhead share, with two worked examples from the free Deadhead Rate Calculator.">
+<meta name="twitter:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to calculate rate per mile including deadhead miles","description":"How a load offer becomes a rate per loaded mile and a rate per total mile once deadhead miles are counted, plus the deadhead share, with two worked examples from the free Deadhead Rate Calculator.","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-deadhead-rate-per-mile.html","mainEntityOfPage":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-deadhead-rate-per-mile.html","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Preflight Lab"},"about":{"@type":"WebApplication","name":"Deadhead Rate Calculator","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/deadhead-rate-calculator.html"},"isPartOf":{"@type":"WebSite","@id":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/#website","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/"}}</script>
+</head>
+<body><main>
+<p><a href="../index.html#guides">← All free calculators and guides</a></p>
+<p class="badge">Worked-example guide · free · no tracking</p>
+<h1>How to calculate rate per mile including deadhead miles</h1>
+<p class="lede">An offer quoted per loaded mile looks different once you count the empty miles driven to the pickup. This guide shows how the free Deadhead Rate Calculator puts both rates side by side.</p>
+<p>Every number in the examples below was produced by running the calculator’s own code with the inputs shown. The starting numbers are the calculator’s fictional example, not averages, typical figures or recommendations.</p>
+<section class="panel"><h2>The formula in words</h2>
+<ul><li><strong>Total miles</strong> = loaded miles + deadhead miles</li><li><strong>Rate per loaded mile</strong> = offer ÷ loaded miles</li><li><strong>Rate per total mile</strong> = offer ÷ total miles</li><li><strong>Deadhead share of total miles</strong> = deadhead miles ÷ total miles × 100</li><li><strong>Difference per mile</strong> = rate per loaded mile − rate per total mile</li></ul>
+</section>
+<section class="panel"><h2>Example 1: the calculator’s starting numbers</h2>
+
+<table><caption>Inputs</caption><tbody><tr><th scope="row">Offer amount</th><td data-ex="start" data-in="offer">2105</td></tr><tr><th scope="row">Loaded miles</th><td data-ex="start" data-in="loaded">720</td></tr><tr><th scope="row">Deadhead miles</th><td data-ex="start" data-in="deadhead">95</td></tr></tbody></table>
+<table><caption>What the calculator shows</caption><tbody><tr><th scope="row">Total miles</th><td data-ex="start" data-k="Total miles">815</td></tr><tr><th scope="row">Rate per loaded mile</th><td data-ex="start" data-k="Rate per loaded mile">2.92</td></tr><tr><th scope="row">Rate per total mile</th><td data-ex="start" data-k="Rate per total mile">2.58</td></tr><tr><th scope="row">Deadhead share of total miles</th><td data-ex="start" data-k="Deadhead share of total miles">11.7%</td></tr><tr><th scope="row">Difference per mile</th><td data-ex="start" data-k="Difference per mile">0.34</td></tr></tbody></table>
+<p>Counting the <span data-ex="start" data-in="deadhead">95</span> deadhead miles, the offer is spread over <span data-ex="start" data-k="Total miles">815</span> miles. It pays <span data-ex="start" data-k="Rate per loaded mile">2.92</span> per loaded mile but <span data-ex="start" data-k="Rate per total mile">2.58</span> per mile actually driven, a difference of <span data-ex="start" data-k="Difference per mile">0.34</span>. Deadhead is <span data-ex="start" data-k="Deadhead share of total miles">11.7%</span> of the miles.</p></section>
+<section class="panel"><h2>Example 2: no deadhead</h2>
+<p>Deadhead miles changes from <span data-ex="start" data-in="deadhead">95</span> to <span data-ex="second" data-in="deadhead">0</span>. Everything else stays at the starting numbers.</p>
+<table><caption>What the calculator shows</caption><tbody><tr><th scope="row">Total miles</th><td data-ex="second" data-k="Total miles">720</td></tr><tr><th scope="row">Rate per loaded mile</th><td data-ex="second" data-k="Rate per loaded mile">2.92</td></tr><tr><th scope="row">Rate per total mile</th><td data-ex="second" data-k="Rate per total mile">2.92</td></tr><tr><th scope="row">Deadhead share of total miles</th><td data-ex="second" data-k="Deadhead share of total miles">0.0%</td></tr><tr><th scope="row">Difference per mile</th><td data-ex="second" data-k="Difference per mile">0.00</td></tr></tbody></table>
+<p>With no empty miles, both rates are the same (<span data-ex="second" data-k="Rate per total mile">2.92</span>), the difference is <span data-ex="second" data-k="Difference per mile">0.00</span> and the deadhead share is <span data-ex="second" data-k="Deadhead share of total miles">0.0%</span>.</p></section>
+<section class="panel"><h2>Rounding and edge cases to watch</h2>
+<ul><li><strong>Blank is not 0.</strong> Leaving deadhead miles empty gives “<span data-ex="edge-blank-deadhead" data-err="0">Deadhead miles must be filled in (enter 0 if none).</span>”</li><li><strong>Limits.</strong> The offer and loaded miles must be greater than 0; deadhead miles can be 0.</li><li><strong>Rounding.</strong> Rates are shown to 2 decimal places, the deadhead share to 1, and total miles to at most 2. The difference is worked from the unrounded rates, so subtracting the rounded rates yourself can differ by a cent.</li><li><strong>Rates, not profit.</strong> Fuel, fixed costs, maintenance, driver pay, tolls, waiting time and payment delay are not included.</li>
+<li>Figures here are copied as the calculator shows them in a browser set to English (United States). The page formats numbers with your browser’s own language settings, so separators can look different on your screen; the calculation is the same.</li></ul></section>
+<section class="panel"><h2>Try it with your own numbers</h2>
+<p class="cta"><a href="../deadhead-rate-calculator.html">Open the free Deadhead Rate Calculator</a></p>
+<p>It runs in your browser, has no account or tracking code, and does not send your entries anywhere.</p>
+<p>Related published tool: <strong>Trucking Load Profit &amp; Deadhead Auditor</strong> — a fuller paid tool for the same kind of job. See the product page for exactly what it covers:<br><a href="https://preflightlab.gumroad.com/l/ozghip">https://preflightlab.gumroad.com/l/ozghip</a></p></section>
+<footer><p>Arithmetic from the numbers you enter only. Not profit, and not tax, legal, compliance, or financial advice. Built with AI assistance; the example figures were produced by running the calculator’s own code.</p></footer>
+</main></body></html>

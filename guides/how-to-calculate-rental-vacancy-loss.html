@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Calculate Rent Lost to a Vacancy, Prorated by Calendar Month: Two Worked Examples | Preflight Lab</title>
+<meta name="description" content="How rent lost to one vacant period is prorated by the actual days in each calendar month, and which day counts as vacant, with two worked examples from the free Vacancy Loss Calculator.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:1rem}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:650;width:58%}td{font-variant-numeric:tabular-nums;font-weight:700}caption{text-align:left;font-weight:700;padding:4px 0}
+li{margin:4px 0}code{overflow-wrap:anywhere}.cta{font-size:1.1rem;font-weight:700}
+a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}small{color:var(--muted)}.wide th,.wide td{width:auto;overflow-wrap:normal}</style>
+<link rel="canonical" href="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-rental-vacancy-loss.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Preflight Lab">
+<meta property="og:title" content="How to Calculate Rent Lost to a Vacancy, Prorated by Calendar Month: Two Worked Examples | Preflight Lab">
+<meta property="og:description" content="How rent lost to one vacant period is prorated by the actual days in each calendar month, and which day counts as vacant, with two worked examples from the free Vacancy Loss Calculator.">
+<meta property="og:url" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-rental-vacancy-loss.html">
+<meta property="og:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preflight Lab: Free quick-check calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate Rent Lost to a Vacancy, Prorated by Calendar Month: Two Worked Examples | Preflight Lab">
+<meta name="twitter:description" content="How rent lost to one vacant period is prorated by the actual days in each calendar month, and which day counts as vacant, with two worked examples from the free Vacancy Loss Calculator.">
+<meta name="twitter:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to calculate rent lost to a vacancy, prorated by calendar month","description":"How rent lost to one vacant period is prorated by the actual days in each calendar month, and which day counts as vacant, with two worked examples from the free Vacancy Loss Calculator.","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-rental-vacancy-loss.html","mainEntityOfPage":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-calculate-rental-vacancy-loss.html","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Preflight Lab"},"about":{"@type":"WebApplication","name":"Vacancy Loss Calculator","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/vacancy-loss-calculator.html"},"isPartOf":{"@type":"WebSite","@id":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/#website","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/"}}</script>
+</head>
+<body><main>
+<p><a href="../index.html#guides">← All free calculators and guides</a></p>
+<p class="badge">Worked-example guide · free · no tracking</p>
+<h1>How to calculate rent lost to a vacancy, prorated by calendar month</h1>
+<p class="lede">Rent lost to a vacancy depends on which days the unit stood empty and how many days each of those months has. This guide shows how the free Vacancy Loss Calculator prorates the loss month by month.</p>
+<p>Every number in the examples below was produced by running the calculator’s own code with the inputs shown. The starting numbers are the calculator’s fictional example, not averages, typical figures or recommendations.</p>
+<section class="panel"><h2>The formula in words</h2>
+<ul><li><strong>Vacant days</strong> = days from “vacant from” up to, but not including, “vacant to” (the move-in day)</li><li>For each calendar month touched: <strong>month loss</strong> = monthly rent × vacant days in that month ÷ days in that month (28, 29, 30 or 31)</li><li><strong>Total rent lost</strong> = sum of the month losses</li></ul>
+</section>
+<section class="panel"><h2>Example 1: the calculator’s starting numbers</h2>
+
+<table><caption>Inputs</caption><tbody><tr><th scope="row">Monthly rent</th><td data-ex="start" data-in="rent">1500</td></tr><tr><th scope="row">Vacant from</th><td data-ex="start" data-in="from">2026-01-20</td></tr><tr><th scope="row">Vacant to (move-in day)</th><td data-ex="start" data-in="to">2026-03-01</td></tr></tbody></table>
+<table><caption>What the calculator shows</caption><tbody><tr><th scope="row">Vacant days</th><td data-ex="start" data-k="Vacant days">40</td></tr><tr><th scope="row">Calendar months touched</th><td data-ex="start" data-k="Calendar months touched">2</td></tr><tr><th scope="row">Total rent lost</th><td data-ex="start" data-k="Total rent lost">2,080.65</td></tr></tbody></table><table><caption>By calendar month</caption><tbody><tr><td data-ex="start" data-k="list:months:0" colspan="2">January 2026: 12 of 31 days → 580.65</td></tr><tr><td data-ex="start" data-k="list:months:1" colspan="2">February 2026: 28 of 28 days → 1,500.00</td></tr></tbody></table>
+<p>The vacancy runs <span data-ex="start" data-k="Vacant days">40</span> days across <span data-ex="start" data-k="Calendar months touched">2</span> calendar months. Each month is prorated by its own length, and together they come to <span data-ex="start" data-k="Total rent lost">2,080.65</span>.</p></section>
+<section class="panel"><h2>Example 2: a vacancy covering exactly one month</h2>
+<p>Vacant from changes from <span data-ex="start" data-in="from">2026-01-20</span> to <span data-ex="second" data-in="from">2026-02-01</span>. Everything else stays at the starting numbers.</p>
+<table><caption>What the calculator shows</caption><tbody><tr><th scope="row">Vacant days</th><td data-ex="second" data-k="Vacant days">28</td></tr><tr><th scope="row">Calendar months touched</th><td data-ex="second" data-k="Calendar months touched">1</td></tr><tr><th scope="row">Total rent lost</th><td data-ex="second" data-k="Total rent lost">1,500.00</td></tr></tbody></table><table><caption>By calendar month</caption><tbody><tr><td data-ex="second" data-k="list:months:0" colspan="2">February 2026: 28 of 28 days → 1,500.00</td></tr></tbody></table>
+<p>The unit is now empty for all <span data-ex="second" data-k="Vacant days">28</span> days of one month, so the loss is exactly one month’s rent: <span data-ex="second" data-k="Total rent lost">1,500.00</span>. A whole calendar month costs one month’s rent whether it has 28, 29, 30 or 31 days.</p></section>
+<section class="panel"><h2>Rounding and edge cases to watch</h2>
+<ul><li><strong>The move-in day is not vacant.</strong> “Vacant to” is the day the next tenant’s rent starts, so it is not counted.</li><li><strong>The two dates cannot be the same.</strong> Entering the same day gives “<span data-ex="edge-same-day" data-err="0">Vacant to (move-in day) must be after vacant from.</span>”</li><li><strong>Each month uses its own length.</strong> One vacant day in a 28-day month costs more than one vacant day in a 31-day month.</li><li><strong>Calendar days, not your time zone.</strong> Dates are counted as calendar days whatever time zone your device uses.</li><li><strong>One period can be up to 1,096 days.</strong> Split a longer vacancy into parts.</li><li><strong>Rounding.</strong> Amounts are shown to 2 decimal places; the total is added up before rounding, so adding the rounded month lines yourself can differ by a cent.</li><li><strong>Lost rent only.</strong> It is not a net figure after expenses and makes no tax or accounting judgement.</li>
+<li>Figures here are copied as the calculator shows them in a browser set to English (United States). The page formats numbers with your browser’s own language settings, so separators can look different on your screen; the calculation is the same.</li></ul></section>
+<section class="panel"><h2>Try it with your own numbers</h2>
+<p class="cta"><a href="../vacancy-loss-calculator.html">Open the free Vacancy Loss Calculator</a></p>
+<p>It runs in your browser, has no account or tracking code, and does not send your entries anywhere.</p>
+<p>Related published tool: <strong>Landlord Rent Ledger &amp; Vacancy Auditor</strong> — a fuller paid tool for the same kind of job. See the product page for exactly what it covers:<br><a href="https://preflightlab.gumroad.com/l/wvploz">https://preflightlab.gumroad.com/l/wvploz</a></p></section>
+<footer><p>For record-keeping and estimation only. Results depend entirely on the numbers and dates you enter. This page does not provide tax, legal, accounting, or financial advice. Built with AI assistance; the example figures were produced by running the calculator’s own code.</p></footer>
+</main></body></html>
