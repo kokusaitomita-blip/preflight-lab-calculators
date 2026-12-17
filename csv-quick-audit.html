@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSV Quick Audit: Count Blank Cells, Duplicate Rows and Column Mismatches (Free) | Preflight Lab</title>
+<meta name="description" content="Paste a comma-separated CSV or choose a file to count rows, columns, blank cells, exact duplicate rows, rows with the wrong number of columns, blank or repeated headers, and cells with leading or trailing spaces. Free, read in your browser only, no tracking.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+label{font-weight:700;display:block}small{color:var(--muted)}
+textarea{width:100%;min-height:190px;font:0.98rem/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:10px;border:1px solid #9fb0bd;border-radius:9px;margin:5px 0;resize:vertical}
+input[type=file]{font-size:1rem;margin:6px 0;max-width:100%}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:1rem;min-height:44px;margin:6px 8px 6px 0}
+button.secondary{background:#fff;color:var(--accent)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.result{border:1px solid var(--line);border-radius:14px;padding:16px}
+.result span{display:block;color:var(--muted);font-weight:650}.result strong{font-size:1.7rem;display:block;margin-top:4px}
+#errors{color:var(--warn);font-weight:650}a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}[hidden]{display:none!important}
+.finds li{margin:3px 0;overflow-wrap:anywhere}.finds h3{margin:16px 0 4px;font-size:1.05rem}code{overflow-wrap:anywhere;background:#eef3f6;padding:0 3px;border-radius:4px}
+#copyFallback{min-height:120px}</style>
+<link rel="canonical" href="https://kokusaitomita-blip.github.io/preflight-lab-calculators/csv-quick-audit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Preflight Lab">
+<meta property="og:title" content="CSV Quick Audit: Count Blank Cells, Duplicate Rows and Column Mismatches (Free) | Preflight Lab">
+<meta property="og:description" content="Paste a comma-separated CSV or choose a file to count rows, columns, blank cells, exact duplicate rows, rows with the wrong number of columns, blank or repeated headers, and cells with leading or trailing spaces. Free, read in your browser only, no tracking.">
+<meta property="og:url" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/csv-quick-audit.html">
+<meta property="og:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preflight Lab: Free quick-check calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSV Quick Audit: Count Blank Cells, Duplicate Rows and Column Mismatches (Free) | Preflight Lab">
+<meta name="twitter:description" content="Paste a comma-separated CSV or choose a file to count rows, columns, blank cells, exact duplicate rows, rows with the wrong number of columns, blank or repeated headers, and cells with leading or trailing spaces. Free, read in your browser only, no tracking.">
+<meta name="twitter:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV Quick Audit","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/csv-quick-audit.html","description":"Paste a comma-separated CSV or choose a file to count rows, columns, blank cells, exact duplicate rows, rows with the wrong number of columns, blank or repeated headers, and cells with leading or trailing spaces. Free, read in your browser only, no tracking.","isAccessibleForFree":true,"browserRequirements":"Requires JavaScript. Runs in the browser.","inLanguage":"en","publisher":{"@type":"Organization","name":"Preflight Lab"},"isPartOf":{"@type":"WebSite","@id":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/#website","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/"}}</script>
+</head><body><main>
+<p><a href="index.html">← All free calculators</a></p>
+<p class="badge">Free · runs in your browser · no tracking</p>
+<h1>CSV Quick Audit</h1>
+<p class="lede">Paste a comma-separated CSV or choose a file to count blank cells, exact duplicate rows, rows with the wrong number of columns, blank or repeated headers, and cells with stray spaces — each with its row number.</p>
+<p>The file is read inside this page only. Nothing is uploaded, sent or saved, and there is no account or tracking code. The sample is made-up data.</p>
+<p>Step by step with two worked examples: <a href="guides/how-to-check-a-csv-file-for-blank-cells-and-duplicate-rows.html">How to check a CSV file for blank cells, duplicate rows and column mismatches</a>.</p>
+<section class="panel"><h2>Your CSV</h2>
+<label for="csvText">Paste CSV text</label>
+<textarea id="csvText" spellcheck="false" autocomplete="off" placeholder="order_id,sku,qty&#10;A-1001,MUG-BLU,2"></textarea>
+<button id="checkBtn" type="button">Check pasted text</button><button id="sampleBtn" type="button" class="secondary">Load sample CSV</button>
+<p><label for="csvFile">Or choose a .csv file</label><input id="csvFile" type="file" accept=".csv,text/csv"><br><small>Up to 5 MB. Read as UTF-8 text. Choosing a file checks it straight away.</small></p>
+<p><small>Format this page reads: commas between cells, the first row is the header, double quotes around cells that contain commas, quotes or line breaks, and <code>""</code> for a quote inside a quoted cell. Windows (CRLF) or Unix (LF) line endings, with or without a byte-order mark. Semicolon- or tab-separated files and Excel workbooks are not supported.</small></p>
+<div id="errors" role="alert"></div></section>
+<section class="panel" id="output" aria-live="polite" hidden><h2>Result</h2><p id="source"></p><div class="results" id="cards"></div><p id="status"></p>
+<div class="finds" id="finds"></div>
+<button id="copyBtn" type="button" class="secondary">Copy result as text</button> <span id="copyMsg" role="status"></span>
+<div id="copyBox" hidden><label for="copyFallback">Copying was blocked by the browser. Select this text and copy it:</label><textarea id="copyFallback" readonly></textarea></div></section>
+<section class="panel"><h2>What it counts</h2>
+<ul>
+<li><strong>Data rows</strong> = records after the header. Blank lines are skipped and reported. A quoted cell can hold a line break, so one record can span several lines.</li>
+<li><strong>Columns</strong> = the number of cells in the header row.</li>
+<li><strong>Blank cells</strong> = data cells with nothing in them. A cell of only spaces is not blank; it is counted under spaces. Cells missing from a short row are counted under wrong column count, not here.</li>
+<li><strong>Duplicate rows</strong> = data rows whose cells are exactly the same text as an earlier row, compared as strings. “2” and “2.0”, or “A” and “a”, are different. Shown as groups and as extra rows (rows beyond the first in each group).</li>
+<li><strong>Wrong column count</strong> = data rows with more or fewer cells than the header.</li>
+<li><strong>Header problems</strong> = header cells that are blank (or only spaces), and header names that appear more than once (exact match).</li>
+<li><strong>Leading or trailing spaces</strong> = cells, header included, that start or end with a space, tab or other whitespace.</li>
+</ul>
+<p>Row numbers count the header as row 1 and skip blank lines; the file line where each row starts is shown too. Up to 20 rows are listed per check, with a count of the rest.</p>
+<p>It does not decide what a value means. It does not check whether numbers are numbers, whether dates are valid dates, or whether two rows are “the same order” in any business sense.</p></section>
+<section class="panel"><h2>Limits</h2>
+<ul>
+<li>Files and pasted text up to 5 MB (5,000,000 characters) and 100,000 data rows after the header. Larger input is not checked at all, and the page says so instead of showing partial counts.</li>
+<li>Comma-separated only. If the whole file comes out as one column, it probably uses semicolons or tabs.</li>
+<li>Files are read as UTF-8. If some characters cannot be read that way, the result says so.</li>
+<li>A quote that is never closed makes the rest of the file one cell; the result points to the row where it started.</li>
+</ul></section>
+<section class="panel"><h2>What this page does not do</h2>
+<p>It counts the problems above in one file and nothing else. It does not fix or rewrite the file, compare two files, check your data against any product’s or marketplace’s import format, or do anything with the values.</p>
+<p>Related published tools that work from CSV files:</p>
+<ul>
+<li><strong>Marketplace Seller Fee &amp; Listing Auditor</strong> — an offline HTML tool that audits sold SKUs from one CSV: fees, shipping gap, ad spend, expected returns, profit per unit, break-even and target-profit prices, and channel totals. See the product page for exactly what it covers:<br><a href="https://preflightlab.gumroad.com/l/vjvpwd">https://preflightlab.gumroad.com/l/vjvpwd</a><br>Free 10-SKU version on Gumroad: <a href="https://preflightlab.gumroad.com/l/xejjz">https://preflightlab.gumroad.com/l/xejjz</a></li>
+<li><strong>Landlord Rent Ledger &amp; Vacancy Auditor</strong> — an offline HTML tool for long-term rentals with a rent ledger, arrears aging, calendar-exact vacancy loss, lease alerts, expenses and net cash per property, and CSV import/export. See the product page for exactly what it covers:<br><a href="https://preflightlab.gumroad.com/l/wvploz">https://preflightlab.gumroad.com/l/wvploz</a><br>Free version on Gumroad: <a href="https://preflightlab.gumroad.com/l/bqozfw">https://preflightlab.gumroad.com/l/bqozfw</a></li>
+</ul>
+<p>A clean result here does not mean a file will import into those tools; each product page describes the format it expects.</p>
+<p><small>Checked in desktop Chromium at 1280px and 360px widths. Not tested on real phones or in Safari, Firefox, or Edge.</small></p></section>
+<section class="panel"><h2>Related free calculators</h2>
+<ul>
+<li><a href="marketplace-fee-calculator.html">Marketplace Fee Calculator</a> — The total seller fees on one sale from your own fee rate, fixed fee and other fees, what is left after them, and the effective fee rate.</li>
+<li><a href="vacancy-loss-calculator.html">Vacancy Loss Calculator</a> — The rent lost to one vacant period, prorated by the actual days in each calendar month, with a month-by-month breakdown.</li>
+</ul></section>
+<footer><p>Counts from the file you give it only. It does not judge whether your data is correct, and it is not tax, accounting, legal, or financial advice. Built with AI assistance; the parser and counts were checked against independent tests.</p></footer>
+<script>
+"use strict";
+/* CALC_START */
+const CSV_LIMITS={maxChars:5000000,maxRows:100000,listMax:20};
+function parseCsv(text){
+ let i=0;const n=text.length;let bom=false;
+ if(n>0&&text.charCodeAt(0)===0xFEFF){bom=true;i=1;}
+ const records=[],blankLines=[],strayQuotes=[],textAfterQuote=[];
+ let fields=[],field="",inQ=false,quoted=false,after=false,line=1,recLine=1,stray=false,afterNote=false,unclosed=null,tooMany=false;
+ function endRecord(){
+  fields.push(field);
+  if(fields.length===1&&fields[0]===""&&!quoted){blankLines.push(recLine);}
+  else{records.push({cells:fields,line:recLine});if(stray)strayQuotes.push(records.length);if(afterNote)textAfterQuote.push(records.length);}
+  fields=[];field="";quoted=false;after=false;stray=false;afterNote=false;
+  if(records.length>CSV_LIMITS.maxRows+1)tooMany=true;
+ }
+ while(i<n&&!tooMany){
+  const c=text[i];
+  if(inQ){
+   if(c==='"'){if(text[i+1]==='"'){field+='"';i+=2;continue;}inQ=false;after=true;i++;continue;}
+   if(c==="\r"){if(text[i+1]==="\n"){field+="\r\n";i+=2;}else{field+="\r";i++;}line++;continue;}
+   if(c==="\n")line++;
+   field+=c;i++;continue;
+  }
+  if(c===","){fields.push(field);field="";quoted=false;after=false;i++;continue;}
+  if(c==="\r"||c==="\n"){endRecord();if(c==="\r"&&text[i+1]==="\n")i++;i++;line++;recLine=line;continue;}
+  if(c==='"'&&field===""&&!quoted){inQ=true;quoted=true;i++;continue;}
+  if(c==='"')stray=true;
+  if(after)afterNote=true;
+  field+=c;i++;
+ }
+ if(!tooMany){
+  if(inQ)unclosed=records.length+1;
+  if(field!==""||fields.length>0||quoted)endRecord();
+  else if(stray||afterNote)endRecord();
+ }
+ if(records.length>CSV_LIMITS.maxRows+1)tooMany=true;
+ return{records,blankLines,strayQuotes,textAfterQuote,bom,unclosed,tooMany};
+}
+function auditCsv(text){
+ const bad=m=>({ok:false,errors:[m]});
+ if(typeof text!=="string")return bad("Input must be text.");
+ if(text.length>CSV_LIMITS.maxChars)return bad("This text is "+text.length.toLocaleString("en-US")+" characters. This page checks up to 5,000,000 characters (5 MB). Nothing was checked.");
+ if(text.replace(/^\uFEFF/,"").trim()==="")return bad("Paste CSV text or choose a file first.");
+ const p=parseCsv(text);
+ if(p.tooMany)return bad("This file has more than 100,000 data rows. This page checks up to 100,000 rows after the header. Nothing was checked.");
+ if(p.records.length===0)return bad("No rows were found.");
+ const header=p.records[0].cells,cols=header.length,data=p.records.slice(1);
+ const ref=k=>({row:k+1,line:p.records[k].line});
+ const colName=j=>j<cols&&header[j].trim()!==""?header[j]:null;
+ const blankCells=[],spaceCells=[],mismatch=[],blankHeaders=[],dupHeaders=[],dupGroups=[];
+ header.forEach((h,j)=>{if(h.trim()==="")blankHeaders.push(j+1);});
+ const seenH=new Map();header.forEach((h,j)=>{if(h.trim()==="")return;if(!seenH.has(h))seenH.set(h,[]);seenH.get(h).push(j+1);});
+ for(const [h,js] of seenH)if(js.length>1)dupHeaders.push({name:h,columns:js});
+ const ws=/^\s|\s$/;
+ p.records.forEach((r,k)=>{r.cells.forEach((v,j)=>{if(v!==""&&ws.test(v))spaceCells.push(Object.assign(ref(k),{col:j+1,name:colName(j),value:v}));});});
+ const groups=new Map();
+ data.forEach((r,d)=>{const k=d+1;
+  if(r.cells.length!==cols)mismatch.push(Object.assign(ref(k),{cells:r.cells.length}));
+  r.cells.forEach((v,j)=>{if(v==="")blankCells.push(Object.assign(ref(k),{col:j+1,name:colName(j)}));});
+  const key=JSON.stringify(r.cells);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(k+1);});
+ let extra=0;for(const rows of groups.values())if(rows.length>1){dupGroups.push(rows);extra+=rows.length-1;}
+ return{ok:true,dataRows:data.length,columns:cols,blankCells,spaceCells,mismatch,blankHeaders,dupHeaders,dupGroups,dupExtraRows:extra,
+  blankLines:p.blankLines,strayQuoteRows:p.strayQuotes,textAfterQuoteRows:p.textAfterQuote,bom:p.bom,unclosedQuoteRow:p.unclosed,
+  unreadable:text.indexOf("\uFFFD")!==-1,singleColumn:cols===1&&data.length>0};
+}
+function reportLines(r){
+ const L=[],N=n=>n.toLocaleString("en-US"),max=CSV_LIMITS.listMax;
+ const at=x=>"row "+N(x.row)+" (line "+N(x.line)+")";
+ const col=x=>"column "+x.col+(x.name!==null?" \u201c"+x.name+"\u201d":"");
+ const more=(arr,f)=>{const out=arr.slice(0,max).map(f);if(arr.length>max)out.push("\u2026and "+N(arr.length-max)+" more");return out;};
+ const sec=[];
+ sec.push({h:"File notes",items:[].concat(
+  r.unclosedQuoteRow!==null?["A quote opened in row "+N(r.unclosedQuoteRow)+" is never closed, so everything after it was read as one cell. Counts below are unreliable until it is fixed."]:[],
+  r.unreadable?["Some characters could not be read as UTF-8 and show as \uFFFD. The file may use another encoding."]:[],
+  r.singleColumn?["Only one column was found. If the file uses semicolons or tabs between cells, this page cannot read it."]:[],
+  r.strayQuoteRows.length?["Quote marks inside unquoted cells (kept as text): "+more(r.strayQuoteRows,x=>"row "+N(x)).join(", ")]:[],
+  r.textAfterQuoteRows.length?["Text right after a closing quote (kept as text): "+more(r.textAfterQuoteRows,x=>"row "+N(x)).join(", ")]:[],
+  r.blankLines.length?["Blank lines skipped: "+N(r.blankLines.length)+" (at line "+more(r.blankLines,x=>N(x)).join(", ")+")"]:[],
+  r.bom?["A byte-order mark at the start was ignored."]:[])});
+ sec.push({h:"Rows with the wrong column count",items:more(r.mismatch,x=>at(x)+": "+N(x.cells)+" cells, header has "+N(r.columns))});
+ sec.push({h:"Duplicate rows (exact text match)",items:more(r.dupGroups,g=>"rows "+g.map(N).join(", "))});
+ sec.push({h:"Blank cells",items:more(r.blankCells,x=>at(x)+", "+col(x))});
+ sec.push({h:"Header problems",items:[].concat(r.blankHeaders.map(j=>"column "+j+": blank header"),r.dupHeaders.map(d=>"\u201c"+d.name+"\u201d appears in columns "+d.columns.join(", ")))});
+ sec.push({h:"Cells with leading or trailing spaces",items:more(r.spaceCells,x=>at(x)+", "+col(x)+": \u201c"+(x.value.length>40?x.value.slice(0,40)+"\u2026":x.value).replace(/\r?\n|\r/g,"\u21b5")+"\u201d")});
+ return sec;
+}
+function summaryCards(r){
+ const N=n=>n.toLocaleString("en-US");
+ return[["Data rows",N(r.dataRows)],["Columns",N(r.columns)],["Blank cells",N(r.blankCells.length)],["Duplicate row groups",N(r.dupGroups.length)],["Extra duplicate rows",N(r.dupExtraRows)],["Rows with wrong column count",N(r.mismatch.length)],["Blank or repeated headers",N(r.blankHeaders.length+r.dupHeaders.length)],["Cells with leading or trailing spaces",N(r.spaceCells.length)]];
+}
+/* CALC_END */
+let lastText="";
+const $=id=>document.getElementById(id);
+const SAMPLE='order_id,sku,qty,unit_price,note,note\r\nA-1001,MUG-BLU,2,12.50,"Gift wrap, no receipt",\r\nA-1002,TEE-RED-M,1,18.00,,\r\nA-1003,TEE-RED-M ,1,18.00,"Leave at side gate\r\nring twice",\r\nA-1002,TEE-RED-M,1,18.00,,\r\nA-1004,CAP-GRY,,15.00,,\r\n\r\nA-1005,MUG-BLU,1,12.50,"Said ""thanks""",,extra\r\n';
+function show(text,source){
+ const r=auditCsv(text),e=$("errors"),o=$("output");$("copyMsg").textContent="";$("copyBox").hidden=true;
+ if(!r.ok){o.hidden=true;e.textContent="";const p=document.createElement("p");p.textContent=r.errors[0];e.appendChild(p);return;}
+ e.textContent="";o.hidden=false;$("source").textContent="Checked: "+source;
+ const cards=$("cards");cards.textContent="";
+ summaryCards(r).forEach(c=>{const d=document.createElement("div");d.className="result";const s=document.createElement("span");s.textContent=c[0];const b=document.createElement("strong");b.textContent=c[1];d.append(s,b);cards.appendChild(d);});
+ const kinds=[r.blankCells.length,r.dupGroups.length,r.mismatch.length,r.blankHeaders.length+r.dupHeaders.length,r.spaceCells.length].filter(x=>x>0).length;
+ $("status").textContent=(kinds===0?"None of these checks found a problem.":kinds===5?"All 5 checks found something; details below.":kinds+" of the 5 checks found something; details below.")+(r.unclosedQuoteRow!==null?" Warning: a quote is never closed (see file notes).":"")+" Duplicates are exact text matches only; values are not interpreted.";
+ const f=$("finds");f.textContent="";
+ reportLines(r).forEach(s=>{if(!s.items.length)return;const h=document.createElement("h3");h.textContent=s.h;const ul=document.createElement("ul");s.items.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li);});f.append(h,ul);});
+ lastText=["CSV Quick Audit result","Checked: "+source].concat(summaryCards(r).map(c=>c[0]+": "+c[1]),[$("status").textContent]).concat(...reportLines(r).filter(s=>s.items.length).map(s=>["",s.h+":"].concat(s.items.map(t=>"- "+t)))).concat(["","Counts only; values were not interpreted. Made with Preflight Lab CSV Quick Audit (browser-only)."]).join("\n");
+}
+function runSoon(text,source){$("errors").textContent="Checking\u2026";setTimeout(()=>show(text,source),20);}
+$("checkBtn").addEventListener("click",()=>runSoon($("csvText").value,"pasted text"));
+$("sampleBtn").addEventListener("click",()=>{$("csvText").value=SAMPLE;runSoon(SAMPLE,"sample CSV (made-up data)");});
+$("csvFile").addEventListener("change",ev=>{const file=ev.target.files&&ev.target.files[0];if(!file)return;
+ if(file.size>CSV_LIMITS.maxChars){$("output").hidden=true;$("errors").textContent="This file is "+file.size.toLocaleString("en-US")+" bytes. This page checks files up to 5,000,000 bytes (5 MB). Nothing was checked.";return;}
+ const rd=new FileReader();rd.onload=()=>runSoon(String(rd.result),"file \u201c"+file.name+"\u201d");rd.onerror=()=>{$("errors").textContent="The file could not be read.";};rd.readAsText(file,"utf-8");});
+$("copyBtn").addEventListener("click",()=>{const done=()=>{$("copyMsg").textContent="Copied.";};const fail=()=>{$("copyBox").hidden=false;const t=$("copyFallback");t.value=lastText;t.focus();t.select();};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(lastText).then(done,fail);else fail();}catch(x){fail();}});
+</script>
+</main></body></html>
