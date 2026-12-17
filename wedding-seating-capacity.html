@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Seating Capacity Calculator (Free) | Preflight Lab</title>
+<meta name="description" content="Check if your wedding tables seat expected guests plus spare seats, and see how many extra tables a shortfall requires. Free, browser-only, no tracking.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}label{font-weight:700;display:block}
+input{width:100%;font-size:1.05rem;padding:10px;border:1px solid #9fb0bd;border-radius:9px;margin:5px 0}small{color:var(--muted)}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:1rem}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.result{border:1px solid var(--line);border-radius:14px;padding:16px}
+.result span{display:block;color:var(--muted);font-weight:650}.result strong{font-size:1.7rem;display:block;margin-top:4px}
+#errors{color:var(--warn);font-weight:650}a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}[hidden]{display:none!important}</style></head><body><main>
+<p><a href="index.html">← All free calculators</a></p>
+<p class="badge">Free · runs in your browser · no tracking</p>
+<h1>Wedding Seating Capacity Quick Check</h1>
+<p class="lede">One question only: do the tables you have actually seat the guests you expect, with the spare seats you want?</p>
+<p>No account or tracking code; your entries are not sent anywhere. The starting numbers are an editable example, not a recommendation.</p>
+<section class="panel"><h2>Your numbers</h2>
+<div class="grid"><div><label for="guests">Guests to seat</label><input id="guests" type="number" inputmode="decimal" step="any" value="118"><small>People who need a seat, including yourselves if you sit at a table.</small></div><div><label for="seatsPerTable">Seats per table</label><input id="seatsPerTable" type="number" inputmode="decimal" step="any" value="8"><small>Use the venue's stated seats for the table size you booked.</small></div><div><label for="tablesAvailable">Tables available</label><input id="tablesAvailable" type="number" inputmode="decimal" step="any" value="14"><small>Tables included in your booking or rental.</small></div><div><label for="spareSeats">Spare seats you want</label><input id="spareSeats" type="number" inputmode="decimal" step="any" value="6"><small>Empty seats kept for late replies or elbow room.</small></div></div>
+<p><button id="go" type="button">Check capacity</button></p><div id="errors" role="alert"></div></section>
+<section class="panel" id="output" aria-live="polite" hidden><h2>Result</h2><div class="results" id="cards"></div><p id="status"></p></section>
+<section class="panel"><h2>What this quick check does not do</h2>
+<p>It is headcount arithmetic only. It takes no names and does not check who sits with whom, unseated or duplicated guests, accessibility needs, timeline overlaps, or vendor payments. It also does not check room layout, venue rules, or fire and occupancy limits — confirm those with your venue and signed contract.</p>
+<p>Related published tool: <strong>Wedding Conflict Auditor</strong> — checks a seating plan, day-of timeline, and vendor payments for conflicts, offline in a single file. See the product page for exactly what it covers:<br>
+<a href="https://preflightlab.gumroad.com/l/sjszo">https://preflightlab.gumroad.com/l/sjszo</a><br>
+Free version: <a href="https://preflightlab.gumroad.com/l/nhtfkk">https://preflightlab.gumroad.com/l/nhtfkk</a></p></section>
+<footer><p>For planning and estimation only. Results depend entirely on the numbers you enter. This page does not provide legal, tax, or financial advice. Built with AI assistance; the calculations were checked against independent tests.</p></footer>
+<script>
+"use strict";
+/* CALC_START */
+function seatingCapacity(i){
+ if(i===null||typeof i!=="object"||Array.isArray(i))return{ok:false,errors:[{field:"input",message:"Input must be an object."}]};
+ const rules=[["guests","Guests to seat",0],["seatsPerTable","Seats per table",1],["tablesAvailable","Tables available",0],["spareSeats","Spare seats you want",0]],errors=[];
+ for(const[f,l,min]of rules){const v=i[f];
+  if(typeof v!=="number"||!Number.isFinite(v))errors.push({field:f,message:l+" must be a finite number."});
+  else if(!Number.isInteger(v))errors.push({field:f,message:l+" must be a whole number."});
+  else if(v<min)errors.push({field:f,message:l+(min?" must be at least 1.":" cannot be negative.")});}
+ if(errors.length)return{ok:false,errors};
+ const capacity=i.seatsPerTable*i.tablesAvailable, needed=i.guests+i.spareSeats;
+ const tablesNeeded=needed===0?0:Math.ceil(needed/i.seatsPerTable);
+ if(!Number.isFinite(capacity)||!Number.isFinite(needed))return{ok:false,errors:[{field:"input",message:"Numbers are too large."}]};
+ return{ok:true,capacity,seatsNeeded:needed,tablesNeeded,
+  extraTables:Math.max(0,tablesNeeded-i.tablesAvailable),
+  shortfallSeats:Math.max(0,needed-capacity),
+  seatsLeftOver:Math.max(0,capacity-needed),
+  occupancyPercent:capacity>0?i.guests/capacity*100:null,
+  fits:needed<=capacity};
+}
+/* CALC_END */
+const F=["guests","seatsPerTable","tablesAvailable","spareSeats"];
+function run(){const i={};F.forEach(k=>{const r=document.getElementById(k).value.trim();i[k]=r===""?NaN:Number(r);});
+ const r=seatingCapacity(i),e=document.getElementById("errors"),o=document.getElementById("output");
+ if(!r.ok){o.hidden=true;e.innerHTML="<p>Please fix:</p><ul>"+r.errors.map(x=>"<li>"+x.message+"</li>").join("")+"</ul>";return;}
+ e.innerHTML="";o.hidden=false;
+ const c=[["Seats available",r.capacity],["Seats needed (guests + spare)",r.seatsNeeded],["Tables needed",r.tablesNeeded],["Extra tables to find",r.extraTables],["Seat shortfall",r.shortfallSeats],["Guests as % of capacity",r.occupancyPercent===null?"N/A":r.occupancyPercent.toFixed(1)+"%"]];
+ document.getElementById("cards").innerHTML=c.map(x=>'<div class="result"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");
+ document.getElementById("status").textContent=r.fits?"On these numbers everyone fits, with "+r.seatsLeftOver+" seat(s) still unassigned beyond your spare seats.":"On these numbers you are "+r.shortfallSeats+" seat(s) short — that is "+r.extraTables+" more table(s) at this table size, or fewer guests or spare seats.";}
+document.getElementById("go").addEventListener("click",run);F.forEach(k=>document.getElementById(k).addEventListener("input",run));run();
+</script>
+</main></body></html>

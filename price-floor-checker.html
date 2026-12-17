@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price Floor &amp; Break-Even Calculator (Free) | Preflight Lab</title>
+<meta name="description" content="Find your break-even price, target-profit price, and discount floor from your own costs, time, and percentage fees. Free browser calculator; no tracking.">
+<style>
+:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+main{max-width:1040px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:.2em 0}h2{margin-top:1.6em}
+.lede{font-size:1.12rem;max-width:760px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.field label{font-weight:700;display:block}
+input{width:100%;font-size:1.05rem;padding:10px;border:1px solid #9fb0bd;border-radius:9px;margin:5px 0}small{color:var(--muted)}
+button{border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+button:hover,button:focus-visible{background:#e5f2ef} .primary{background:var(--accent);color:#fff;font-size:1rem;padding:12px 20px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}.result{border:1px solid var(--line);border-radius:14px;padding:16px}
+.result span{display:block;color:var(--muted);font-weight:650}.result strong{font-size:1.75rem;display:block;margin-top:4px}
+#errors{color:var(--warn);font-weight:650}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 6px}
+a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}[hidden]{display:none!important}
+</style></head><body><main>
+<p><a href="index.html">← All free calculators</a></p>
+<p class="badge">Free · runs in your browser · no tracking</p>
+<h1>Price Floor Checker</h1>
+<p class="lede">Find the break-even price, target-profit price, and discount floor implied by your own numbers—before you quote a job or run a sale.</p>
+<p>The calculator runs in your browser on this page. It has no account or tracking code and does not send your entries anywhere.</p>
+
+<section class="panel" aria-labelledby="presets"><h2 id="presets">Start from an editable example</h2>
+<p>These are illustrative starting points, <strong>not industry averages or recommended rates</strong>. Replace every field with your own numbers.</p>
+<div id="presetButtons"></div></section>
+
+<section class="panel" aria-labelledby="inputs"><h2 id="inputs">Your numbers</h2>
+<p>Use one currency throughout. The percentage fee is solved on the final selling price, not added as a markup on cost.</p>
+<div class="grid"><div class="field"><label for="currentPrice">Current price per job</label><input id="currentPrice" name="currentPrice" type="number" inputmode="decimal" step="any" aria-describedby="currentPrice-help"><small id="currentPrice-help">What you currently charge. Enter 0 if you have not set a price yet.</small></div>
+<div class="field"><label for="targetProfitPerJob">Target profit per job</label><input id="targetProfitPerJob" name="targetProfitPerJob" type="number" inputmode="decimal" step="any" aria-describedby="targetProfitPerJob-help"><small id="targetProfitPerJob-help">Profit amount you want left after the listed costs and fees.</small></div>
+<div class="field"><label for="directCost">Direct / materials cost per job</label><input id="directCost" name="directCost" type="number" inputmode="decimal" step="any" aria-describedby="directCost-help"><small id="directCost-help">Materials, ingredients, parts, or supplies for one job.</small></div>
+<div class="field"><label for="hours">Hours per job</label><input id="hours" name="hours" type="number" inputmode="decimal" step="any" aria-describedby="hours-help"><small id="hours-help">Include preparation, admin, travel time, and cleanup where relevant.</small></div>
+<div class="field"><label for="hourlyRate">Value of your time per hour</label><input id="hourlyRate" name="hourlyRate" type="number" inputmode="decimal" step="any" aria-describedby="hourlyRate-help"><small id="hourlyRate-help">Your own hourly value, in the same currency.</small></div>
+<div class="field"><label for="travelOtherVariable">Travel & other variable costs</label><input id="travelOtherVariable" name="travelOtherVariable" type="number" inputmode="decimal" step="any" aria-describedby="travelOtherVariable-help"><small id="travelOtherVariable-help">Fuel, packaging, parking, or other per-job expenses.</small></div>
+<div class="field"><label for="feeRatePercent">Percentage fee (%)</label><input id="feeRatePercent" name="feeRatePercent" type="number" inputmode="decimal" step="any" aria-describedby="feeRatePercent-help"><small id="feeRatePercent-help">Charged on the selling price. Must be at least 0 and under 100.</small></div>
+<div class="field"><label for="feeFixedPerJob">Fixed fee per job</label><input id="feeFixedPerJob" name="feeFixedPerJob" type="number" inputmode="decimal" step="any" aria-describedby="feeFixedPerJob-help"><small id="feeFixedPerJob-help">Flat transaction or listing fee per job.</small></div>
+<div class="field"><label for="monthlyFixedCosts">Monthly fixed costs</label><input id="monthlyFixedCosts" name="monthlyFixedCosts" type="number" inputmode="decimal" step="any" aria-describedby="monthlyFixedCosts-help"><small id="monthlyFixedCosts-help">Recurring costs such as software, insurance, rent, and utilities.</small></div>
+<div class="field"><label for="jobsPerMonth">Jobs per month</label><input id="jobsPerMonth" name="jobsPerMonth" type="number" inputmode="decimal" step="any" aria-describedby="jobsPerMonth-help"><small id="jobsPerMonth-help">Typical completed jobs per month. Must be greater than 0.</small></div></div>
+<p><button class="primary" id="calculate" type="button">Calculate my price floor</button></p>
+<div id="errors" role="alert"></div></section>
+
+<section class="panel" id="output" aria-labelledby="results" aria-live="polite" hidden>
+<h2 id="results">Your price floor</h2><div class="results" id="cards"></div>
+<p id="status"></p>
+<h3>Cost breakdown</h3><div id="breakdown"></div>
+<h3>Stress tests</h3><p>Each line changes one driver and recalculates break-even.</p><div id="stress"></div>
+</section>
+
+<section class="panel" aria-labelledby="next"><h2 id="next">Need the deeper check for your kind of work?</h2>
+<p>This free checker gives one price floor from the numbers above. The published tools below go further for specific workflows:</p>
+<ul>
+<li><strong>Bakery Recipe Cost Auditor</strong> — <a href="https://preflightlab.gumroad.com/l/wrssl">https://preflightlab.gumroad.com/l/wrssl</a><br>Free version: <a href="https://preflightlab.gumroad.com/l/zysvr">https://preflightlab.gumroad.com/l/zysvr</a></li>
+<li><strong>Cleaning Route Profit Auditor</strong> — <a href="https://preflightlab.gumroad.com/l/ulflbd">https://preflightlab.gumroad.com/l/ulflbd</a><br>Free version: <a href="https://preflightlab.gumroad.com/l/uhsfas">https://preflightlab.gumroad.com/l/uhsfas</a></li>
+<li><strong>Freelance Hold &amp; Capacity Planner</strong> — <a href="https://preflightlab.gumroad.com/l/opicxz">https://preflightlab.gumroad.com/l/opicxz</a><br>Free version: <a href="https://preflightlab.gumroad.com/l/wqeyy">https://preflightlab.gumroad.com/l/wqeyy</a></li>
+<li><strong>Irregular Income Budget Planner</strong> — <a href="https://preflightlab.gumroad.com/l/orxjey">https://preflightlab.gumroad.com/l/orxjey</a><br>Free version: <a href="https://preflightlab.gumroad.com/l/bgfsy">https://preflightlab.gumroad.com/l/bgfsy</a></li>
+</ul><p>Costing the driving for one recurring cleaning stop? <a href="cleaning-drive-time-cost.html">Cleaning Drive-Time Cost Calculator</a>.</p></section>
+<footer><p>For planning and estimation only. Results depend entirely on the numbers you enter and do not guarantee profit or sales. This tool does not calculate income tax, sales tax, or VAT, and does not provide tax, legal, or financial advice. Built with AI assistance; the calculations were checked against independent tests.</p></footer>
+</main>
+<script>
+"use strict";
+/* CALC_START */
+/**
+ * Price Floor Checker — pure, dependency-free calculation engine.
+ *
+ * Accepts strictly finite numeric inputs (UI layer parses strings before calling).
+ * Never mutates input, performs no I/O, and returns unrounded numeric results.
+ *
+ * @param {object} input
+ * @param {number} input.currentPrice
+ * @param {number} input.targetProfitPerJob
+ * @param {number} input.directCost
+ * @param {number} input.hours
+ * @param {number} input.hourlyRate
+ * @param {number} input.travelOtherVariable
+ * @param {number} input.feeRatePercent
+ * @param {number} input.feeFixedPerJob
+ * @param {number} input.monthlyFixedCosts
+ * @param {number} input.jobsPerMonth
+ * @returns {{ ok: true, [key: string]: any } | { ok: false, errors: Array<{ field: string, code: string, message: string }> }}
+ */
+function calculatePriceFloor(input) {
+  const REQUIRED_FIELDS = [
+    "currentPrice",
+    "targetProfitPerJob",
+    "directCost",
+    "hours",
+    "hourlyRate",
+    "travelOtherVariable",
+    "feeRatePercent",
+    "feeFixedPerJob",
+    "monthlyFixedCosts",
+    "jobsPerMonth"
+  ];
+
+  const FIELD_LABELS = {
+    currentPrice: "Current price",
+    targetProfitPerJob: "Target profit per job",
+    directCost: "Direct cost",
+    hours: "Hours per job",
+    hourlyRate: "Hourly rate",
+    travelOtherVariable: "Travel & other variable costs",
+    feeRatePercent: "Percentage fee rate",
+    feeFixedPerJob: "Fixed fee per job",
+    monthlyFixedCosts: "Monthly fixed costs",
+    jobsPerMonth: "Jobs per month"
+  };
+
+  const normalizeZero = (value) => (Object.is(value, -0) ? 0 : value);
+
+  if (input === null || typeof input !== "object" || Array.isArray(input)) {
+    return {
+      ok: false,
+      errors: [
+        {
+          field: "input",
+          code: "INVALID_INPUT",
+          message: "Input must be an object containing all required numeric fields."
+        }
+      ]
+    };
+  }
+
+  const errors = [];
+
+  for (let i = 0; i < REQUIRED_FIELDS.length; i += 1) {
+    const field = REQUIRED_FIELDS[i];
+    const label = FIELD_LABELS[field];
+    const value = input[field];
+
+    if (typeof value !== "number" || !Number.isFinite(value)) {
+      errors.push({
+        field,
+        code: "NOT_FINITE_NUMBER",
+        message: `${label} must be a finite number.`
+      });
+      continue;
+    }
+
+    if (field === "jobsPerMonth") {
+      if (value <= 0) {
+        errors.push({
+          field,
+          code: "NON_POSITIVE",
+          message: `${label} must be greater than 0.`
+        });
+      }
+      continue;
+    }
+
+    if (field === "feeRatePercent") {
+      if (value < 0 || value >= 100) {
+        errors.push({
+          field,
+          code: "OUT_OF_RANGE",
+          message: `${label} must be at least 0 and less than 100.`
+        });
+      }
+      continue;
+    }
+
+    if (value < 0) {
+      errors.push({
+        field,
+        code: "NEGATIVE_VALUE",
+        message: `${label} cannot be negative.`
+      });
+    }
+  }
+
+  if (errors.length > 0) {
+    return { ok: false, errors };
+  }
+
+  const currentPrice = input.currentPrice;
+  const targetProfitPerJob = input.targetProfitPerJob;
+  const directCost = input.directCost;
+  const hours = input.hours;
+  const hourlyRate = input.hourlyRate;
+  const travelOtherVariable = input.travelOtherVariable;
+  const feeRatePercent = input.feeRatePercent;
+  const feeFixedPerJob = input.feeFixedPerJob;
+  const monthlyFixedCosts = input.monthlyFixedCosts;
+  const jobsPerMonth = input.jobsPerMonth;
+
+  const feeRate = feeRatePercent / 100;
+  const netMultiplier = 1 - feeRate;
+
+  const laborCost = hours * hourlyRate;
+  const directAndVariableCost = directCost + travelOtherVariable;
+  const allocatedFixedCostPerJob = monthlyFixedCosts / jobsPerMonth;
+
+  const totalCostBeforePercentFee =
+    directAndVariableCost +
+    laborCost +
+    feeFixedPerJob +
+    allocatedFixedCostPerJob;
+
+  const breakEvenPrice = totalCostBeforePercentFee / netMultiplier;
+  const targetProfitPrice =
+    (totalCostBeforePercentFee + targetProfitPerJob) / netMultiplier;
+
+  const currentPercentFee = currentPrice * feeRate;
+  const currentProfit =
+    currentPrice * netMultiplier - totalCostBeforePercentFee;
+
+  const currentMarginPercent =
+    currentPrice > 0 ? (currentProfit / currentPrice) * 100 : null;
+
+  const discountFloorPrice = breakEvenPrice;
+  const rawDiscountHeadroomPercent =
+    currentPrice > 0
+      ? ((currentPrice - breakEvenPrice) / currentPrice) * 100
+      : null;
+  const maxDiscountPercent =
+    rawDiscountHeadroomPercent === null
+      ? null
+      : Math.max(0, rawDiscountHeadroomPercent);
+  const isBelowBreakEven = currentPrice < breakEvenPrice;
+
+  // Sensitivity 1: Direct & variable costs +10%
+  const directAndVariablePlus10TotalCost =
+    directAndVariableCost * 1.1 +
+    laborCost +
+    feeFixedPerJob +
+    allocatedFixedCostPerJob;
+  const directAndVariablePlus10BreakEven =
+    directAndVariablePlus10TotalCost / netMultiplier;
+
+  // Sensitivity 2: Time +20%
+  const timePlus20TotalCost =
+    directAndVariableCost +
+    hours * 1.2 * hourlyRate +
+    feeFixedPerJob +
+    allocatedFixedCostPerJob;
+  const timePlus20BreakEven = timePlus20TotalCost / netMultiplier;
+
+  // Sensitivity 3: Jobs per month -25% (floor at 1 when jobsPerMonth >= 1;
+  // keep strictly positive value when 0 < jobsPerMonth < 1)
+  const rawStressedJobs = jobsPerMonth * 0.75;
+  const jobsMinus25FloorApplied = jobsPerMonth >= 1 && rawStressedJobs < 1;
+  const jobsMinus25EffectiveJobs =
+    jobsPerMonth >= 1
+      ? Math.max(1, rawStressedJobs)
+      : rawStressedJobs > 0
+        ? rawStressedJobs
+        : jobsPerMonth;
+  const jobsMinus25AllocatedFixed =
+    monthlyFixedCosts / jobsMinus25EffectiveJobs;
+  const jobsMinus25TotalCost =
+    directAndVariableCost +
+    laborCost +
+    feeFixedPerJob +
+    jobsMinus25AllocatedFixed;
+  const jobsMinus25BreakEven = jobsMinus25TotalCost / netMultiplier;
+
+  const numericCheck = [
+    laborCost,
+    directAndVariableCost,
+    allocatedFixedCostPerJob,
+    totalCostBeforePercentFee,
+    breakEvenPrice,
+    targetProfitPrice,
+    currentPercentFee,
+    currentProfit,
+    directAndVariablePlus10BreakEven,
+    timePlus20BreakEven,
+    jobsMinus25BreakEven
+  ];
+
+  if (
+    currentMarginPercent !== null &&
+    !Number.isFinite(currentMarginPercent)
+  ) {
+    numericCheck.push(currentMarginPercent);
+  }
+  if (
+    rawDiscountHeadroomPercent !== null &&
+    !Number.isFinite(rawDiscountHeadroomPercent)
+  ) {
+    numericCheck.push(rawDiscountHeadroomPercent);
+  }
+
+  for (let i = 0; i < numericCheck.length; i += 1) {
+    if (!Number.isFinite(numericCheck[i])) {
+      return {
+        ok: false,
+        errors: [
+          {
+            field: "input",
+            code: "NUMERIC_OVERFLOW",
+            message:
+              "Calculated values exceeded finite limits. Please enter smaller numbers."
+          }
+        ]
+      };
+    }
+  }
+
+  return {
+    ok: true,
+    laborCost: normalizeZero(laborCost),
+    directAndVariableCost: normalizeZero(directAndVariableCost),
+    allocatedFixedCostPerJob: normalizeZero(allocatedFixedCostPerJob),
+    totalCostBeforePercentFee: normalizeZero(totalCostBeforePercentFee),
+    breakEvenPrice: normalizeZero(breakEvenPrice),
+    targetProfitPrice: normalizeZero(targetProfitPrice),
+    currentPercentFee: normalizeZero(currentPercentFee),
+    currentProfit: normalizeZero(currentProfit),
+    currentMarginPercent:
+      currentMarginPercent === null
+        ? null
+        : normalizeZero(currentMarginPercent),
+    discountFloorPrice: normalizeZero(discountFloorPrice),
+    maxDiscountPercent:
+      maxDiscountPercent === null ? null : normalizeZero(maxDiscountPercent),
+    rawDiscountHeadroomPercent:
+      rawDiscountHeadroomPercent === null
+        ? null
+        : normalizeZero(rawDiscountHeadroomPercent),
+    isBelowBreakEven,
+    sensitivity: {
+      directAndVariablePlus10BreakEven: normalizeZero(
+        directAndVariablePlus10BreakEven
+      ),
+      timePlus20BreakEven: normalizeZero(timePlus20BreakEven),
+      jobsMinus25BreakEven: normalizeZero(jobsMinus25BreakEven),
+      jobsMinus25EffectiveJobs: normalizeZero(jobsMinus25EffectiveJobs),
+      jobsMinus25FloorApplied
+    }
+  };
+}
+/* CALC_END */
+const FIELDS=["currentPrice", "targetProfitPerJob", "directCost", "hours", "hourlyRate", "travelOtherVariable", "feeRatePercent", "feeFixedPerJob", "monthlyFixedCosts", "jobsPerMonth"];
+const PRESETS={
+"Bakery custom order (example)":{currentPrice:85,targetProfitPerJob:20,directCost:18,hours:1.5,hourlyRate:24,travelOtherVariable:4,feeRatePercent:3,feeFixedPerJob:.30,monthlyFixedCosts:480,jobsPerMonth:30},
+"Cleaning visit (example)":{currentPrice:140,targetProfitPerJob:25,directCost:8,hours:2.5,hourlyRate:28,travelOtherVariable:9,feeRatePercent:2.9,feeFixedPerJob:.30,monthlyFixedCosts:600,jobsPerMonth:40},
+"Freelance project (example)":{currentPrice:650,targetProfitPerJob:150,directCost:25,hours:6,hourlyRate:65,travelOtherVariable:0,feeRatePercent:5,feeFixedPerJob:0,monthlyFixedCosts:400,jobsPerMonth:8},
+"Irregular-income callout (example)":{currentPrice:320,targetProfitPerJob:80,directCost:40,hours:3,hourlyRate:45,travelOtherVariable:25,feeRatePercent:3.5,feeFixedPerJob:.50,monthlyFixedCosts:540,jobsPerMonth:6}
+};
+const money=n=>new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const pct=n=>n===null?"N/A":money(n)+"%";
+function setValues(v){FIELDS.forEach(k=>document.getElementById(k).value=v[k]);calculate();}
+Object.entries(PRESETS).forEach(([name,v])=>{const b=document.createElement("button");b.type="button";b.textContent=name;b.onclick=()=>setValues(v);document.getElementById("presetButtons").appendChild(b);});
+function table(rows){return "<table><tbody>"+rows.map(r=>"<tr><th>"+r[0]+"</th><td>"+r[1]+"</td></tr>").join("")+"</tbody></table>";}
+function calculate(){
+ const input={};FIELDS.forEach(k=>{const raw=document.getElementById(k).value.trim();input[k]=raw===""?NaN:Number(raw);});
+ const r=calculatePriceFloor(input), err=document.getElementById("errors"), out=document.getElementById("output");
+ FIELDS.forEach(k=>document.getElementById(k).removeAttribute("aria-invalid"));
+ if(!r.ok){out.hidden=true;err.innerHTML="<p>Please fix:</p><ul>"+r.errors.map(e=>"<li>"+e.message+"</li>").join("")+"</ul>";
+  r.errors.forEach(e=>{const el=document.getElementById(e.field);if(el)el.setAttribute("aria-invalid","true");});return;}
+ err.innerHTML="";out.hidden=false;
+ const cards=[["Break-even / discount floor",money(r.breakEvenPrice)],["Target-profit price",money(r.targetProfitPrice)],["Current profit per job",money(r.currentProfit)],["Current margin",pct(r.currentMarginPercent)],["Maximum discount before break-even",pct(r.maxDiscountPercent)]];
+ document.getElementById("cards").innerHTML=cards.map(c=>'<div class="result"><span>'+c[0]+'</span><strong>'+c[1]+'</strong></div>').join("");
+ document.getElementById("status").textContent=input.currentPrice===0?"Enter a current price above 0 to see margin and maximum discount.":r.isBelowBreakEven?"Your current price is below the break-even implied by these inputs, so safe discount room is 0%.":r.maxDiscountPercent===0?"You are priced at break-even on these inputs (0% discount room).":"On these inputs, you can discount up to "+money(r.maxDiscountPercent)+"% before reaching break-even.";
+ document.getElementById("breakdown").innerHTML=table([["Time cost",money(r.laborCost)],["Direct + variable",money(r.directAndVariableCost)],["Monthly fixed costs allocated per job",money(r.allocatedFixedCostPerJob)],["Total before percentage fee",money(r.totalCostBeforePercentFee)],["Percentage fee at current price",money(r.currentPercentFee)]]);
+ document.getElementById("stress").innerHTML=table([["Direct & variable costs +10%",money(r.sensitivity.directAndVariablePlus10BreakEven)],["Time +20%",money(r.sensitivity.timePlus20BreakEven)],["Jobs per month −25% ("+r.sensitivity.jobsMinus25EffectiveJobs+" jobs/month"+(r.sensitivity.jobsMinus25FloorApplied?", floored at 1":"")+")",money(r.sensitivity.jobsMinus25BreakEven)]]);
+}
+document.getElementById("calculate").addEventListener("click",calculate);
+FIELDS.forEach(k=>document.getElementById(k).addEventListener("input",calculate));
+setValues(Object.values(PRESETS)[0]);
+</script></body></html>

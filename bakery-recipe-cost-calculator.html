@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bakery Recipe Cost Calculator: Ingredient Cost per Unit (Free) | Preflight Lab</title>
+<meta name="description" content="Work out the ingredient cost of one bakery recipe, the cost per finished item, and the ingredient cost as a share of your selling price. Free, browser-only, no tracking.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}label{font-weight:700;display:block}
+input{width:100%;font-size:1.05rem;padding:10px;border:1px solid #9fb0bd;border-radius:9px;margin:5px 0}small{color:var(--muted)}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:1rem}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.result{border:1px solid var(--line);border-radius:14px;padding:16px}
+.result span{display:block;color:var(--muted);font-weight:650}.result strong{font-size:1.7rem;display:block;margin-top:4px}
+#errors{color:var(--warn);font-weight:650}a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}[hidden]{display:none!important}</style>
+<style>fieldset{border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:12px 14px}legend{font-weight:700;padding:0 6px}.rowcosts{padding-left:1.2em}</style></head><body><main>
+<p><a href="index.html">← All free calculators</a></p>
+<p class="badge">Free · runs in your browser · no tracking</p>
+<h1>Bakery Recipe Cost Calculator</h1>
+<p class="lede">Enter up to five ingredients for one recipe and see what the ingredients cost for the batch, for each finished item, and as a share of the price you charge now.</p>
+<p>No account or tracking code; your entries are not sent anywhere. The starting numbers are a fictional example, not market prices. Use one currency throughout.</p>
+<section class="panel"><h2>One recipe</h2>
+<p><small>For each ingredient: what you paid for the pack, how much the pack holds, and how much of it this recipe uses. Enter the amount used in the <strong>same unit</strong> as the pack amount (for example both in grams). This page does not convert units. Leave an unused ingredient row completely blank.</small></p>
+<div id="rows"></div>
+<div class="grid"><div><label for="units">Finished items from this batch</label><input id="units" type="number" inputmode="numeric" step="1" value="12"><small>Whole number, at least 1.</small></div><div><label for="sellPrice">Current selling price per item (optional)</label><input id="sellPrice" type="number" inputmode="decimal" step="any" value="3.50"><small>Leave blank or 0 to skip the cost share.</small></div></div>
+<div id="errors" role="alert"></div></section>
+<section class="panel" id="output" aria-live="polite" hidden><h2>Result</h2><div class="results" id="cards"></div><h3>Ingredient cost in this batch</h3><ul class="rowcosts" id="rowcosts"></ul><p id="status"></p></section>
+<section class="panel"><h2>How it calculates</h2>
+<ul>
+<li><strong>Ingredient cost</strong> = pack price × amount used ÷ pack amount</li>
+<li><strong>Batch ingredient cost</strong> = sum of the ingredient costs</li>
+<li><strong>Ingredient cost per item</strong> = batch ingredient cost ÷ finished items</li>
+<li><strong>Ingredient cost share of price</strong> = ingredient cost per item ÷ selling price × 100. Shown as “—” when the price is blank or 0.</li>
+</ul>
+<h3>Worked example (fictional)</h3>
+<p>A batch of 12 muffins. Flour: a 1,000 g bag at 2.40, recipe uses 300 g → 0.72. Butter: a 250 g block at 3.00, recipe uses 125 g → 1.50. Eggs: 12 at 4.20, recipe uses 2 → 0.70. Sugar: 1,000 g at 1.80, recipe uses 200 g → 0.36. Batch ingredient cost 3.28; per muffin 3.28 ÷ 12 ≈ 0.27. Sold at 3.50, ingredients are about 7.8% of the price. These are the starting numbers above.</p></section>
+<section class="panel"><h2>What this page does not do</h2>
+<p>This is the <strong>ingredient cost only</strong>. It is not the full cost of the item and it does not tell you a profit or a price to charge. It leaves out labor, overhead, packaging, payment or platform fees, waste and trim, target margins, suggested prices, unit conversion (grams to cups and similar), more than one recipe, saving or export, and batch scaling.</p>
+<p>Related published tool: <strong>Bakery Recipe Cost Auditor</strong> ($24) — an offline HTML bundle that adds labor, packaging, overhead and fees, waste %, unit conversion within mass, volume and count, an ingredient library across many recipes, a price-shock audit, JSON/CSV export, and a batch scaler. See the product page for exactly what it covers:<br>
+<a href="https://preflightlab.gumroad.com/l/wrssl">https://preflightlab.gumroad.com/l/wrssl</a><br>
+Its free one-recipe version on Gumroad: <a href="https://preflightlab.gumroad.com/l/zysvr">https://preflightlab.gumroad.com/l/zysvr</a></p>
+<p>Need a price from your own costs and time? <a href="price-floor-checker.html">Price Floor Checker</a>.</p>
+<p><small>Checked in desktop Chromium at 1280px and 360px widths. Not tested on real phones or in Safari, Firefox, or Edge.</small></p></section>
+<footer><p>For planning and estimation only. Results depend entirely on the numbers you enter and do not guarantee profit or sales. This page does not provide tax, legal, or financial advice. Built with AI assistance; the calculations were checked against independent tests.</p></footer>
+<script>
+"use strict";
+/* CALC_START */
+function bakeryRecipeCost(i){
+ const bad=m=>({ok:false,errors:[{field:"input",message:m}]});
+ if(i===null||typeof i!=="object"||Array.isArray(i))return bad("Input must be an object.");
+ if(!Array.isArray(i.rows))return bad("Ingredient rows are missing.");
+ if(i.rows.length>5)return bad("This page takes at most 5 ingredients.");
+ const errors=[],used=[];
+ const isBlank=v=>v===null||v===undefined||v==="";
+ const num=(v,label,f)=>{if(typeof v!=="number"||!Number.isFinite(v)){errors.push({field:f,message:label+" must be a number."});return false;}return true;};
+ i.rows.forEach((r,k)=>{
+  const n=k+1,name=(r&&typeof r.name==="string")?r.name.trim():"";
+  const p=r?r.price:null,q=r?r.packAmount:null,u=r?r.usedAmount:null;
+  if(isBlank(p)&&isBlank(q)&&isBlank(u)){if(name!=="")errors.push({field:"row"+n,message:"Ingredient "+n+" ("+name+") has a name but no numbers. Fill in all three numbers or clear the name."});return;}
+  if(isBlank(p)||isBlank(q)||isBlank(u)){errors.push({field:"row"+n,message:"Ingredient "+n+": fill in pack price, pack amount, and amount used, or leave all three blank."});return;}
+  const a=num(p,"Ingredient "+n+" pack price","row"+n),b=num(q,"Ingredient "+n+" pack amount","row"+n),c=num(u,"Ingredient "+n+" amount used","row"+n);
+  if(!(a&&b&&c))return;
+  if(p<0)errors.push({field:"row"+n,message:"Ingredient "+n+" pack price cannot be negative."});
+  if(q<=0)errors.push({field:"row"+n,message:"Ingredient "+n+" pack amount must be greater than 0."});
+  if(u<0)errors.push({field:"row"+n,message:"Ingredient "+n+" amount used cannot be negative."});
+  if(p>=0&&q>0&&u>=0)used.push({row:n,name,cost:p*u/q});
+ });
+ if(isBlank(i.units))errors.push({field:"units",message:"Finished items must be filled in."});
+ else if(typeof i.units!=="number"||!Number.isFinite(i.units))errors.push({field:"units",message:"Finished items must be a number."});
+ else if(!Number.isInteger(i.units)||i.units<1)errors.push({field:"units",message:"Finished items must be a whole number of at least 1."});
+ let sell=null;
+ if(!isBlank(i.sellPrice)){
+  if(typeof i.sellPrice!=="number"||!Number.isFinite(i.sellPrice))errors.push({field:"sellPrice",message:"Selling price must be a number, or leave it blank."});
+  else if(i.sellPrice<0)errors.push({field:"sellPrice",message:"Selling price cannot be negative."});
+  else sell=i.sellPrice;}
+ if(!errors.length&&used.length===0)errors.push({field:"rows",message:"Enter at least one ingredient."});
+ if(errors.length)return{ok:false,errors};
+ const batchCost=used.reduce((s,r)=>s+r.cost,0),perItem=batchCost/i.units;
+ const costShare=(sell!==null&&sell>0)?perItem/sell*100:null;
+ const r={ok:true,rows:used,batchCost,perItem,costShare};
+ if(![batchCost,perItem].every(Number.isFinite)||used.some(x=>!Number.isFinite(x.cost))||(costShare!==null&&!Number.isFinite(costShare)))return bad("Numbers are too large to calculate reliably. Check for extra digits.");
+ return r;
+}
+/* CALC_END */
+const START=[["Flour (g)",2.40,1000,300],["Butter (g)",3.00,250,125],["Eggs (each)",4.20,12,2],["Sugar (g)",1.80,1000,200],["","","",""]];
+const rowsEl=document.getElementById("rows");
+rowsEl.innerHTML=START.map((s,k)=>{const n=k+1;return '<fieldset><legend>Ingredient '+n+'</legend><div class="grid">'+
+ '<div><label for="name'+n+'">Name (optional)</label><input id="name'+n+'" type="text" autocomplete="off" value="'+s[0]+'"></div>'+
+ '<div><label for="price'+n+'">Pack price</label><input id="price'+n+'" type="number" inputmode="decimal" step="any" value="'+s[1]+'"></div>'+
+ '<div><label for="pack'+n+'">Pack amount</label><input id="pack'+n+'" type="number" inputmode="decimal" step="any" value="'+s[2]+'"></div>'+
+ '<div><label for="used'+n+'">Amount used (same unit)</label><input id="used'+n+'" type="number" inputmode="decimal" step="any" value="'+s[3]+'"></div>'+
+ '</div></fieldset>';}).join("");
+const m=n=>new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const pct=n=>new Intl.NumberFormat(undefined,{minimumFractionDigits:1,maximumFractionDigits:1}).format(n)+"%";
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function val(id){const el=document.getElementById(id);if(el.validity&&el.validity.badInput)return NaN;const r=el.value.trim();return r===""?null:Number(r);}
+function run(){
+ const rows=[1,2,3,4,5].map(n=>({name:document.getElementById("name"+n).value,price:val("price"+n),packAmount:val("pack"+n),usedAmount:val("used"+n)}));
+ const r=bakeryRecipeCost({rows,units:val("units"),sellPrice:val("sellPrice")}),e=document.getElementById("errors"),o=document.getElementById("output");
+ if(!r.ok){o.hidden=true;e.innerHTML="<p>Please fix:</p><ul>"+r.errors.map(x=>"<li>"+esc(x.message)+"</li>").join("")+"</ul>";return;}
+ e.innerHTML="";o.hidden=false;
+ const c=[["Batch ingredient cost",m(r.batchCost)],["Ingredient cost per item",m(r.perItem)],["Ingredient cost share of price",r.costShare===null?"—":pct(r.costShare)]];
+ document.getElementById("cards").innerHTML=c.map(x=>'<div class="result"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");
+ document.getElementById("rowcosts").innerHTML=r.rows.map(x=>"<li>"+esc(x.name||("Ingredient "+x.row))+": "+m(x.cost)+"</li>").join("");
+ document.getElementById("status").textContent="Ingredients alone cost "+m(r.perItem)+" per item on these numbers, before labor, packaging, overhead, fees, or waste."+(r.costShare===null?" Enter a selling price above 0 to see the cost share.":"");}
+rowsEl.addEventListener("input",run);["units","sellPrice"].forEach(k=>document.getElementById(k).addEventListener("input",run));run();
+</script>
+</main></body></html>

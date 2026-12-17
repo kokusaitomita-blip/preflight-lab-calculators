@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Irregular Income Calculator: Summarise Up to 6 Months of Freelance Income (Free) | Preflight Lab</title>
+<meta name="description" content="Enter up to six months of irregular or freelance income and see the lowest, median, average, and highest month and the gap between them. Free, browser-only, no tracking.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}label{font-weight:700;display:block}
+input{width:100%;font-size:1.05rem;padding:10px;border:1px solid #9fb0bd;border-radius:9px;margin:5px 0}small{color:var(--muted)}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:1rem}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.result{border:1px solid var(--line);border-radius:14px;padding:16px}
+.result span{display:block;color:var(--muted);font-weight:650}.result strong{font-size:1.7rem;display:block;margin-top:4px}
+#errors{color:var(--warn);font-weight:650}a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}[hidden]{display:none!important}</style>
+</head><body><main>
+<p><a href="index.html">← All free calculators</a></p>
+<p class="badge">Free · runs in your browser · no tracking</p>
+<h1>Irregular Income Calculator</h1>
+<p class="lede">When every month pays differently, one number hides a lot. Enter up to six recent months and see the low, the middle, the average, the high, and how far apart they are.</p>
+<p>No account or tracking code; your entries are not sent anywhere. The starting numbers are a fictional example. Use one currency throughout.</p>
+<section class="panel"><h2>Recent monthly income</h2>
+<p><small>Enter what came in each month. Leave a month <strong>blank</strong> if you do not want it counted. Enter <strong>0</strong> for a month where nothing came in: a 0 is counted as a real month.</small></p>
+<div class="grid" id="months"></div>
+<div id="errors" role="alert"></div></section>
+<section class="panel" id="output" aria-live="polite" hidden><h2>Result</h2><div class="results" id="cards"></div><p id="status"></p></section>
+<section class="panel"><h2>How it calculates</h2>
+<ul>
+<li><strong>Months counted</strong> = months with a number entered (blank months are skipped, 0 counts)</li>
+<li><strong>Lowest / Highest</strong> = smallest / largest month entered</li>
+<li><strong>Median</strong> = the middle month after sorting. With an even number of months, the average of the two middle months.</li>
+<li><strong>Average</strong> = total of the months entered ÷ months counted</li>
+<li><strong>Gap</strong> = highest − lowest</li>
+</ul>
+<h3>Worked example (fictional)</h3>
+<p>Six months: 4,200, 1,800, 3,100, 0, 5,600, 2,400. Sorted: 0, 1,800, 2,400, 3,100, 4,200, 5,600. Lowest 0, highest 5,600, gap 5,600. Median (2,400 + 3,100) ÷ 2 = 2,750. Average 17,100 ÷ 6 = 2,850. These are the starting numbers above.</p></section>
+<section class="panel"><h2>What this page does not do</h2>
+<p>It only summarises the numbers you typed in. It does not suggest a monthly amount to budget on, and it does not plan ahead: no 12-month budget, no tax set-aside, no essential or flexible spending, no buffer target or shortfall, no spreading of quarterly or annual bills, no dashboard or checks.</p>
+<p>Related published tool: <strong>Irregular Income Budget Planner</strong> ($9.99) — a Microsoft Excel workbook for one year that sets a cautious baseline from 12 months of income and adds income and expense logs, bill set-asides, a buffer, and a 12-month dashboard. See the product page for exactly what it covers:<br>
+<a href="https://preflightlab.gumroad.com/l/orxjey">https://preflightlab.gumroad.com/l/orxjey</a><br>
+Free baseline version on Gumroad: <a href="https://preflightlab.gumroad.com/l/bgfsy">https://preflightlab.gumroad.com/l/bgfsy</a></p>
+<p><small>Checked in desktop Chromium at 1280px and 360px widths. Not tested on real phones or in Safari, Firefox, or Edge.</small></p></section>
+<footer><p>This is a summary of past numbers you entered, not a forecast. It does not provide tax, legal, or financial advice. Built with AI assistance; the calculations were checked against independent tests.</p></footer>
+<script>
+"use strict";
+/* CALC_START */
+function incomeSummary(i){
+ const bad=m=>({ok:false,errors:[{field:"input",message:m}]});
+ if(i===null||typeof i!=="object"||Array.isArray(i)||!Array.isArray(i.months))return bad("Months are missing.");
+ if(i.months.length>6)return bad("This page takes at most 6 months.");
+ const errors=[],vals=[];
+ i.months.forEach((v,k)=>{const n=k+1;
+  if(v===null||v===undefined||v==="")return;
+  if(typeof v!=="number"||!Number.isFinite(v)){errors.push({field:"m"+n,message:"Month "+n+" must be a number, or leave it blank."});return;}
+  if(v<0){errors.push({field:"m"+n,message:"Month "+n+" cannot be negative. Enter 0 for a month with no income."});return;}
+  vals.push(v);});
+ if(errors.length)return{ok:false,errors};
+ if(vals.length===0)return{ok:false,errors:[{field:"months",message:"Enter at least one month (0 counts as a month)."}]};
+ const s=vals.slice().sort((a,b)=>a-b),n=s.length,total=s.reduce((a,b)=>a+b,0);
+ const median=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;
+ const r={ok:true,count:n,lowest:s[0],median,average:total/n,highest:s[n-1],gap:s[n-1]-s[0]};
+ if(![r.median,r.average,r.gap].every(Number.isFinite))return bad("Numbers are too large to calculate reliably. Check for extra digits.");
+ return r;
+}
+/* CALC_END */
+const START=[4200,1800,3100,0,5600,2400];
+document.getElementById("months").innerHTML=START.map((v,k)=>{const n=k+1;return '<div><label for="m'+n+'">Month '+n+'</label><input id="m'+n+'" type="number" inputmode="decimal" step="any" value="'+v+'"></div>';}).join("");
+const m=n=>new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+function val(id){const el=document.getElementById(id);if(el.validity&&el.validity.badInput)return NaN;const r=el.value.trim();return r===""?null:Number(r);}
+function run(){const months=[1,2,3,4,5,6].map(n=>val("m"+n));
+ const r=incomeSummary({months}),e=document.getElementById("errors"),o=document.getElementById("output");
+ if(!r.ok){o.hidden=true;e.innerHTML="<p>Please fix:</p><ul>"+r.errors.map(x=>"<li>"+x.message+"</li>").join("")+"</ul>";return;}
+ e.innerHTML="";o.hidden=false;
+ const c=[["Months counted",String(r.count)],["Lowest month",m(r.lowest)],["Median month",m(r.median)],["Average month",m(r.average)],["Highest month",m(r.highest)],["Gap, highest − lowest",m(r.gap)]];
+ document.getElementById("cards").innerHTML=c.map(x=>'<div class="result"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");
+ document.getElementById("status").textContent="Across "+r.count+" month"+(r.count===1?"":"s")+", your months ranged from "+m(r.lowest)+" to "+m(r.highest)+". This summarises past entries only and is not a budget or a forecast.";}
+document.getElementById("months").addEventListener("input",run);run();
+</script>
+</main></body></html>
