@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Check a CSV File for Blank Cells, Duplicate Rows and Column Mismatches: Two Worked Examples | Preflight Lab</title>
+<meta name="description" content="Count blank cells, exact duplicate rows, rows with the wrong number of columns, repeated headers and stray spaces in a comma-separated CSV before you import it. Two worked examples from the free CSV Quick Audit.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:1rem}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:650;width:58%}td{font-variant-numeric:tabular-nums;font-weight:700}caption{text-align:left;font-weight:700;padding:4px 0}
+li{margin:4px 0}li>p{margin:0 0 4px}code{overflow-wrap:anywhere}.cta{font-size:1.1rem;font-weight:700}
+pre{background:#eef3f6;border:1px solid var(--line);border-radius:9px;padding:10px;font-size:.92rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}small{color:var(--muted)}</style>
+<link rel="canonical" href="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-check-a-csv-file-for-blank-cells-and-duplicate-rows.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Preflight Lab">
+<meta property="og:title" content="How to Check a CSV File for Blank Cells, Duplicate Rows and Column Mismatches: Two Worked Examples | Preflight Lab">
+<meta property="og:description" content="Count blank cells, exact duplicate rows, rows with the wrong number of columns, repeated headers and stray spaces in a comma-separated CSV before you import it. Two worked examples from the free CSV Quick Audit.">
+<meta property="og:url" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-check-a-csv-file-for-blank-cells-and-duplicate-rows.html">
+<meta property="og:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preflight Lab: Free quick-check calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Check a CSV File for Blank Cells, Duplicate Rows and Column Mismatches: Two Worked Examples | Preflight Lab">
+<meta name="twitter:description" content="Count blank cells, exact duplicate rows, rows with the wrong number of columns, repeated headers and stray spaces in a comma-separated CSV before you import it. Two worked examples from the free CSV Quick Audit.">
+<meta name="twitter:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to check a CSV file for blank cells, duplicate rows and column mismatches","description":"Count blank cells, exact duplicate rows, rows with the wrong number of columns, repeated headers and stray spaces in a comma-separated CSV before you import it. Two worked examples from the free CSV Quick Audit.","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-check-a-csv-file-for-blank-cells-and-duplicate-rows.html","mainEntityOfPage":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/how-to-check-a-csv-file-for-blank-cells-and-duplicate-rows.html","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Preflight Lab"},"about":{"@type":"WebApplication","name":"CSV Quick Audit","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/csv-quick-audit.html"},"isPartOf":{"@type":"WebSite","@id":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/#website","url":"https://kokusaitomita-blip.github.io/preflight-lab-calculators/"}}</script>
+</head>
+<body><main>
+<p><a href="../index.html#guides">← All free calculators and guides</a></p>
+<p class="badge">Worked-example guide · free · no tracking</p>
+<h1>How to check a CSV file for blank cells, duplicate rows and column mismatches</h1>
+<p class="lede">Before a CSV goes into another tool, a quick count of blank cells, repeated rows, short or long rows, repeated headers and stray spaces shows where to look. This guide runs the free CSV Quick Audit on two small made-up files.</p>
+<p>Every count and row number below was produced by running the CSV Quick Audit page in a browser on the CSV shown. Both files are fictional orders, not real data.</p>
+<section class="panel"><h2>What each check means</h2>
+<ul><li><strong>Data rows</strong>: records after the header row. Blank lines are skipped.</li><li><strong>Columns</strong>: cells in the header row. Every data row is compared with it.</li><li><strong>Blank cells</strong>: data cells with nothing in them. A cell of only spaces is counted under spaces instead.</li><li><strong>Duplicate rows</strong>: rows whose every cell is the same text as an earlier row. The comparison is text only, so it does not know that two different-looking rows mean the same order.</li><li><strong>Wrong column count</strong>: rows with more or fewer cells than the header, often from an unquoted comma or a missing cell.</li><li><strong>Header problems</strong>: a header cell that is blank, or a name used twice.</li><li><strong>Leading or trailing spaces</strong>: cells that start or end with whitespace, which can make <code>MUG-BLU</code> and <code>MUG-BLU </code> look the same but not match.</li></ul>
+<p>Row numbers count the header as row 1 and skip blank lines. The file line is shown too, because a quoted cell can contain a line break and push later rows down a line.</p></section>
+<section class="panel"><h2>Example 1: the page’s sample CSV</h2>
+<p>This is what the <strong>Load sample CSV</strong> button puts in. It has one problem of each kind on purpose.</p>
+<pre data-csv="start">order_id,sku,qty,unit_price,note,note
+A-1001,MUG-BLU,2,12.50,"Gift wrap, no receipt",
+A-1002,TEE-RED-M,1,18.00,,
+A-1003,TEE-RED-M ,1,18.00,"Leave at side gate
+ring twice",
+A-1002,TEE-RED-M,1,18.00,,
+A-1004,CAP-GRY,,15.00,,
+
+A-1005,MUG-BLU,1,12.50,"Said ""thanks""",,extra
+</pre>
+<table><caption>What the page shows</caption><tbody><tr><th scope="row">Data rows</th><td data-ex="start" data-k="Data rows">6</td></tr><tr><th scope="row">Columns</th><td data-ex="start" data-k="Columns">6</td></tr><tr><th scope="row">Blank cells</th><td data-ex="start" data-k="Blank cells">10</td></tr><tr><th scope="row">Duplicate row groups</th><td data-ex="start" data-k="Duplicate row groups">1</td></tr><tr><th scope="row">Extra duplicate rows</th><td data-ex="start" data-k="Extra duplicate rows">1</td></tr><tr><th scope="row">Rows with wrong column count</th><td data-ex="start" data-k="Rows with wrong column count">1</td></tr><tr><th scope="row">Blank or repeated headers</th><td data-ex="start" data-k="Blank or repeated headers">1</td></tr><tr><th scope="row">Cells with leading or trailing spaces</th><td data-ex="start" data-k="Cells with leading or trailing spaces">1</td></tr></tbody></table>
+<p>The details the page lists, copied as shown:</p>
+<ul>
+<li data-ex="start" data-find>Blank lines skipped: 1 (at line 8)</li>
+<li data-ex="start" data-find>row 7 (line 9): 7 cells, header has 6</li>
+<li data-ex="start" data-find>rows 3, 5</li>
+<li data-ex="start" data-find>“note” appears in columns 5, 6</li>
+<li data-ex="start" data-find>row 4 (line 4), column 2 “sku”: “TEE-RED-M ”</li>
+<li data-ex="start" data-find>row 6 (line 7), column 3 “qty”</li>
+</ul>
+<p>How to read it: order A-1002 appears twice (rows 3 and 5), so <span data-ex="start" data-k="Extra duplicate rows">1</span> row is extra. Row 7 has an extra cell, <code>extra</code>, past the last header. The header uses <code>note</code> twice, which many import tools reject or overwrite. Row 4’s SKU has a trailing space. Row 6 has no quantity. The address note in row 4 holds a line break inside quotes, which is why row 5 starts on line 6.</p>
+<p>Most of the <span data-ex="start" data-k="Blank cells">10</span> blank cells are optional note columns. Whether a blank is a problem depends on the column, and only you can say which ones must be filled.</p></section>
+<section class="panel"><h2>Example 2: the same orders after fixing</h2>
+<p>The duplicate A-1002 row is removed, the second header is renamed <code>gift_note</code>, the SKU space is trimmed, A-1004 gets a quantity of 1, and the extra cell is dropped.</p>
+<pre data-csv="second">order_id,sku,qty,unit_price,note,gift_note
+A-1001,MUG-BLU,2,12.50,"Gift wrap, no receipt",
+A-1002,TEE-RED-M,1,18.00,,
+A-1003,TEE-RED-M,1,18.00,"Leave at side gate
+ring twice",
+A-1004,CAP-GRY,1,15.00,,
+A-1005,MUG-BLU,1,12.50,"Said ""thanks""",
+</pre>
+<table><caption>What the page shows</caption><tbody><tr><th scope="row">Data rows</th><td data-ex="second" data-k="Data rows">5</td></tr><tr><th scope="row">Columns</th><td data-ex="second" data-k="Columns">6</td></tr><tr><th scope="row">Blank cells</th><td data-ex="second" data-k="Blank cells">7</td></tr><tr><th scope="row">Duplicate row groups</th><td data-ex="second" data-k="Duplicate row groups">0</td></tr><tr><th scope="row">Extra duplicate rows</th><td data-ex="second" data-k="Extra duplicate rows">0</td></tr><tr><th scope="row">Rows with wrong column count</th><td data-ex="second" data-k="Rows with wrong column count">0</td></tr><tr><th scope="row">Blank or repeated headers</th><td data-ex="second" data-k="Blank or repeated headers">0</td></tr><tr><th scope="row">Cells with leading or trailing spaces</th><td data-ex="second" data-k="Cells with leading or trailing spaces">0</td></tr></tbody></table>
+<p>Four checks now come back at 0. The <span data-ex="second" data-k="Blank cells">7</span> blank cells left are all in <code>note</code> and <code>gift_note</code>, which are allowed to be empty in this made-up file, so the result is what you would expect, not a clean bill of health from the page.</p></section>
+<section class="panel"><h2>Edge cases to watch</h2>
+<ul>
+<li><p><strong>Semicolon or tab files.</strong> The page reads commas only. A semicolon file such as</p><pre data-csv="edge-semicolon">id;qty
+1;2
+3;4</pre><p>comes out as <span data-ex="edge-semicolon" data-k="Columns">1</span> column, and the page warns that the file may use another separator.</p></li>
+<li><p><strong>Exact text, not meaning.</strong> In</p><pre data-csv="edge-text">sku,qty
+MUG,2
+MUG,2.0
+mug,2</pre><p>the page finds <span data-ex="edge-text" data-k="Duplicate row groups">0</span> duplicate groups: <code>2</code> and <code>2.0</code>, and <code>MUG</code> and <code>mug</code>, are different text.</p></li>
+<li><strong>An unclosed quote</strong> makes the rest of the file one cell. The page names the row where it started and marks the counts as unreliable until it is fixed.</li>
+<li><strong>Size.</strong> Up to 5 MB and 100,000 data rows. Larger files are not checked at all rather than partly.</li>
+<li>Counts here were copied from a browser set to English (United States). The page lists up to 20 rows per check, with a count of the rest.</li>
+</ul></section>
+<section class="panel"><h2>Try it with your own file</h2>
+<p class="cta"><a href="../csv-quick-audit.html">Open the free CSV Quick Audit</a></p>
+<p>It reads the file inside your browser, has no account or tracking code, and does not upload or save your file.</p>
+<p>Related published tool: <strong>Marketplace Seller Fee &amp; Listing Auditor</strong> — a fuller paid tool that audits sold SKUs from one CSV. See the product page for exactly what it covers and the format it expects:<br><a href="https://preflightlab.gumroad.com/l/vjvpwd">https://preflightlab.gumroad.com/l/vjvpwd</a></p></section>
+<footer><p>Counts from the file you give it only. It does not judge whether your data is correct, and it is not tax, accounting, legal, or financial advice. Built with AI assistance; the example figures were produced by running the page’s own code.</p></footer>
+</main></body></html>
