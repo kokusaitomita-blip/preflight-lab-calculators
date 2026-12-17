@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deadhead Rate Calculator: Rate per Loaded Mile vs Total Mile (Free) | Preflight Lab</title>
+<meta name="description" content="Turn a load offer into rate per loaded mile and rate per total mile once deadhead miles are counted, with the deadhead share of total miles. Free, browser-only, no tracking.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}label{font-weight:700;display:block}
+input{width:100%;font-size:1.05rem;padding:10px;border:1px solid #9fb0bd;border-radius:9px;margin:5px 0}small{color:var(--muted)}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:1rem}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.result{border:1px solid var(--line);border-radius:14px;padding:16px}
+.result span{display:block;color:var(--muted);font-weight:650}.result strong{font-size:1.7rem;display:block;margin-top:4px}
+#errors{color:var(--warn);font-weight:650}a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}[hidden]{display:none!important}</style>
+</head><body><main>
+<p><a href="index.html">← All free calculators</a></p>
+<p class="badge">Free · runs in your browser · no tracking</p>
+<h1>Deadhead Rate Calculator</h1>
+<p class="lede">A rate quoted per loaded mile looks different once you count the empty miles to the pickup. Enter the offer, the loaded miles and the deadhead miles to see both rates side by side.</p>
+<p>No account or tracking code; your entries are not sent anywhere. The starting numbers are a fictional example, not market rates.</p>
+<section class="panel"><h2>One offer</h2>
+<div class="grid"><div><label for="offer">Offer amount</label><input id="offer" type="number" inputmode="decimal" step="any" value="2105"><small>What the load pays in total. Greater than 0.</small></div><div><label for="loaded">Loaded miles</label><input id="loaded" type="number" inputmode="decimal" step="any" value="720"><small>Pickup to delivery. Greater than 0.</small></div><div><label for="deadhead">Deadhead miles</label><input id="deadhead" type="number" inputmode="decimal" step="any" value="95"><small>Empty miles you drive for this load. 0 or more.</small></div></div>
+<div id="errors" role="alert"></div></section>
+<section class="panel" id="output" aria-live="polite" hidden><h2>Result</h2><div class="results" id="cards"></div><p id="status"></p></section>
+<section class="panel"><h2>How it calculates</h2>
+<ul>
+<li><strong>Total miles</strong> = loaded miles + deadhead miles</li>
+<li><strong>Rate per loaded mile</strong> = offer ÷ loaded miles</li>
+<li><strong>Rate per total mile</strong> = offer ÷ total miles</li>
+<li><strong>Deadhead share</strong> = deadhead miles ÷ total miles × 100</li>
+<li><strong>Difference</strong> = rate per loaded mile − rate per total mile</li>
+</ul>
+<h3>Worked example (fictional)</h3>
+<p>An offer of 2,105 for 720 loaded miles with 95 deadhead miles. Total 815 miles. Per loaded mile 2,105 ÷ 720 ≈ 2.92; per total mile 2,105 ÷ 815 ≈ 2.58; difference about 0.34 per mile. Deadhead is 95 ÷ 815 ≈ 11.7% of total miles. These are the starting numbers above.</p></section>
+<section class="panel"><h2>What this page does not do</h2>
+<p>These are <strong>rates, not profit</strong>. The page does not include fuel, fixed costs, maintenance, driver pay, tolls, waiting time or payment delay, and it does not give a profit, a break-even offer or a minimum offer to accept. It gives no IFTA, tax, hours-of-service, legal or compliance advice.</p>
+<p>Related published tool: <strong>Trucking Load Profit &amp; Deadhead Auditor</strong> ($9.99) — an offline HTML tool that adds your fuel, fixed costs, maintenance, waiting time and payment delay to each load, solves the break-even offer and the minimum offer for your target, and keeps broker and unpaid-aging summaries. See the product page for exactly what it covers:<br>
+<a href="https://preflightlab.gumroad.com/l/ozghip">https://preflightlab.gumroad.com/l/ozghip</a><br>
+Free three-load version on Gumroad: <a href="https://preflightlab.gumroad.com/l/xqokd">https://preflightlab.gumroad.com/l/xqokd</a></p>
+<p><small>Checked in desktop Chromium at 1280px and 360px widths. Not tested on real phones or in Safari, Firefox, or Edge.</small></p></section>
+<footer><p>Arithmetic from the numbers you enter only. Not profit, and not tax, legal, compliance, or financial advice. Built with AI assistance; the calculations were checked against independent tests.</p></footer>
+<script>
+"use strict";
+/* CALC_START */
+function deadheadRate(i){
+ const bad=m=>({ok:false,errors:[{field:"input",message:m}]});
+ if(i===null||typeof i!=="object"||Array.isArray(i))return bad("Input must be an object.");
+ const L={offer:"Offer amount",loaded:"Loaded miles",deadhead:"Deadhead miles"},errors=[];
+ for(const f of Object.keys(L)){const v=i[f];
+  if(v===null||v===undefined||v===""){errors.push({field:f,message:L[f]+" must be filled in"+(f==="deadhead"?" (enter 0 if none).":".")});continue;}
+  if(typeof v!=="number"||!Number.isFinite(v)){errors.push({field:f,message:L[f]+" must be a number."});continue;}
+  if(f==="deadhead"?v<0:v<=0)errors.push({field:f,message:f==="deadhead"?"Deadhead miles cannot be negative.":L[f]+" must be greater than 0."});}
+ if(errors.length)return{ok:false,errors};
+ const total=i.loaded+i.deadhead,perLoaded=i.offer/i.loaded,perTotal=i.offer/total;
+ const r={ok:true,totalMiles:total,perLoaded,perTotal,deadheadPct:i.deadhead/total*100,difference:perLoaded-perTotal};
+ if(Object.values(r).some(v=>typeof v==="number"&&!Number.isFinite(v)))return bad("Numbers are too large to calculate reliably. Check for extra digits.");
+ return r;
+}
+/* CALC_END */
+const F=["offer","loaded","deadhead"];
+const m=n=>new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const mi=n=>new Intl.NumberFormat(undefined,{maximumFractionDigits:2}).format(n);
+const pct=n=>new Intl.NumberFormat(undefined,{minimumFractionDigits:1,maximumFractionDigits:1}).format(n)+"%";
+function val(id){const el=document.getElementById(id);if(el.validity&&el.validity.badInput)return NaN;const r=el.value.trim();return r===""?null:Number(r);}
+function run(){const i={};F.forEach(k=>{i[k]=val(k);});
+ const r=deadheadRate(i),e=document.getElementById("errors"),o=document.getElementById("output");
+ if(!r.ok){o.hidden=true;e.innerHTML="<p>Please fix:</p><ul>"+r.errors.map(x=>"<li>"+x.message+"</li>").join("")+"</ul>";return;}
+ e.innerHTML="";o.hidden=false;
+ const c=[["Total miles",mi(r.totalMiles)],["Rate per loaded mile",m(r.perLoaded)],["Rate per total mile",m(r.perTotal)],["Deadhead share of total miles",pct(r.deadheadPct)],["Difference per mile",m(r.difference)]];
+ document.getElementById("cards").innerHTML=c.map(x=>'<div class="result"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");
+ document.getElementById("status").textContent="Counting deadhead, this offer pays "+m(r.perTotal)+" per mile driven. That is revenue per mile, before any cost: not profit.";}
+F.forEach(k=>document.getElementById(k).addEventListener("input",run));run();
+</script>
+</main></body></html>

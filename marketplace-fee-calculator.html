@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketplace Fee Calculator: Total Seller Fees on One Sale (Free) | Preflight Lab</title>
+<meta name="description" content="Add up the seller fees on one marketplace sale from your own fee rate, fixed fee and other fees, and see the amount left after those fees and the effective fee rate. Free, browser-only, no tracking.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}label{font-weight:700;display:block}
+input{width:100%;font-size:1.05rem;padding:10px;border:1px solid #9fb0bd;border-radius:9px;margin:5px 0}small{color:var(--muted)}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:1rem}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.result{border:1px solid var(--line);border-radius:14px;padding:16px}
+.result span{display:block;color:var(--muted);font-weight:650}.result strong{font-size:1.7rem;display:block;margin-top:4px}
+#errors{color:var(--warn);font-weight:650}a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}[hidden]{display:none!important}</style>
+</head><body><main>
+<p><a href="index.html">← All free calculators</a></p>
+<p class="badge">Free · runs in your browser · no tracking</p>
+<h1>Marketplace Fee Calculator</h1>
+<p class="lede">Put in one sale and the fees from your own seller account to see the total you pay in fees, what is left after them, and what that comes to as a single percentage.</p>
+<p>No account or tracking code; your entries are not sent anywhere. The starting numbers are a fictional example, not any marketplace’s fees. Use one currency throughout.</p>
+<section class="panel"><h2>One sale</h2>
+<div class="grid"><div><label for="base">Amount the percentage fee is charged on</label><input id="base" type="number" inputmode="decimal" step="any" value="40"><small>Copy from your seller account. Some marketplaces include shipping or tax in this amount, some do not.</small></div><div><label for="pct">Your percentage fee (%)</label><input id="pct" type="number" inputmode="decimal" step="any" value="12"><small>Your own rate, 0 to 100.</small></div><div><label for="fixed">Fixed fee per sale</label><input id="fixed" type="number" inputmode="decimal" step="any" value="0.30"><small>Enter 0 if none.</small></div><div><label for="other">Other fees on this sale (optional)</label><input id="other" type="number" inputmode="decimal" step="any" value="0.20"><small>For example a listing fee you count against this sale. Blank counts as 0.</small></div></div>
+<div id="errors" role="alert"></div></section>
+<section class="panel" id="output" aria-live="polite" hidden><h2>Result</h2><div class="results" id="cards"></div><p id="status"></p></section>
+<section class="panel"><h2>How it calculates</h2>
+<ul>
+<li><strong>Percentage fee</strong> = amount × your percentage ÷ 100</li>
+<li><strong>Total fees</strong> = percentage fee + fixed fee + other fees</li>
+<li><strong>Left after these fees</strong> = amount − total fees (negative if the fees are more than the amount)</li>
+<li><strong>Effective fee rate</strong> = total fees ÷ amount × 100. Shown as “—” when the amount is 0.</li>
+</ul>
+<p>What a marketplace charges its percentage on, and the rates themselves, differ by marketplace and category and change over time. Use the figures from your own seller account.</p>
+<h3>Worked example (fictional)</h3>
+<p>A 40.00 sale with a 12% fee, a 0.30 fixed fee and 0.20 of other fees. Percentage fee 4.80; total fees 5.30; left after these fees 34.70; effective fee rate 5.30 ÷ 40 = 13.25%. These are the starting numbers above. They are made up and are not any marketplace’s current fees.</p></section>
+<section class="panel"><h2>What this page does not do</h2>
+<p>It totals the fees on one sale and nothing else. It does not hold any marketplace’s rates, and it leaves out product cost, shipping cost, advertising, returns, profit and break-even prices, and has no SKU table. “Left after these fees” is not profit and not the payout you will receive.</p>
+<p>Related published tool: <strong>Marketplace Seller Fee &amp; Listing Auditor</strong> ($9.99) — an offline HTML tool that audits sold SKUs from one CSV: fees, shipping gap, ad spend, expected returns, profit per unit, break-even and target-profit prices, and channel totals. See the product page for exactly what it covers:<br>
+<a href="https://preflightlab.gumroad.com/l/vjvpwd">https://preflightlab.gumroad.com/l/vjvpwd</a><br>
+Free 10-SKU version on Gumroad: <a href="https://preflightlab.gumroad.com/l/xejjz">https://preflightlab.gumroad.com/l/xejjz</a></p>
+<p>Not affiliated with or endorsed by any marketplace.</p>
+<p><small>Checked in desktop Chromium at 1280px and 360px widths. Not tested on real phones or in Safari, Firefox, or Edge.</small></p></section>
+<footer><p>Estimates from the numbers you enter only. Not a guarantee of profit or payout, and not tax, accounting, legal, or financial advice. Built with AI assistance; the calculations were checked against independent tests.</p></footer>
+<script>
+"use strict";
+/* CALC_START */
+function saleFees(i){
+ const bad=m=>({ok:false,errors:[{field:"input",message:m}]});
+ if(i===null||typeof i!=="object"||Array.isArray(i))return bad("Input must be an object.");
+ const L={base:"Amount the fee is charged on",pct:"Percentage fee",fixed:"Fixed fee",other:"Other fees"},errors=[],v={};
+ for(const f of Object.keys(L)){let x=i[f];
+  if(x===null||x===undefined||x===""){if(f==="other"){v[f]=0;continue;}errors.push({field:f,message:L[f]+" must be filled in"+(f==="fixed"?" (enter 0 if none).":".")});continue;}
+  if(typeof x!=="number"||!Number.isFinite(x)){errors.push({field:f,message:L[f]+" must be a number."});continue;}
+  if(x<0){errors.push({field:f,message:L[f]+" cannot be negative."});continue;}
+  if(f==="pct"&&x>100){errors.push({field:f,message:"Percentage fee cannot be more than 100."});continue;}
+  v[f]=x;}
+ if(errors.length)return{ok:false,errors};
+ const pctFee=v.base*v.pct/100,total=pctFee+v.fixed+v.other;
+ const r={ok:true,pctFee,totalFees:total,afterFees:v.base-total,effectiveRate:v.base>0?total/v.base*100:null};
+ if(Object.values(r).some(x=>typeof x==="number"&&!Number.isFinite(x)))return bad("Numbers are too large to calculate reliably. Check for extra digits.");
+ return r;
+}
+/* CALC_END */
+const F=["base","pct","fixed","other"];
+const m=n=>new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const pct=n=>new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+"%";
+function val(id){const el=document.getElementById(id);if(el.validity&&el.validity.badInput)return NaN;const r=el.value.trim();return r===""?null:Number(r);}
+function run(){const i={};F.forEach(k=>{i[k]=val(k);});
+ const r=saleFees(i),e=document.getElementById("errors"),o=document.getElementById("output");
+ if(!r.ok){o.hidden=true;e.innerHTML="<p>Please fix:</p><ul>"+r.errors.map(x=>"<li>"+x.message+"</li>").join("")+"</ul>";return;}
+ e.innerHTML="";o.hidden=false;
+ const c=[["Percentage fee",m(r.pctFee)],["Total fees",m(r.totalFees)],["Left after these fees",m(r.afterFees)],["Effective fee rate",r.effectiveRate===null?"—":pct(r.effectiveRate)]];
+ document.getElementById("cards").innerHTML=c.map(x=>'<div class="result"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");
+ document.getElementById("status").textContent="Fees on this sale come to "+m(r.totalFees)+". What is left is before product cost, shipping, ads and returns: not profit."+(r.effectiveRate===null?" Enter an amount above 0 to see the effective rate.":"");}
+F.forEach(k=>document.getElementById(k).addEventListener("input",run));run();
+</script>
+</main></body></html>

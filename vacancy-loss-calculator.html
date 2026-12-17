@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vacancy Loss Calculator: Rent Lost to One Vacant Period (Free) | Preflight Lab</title>
+<meta name="description" content="Calculate the rent lost to one vacancy, prorated by the actual number of days in each calendar month, with a month-by-month breakdown. Free, browser-only, no tracking.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}label{font-weight:700;display:block}
+input{width:100%;font-size:1.05rem;padding:10px;border:1px solid #9fb0bd;border-radius:9px;margin:5px 0}small{color:var(--muted)}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:1rem}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.result{border:1px solid var(--line);border-radius:14px;padding:16px}
+.result span{display:block;color:var(--muted);font-weight:650}.result strong{font-size:1.7rem;display:block;margin-top:4px}
+#errors{color:var(--warn);font-weight:650}a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}[hidden]{display:none!important}</style>
+<style>.rowcosts{padding-left:1.2em}</style></head><body><main>
+<p><a href="index.html">← All free calculators</a></p>
+<p class="badge">Free · runs in your browser · no tracking</p>
+<h1>Vacancy Loss Calculator</h1>
+<p class="lede">Enter the monthly rent and the dates a unit stood empty. The rent lost is prorated by the real number of days in each calendar month, so a vacancy covering a whole month costs exactly one month’s rent.</p>
+<p>No account or tracking code; your entries are not sent anywhere. The starting numbers are a fictional example. Use one currency throughout.</p>
+<section class="panel"><h2>One vacant period</h2>
+<div class="grid"><div><label for="rent">Monthly rent</label><input id="rent" type="number" inputmode="decimal" step="any" value="1500"><small>Greater than 0.</small></div><div><label for="from">Vacant from</label><input id="from" type="date" value="2026-01-20"><small>The first day the unit was empty.</small></div><div><label for="to">Vacant to (move-in day)</label><input id="to" type="date" value="2026-03-01"><small>The day the next tenant’s rent starts. This day is <strong>not</strong> counted as vacant.</small></div></div>
+<div id="errors" role="alert"></div></section>
+<section class="panel" id="output" aria-live="polite" hidden><h2>Result</h2><div class="results" id="cards"></div><h3>By calendar month</h3><ul class="rowcosts" id="months"></ul><p id="status"></p></section>
+<section class="panel"><h2>How it calculates</h2>
+<ul>
+<li><strong>Vacant days</strong> = days from “vacant from” up to, but not including, “vacant to”</li>
+<li>For each calendar month touched: <strong>month loss</strong> = monthly rent × vacant days in that month ÷ days in that month (28, 29, 30 or 31)</li>
+<li><strong>Total rent lost</strong> = sum of the month losses</li>
+</ul>
+<p>So 1 March to 1 April is 31 vacant days and exactly one month’s rent, and 1 February to 1 March is one month’s rent too, whether February has 28 or 29 days. Dates are counted as calendar days, independent of your time zone. One period can be up to 1,096 days (about three years).</p>
+<h3>Worked example (fictional)</h3>
+<p>Rent 1,500. Vacant from 20 January 2026, next tenant from 1 March 2026. January: 12 days of 31 → 1,500 × 12 ÷ 31 ≈ 580.65. February 2026: all 28 of 28 days → 1,500.00. Total 40 vacant days, about 2,080.65 of rent lost. These are the starting numbers above.</p></section>
+<section class="panel"><h2>What this page does not do</h2>
+<p>It measures one vacant period for one unit and nothing else. It does not keep a rent ledger, age arrears, handle partial payments, track expenses or net cash, warn about lease end dates, import or export CSV, or handle short-term or nightly rentals. It does not make tax, legal or accounting judgements (for example about how a vacancy is reported).</p>
+<p>Related published tool: <strong>Landlord Rent Ledger &amp; Vacancy Auditor</strong> ($12.99) — an offline HTML tool for long-term rentals with a rent ledger, arrears aging, calendar-exact vacancy loss, lease alerts, expenses and net cash per property, and CSV import/export. See the product page for exactly what it covers:<br>
+<a href="https://preflightlab.gumroad.com/l/wvploz">https://preflightlab.gumroad.com/l/wvploz</a><br>
+Free one-property version on Gumroad: <a href="https://preflightlab.gumroad.com/l/bqozfw">https://preflightlab.gumroad.com/l/bqozfw</a></p>
+<p><small>Checked in desktop Chromium at 1280px and 360px widths. Not tested on real phones or in Safari, Firefox, or Edge.</small></p></section>
+<footer><p>For record-keeping and estimation only. Results depend entirely on the numbers and dates you enter. This page does not provide tax, legal, accounting, or financial advice. Built with AI assistance; the calculations were checked against independent tests.</p></footer>
+<script>
+"use strict";
+/* CALC_START */
+function vacancyLoss(i){
+ const bad=m=>({ok:false,errors:[{field:"input",message:m}]});
+ if(i===null||typeof i!=="object"||Array.isArray(i))return bad("Input must be an object.");
+ const MAX_DAYS=1096,errors=[];
+ const dayNum=s=>{if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;
+  const y=+s.slice(0,4),mo=+s.slice(5,7),d=+s.slice(8,10);
+  if(y<1900||y>2200||mo<1||mo>12)return null;
+  const dim=new Date(Date.UTC(y,mo,0)).getUTCDate();if(d<1||d>dim)return null;
+  return Date.UTC(y,mo-1,d)/86400000;};
+ const rent=i.rent;
+ if(rent===null||rent===undefined||rent==="")errors.push({field:"rent",message:"Monthly rent must be filled in."});
+ else if(typeof rent!=="number"||!Number.isFinite(rent))errors.push({field:"rent",message:"Monthly rent must be a number."});
+ else if(rent<=0)errors.push({field:"rent",message:"Monthly rent must be greater than 0."});
+ const a=dayNum(i.from),b=dayNum(i.to);
+ if(a===null)errors.push({field:"from",message:"Vacant from must be a real date (YYYY-MM-DD)."});
+ if(b===null)errors.push({field:"to",message:"Vacant to must be a real date (YYYY-MM-DD)."});
+ if(a!==null&&b!==null){
+  if(b<=a)errors.push({field:"to",message:"Vacant to (move-in day) must be after vacant from."});
+  else if(b-a>MAX_DAYS)errors.push({field:"to",message:"One period can be at most "+MAX_DAYS+" days. Split a longer vacancy into parts."});}
+ if(errors.length)return{ok:false,errors};
+ const months=[];let d=a;
+ while(d<b){const dt=new Date(d*86400000),y=dt.getUTCFullYear(),mo=dt.getUTCMonth();
+  const next=Date.UTC(y,mo+1,1)/86400000,end=Math.min(next,b),dim=new Date(Date.UTC(y,mo+1,0)).getUTCDate();
+  const days=end-d;months.push({month:y+"-"+String(mo+1).padStart(2,"0"),days,daysInMonth:dim,loss:rent*days/dim});d=end;}
+ const total=months.reduce((s,x)=>s+x.loss,0);
+ if(!Number.isFinite(total))return bad("Numbers are too large to calculate reliably. Check for extra digits.");
+ return{ok:true,days:b-a,months,total};
+}
+/* CALC_END */
+const m=n=>new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function num(id){const el=document.getElementById(id);if(el.validity&&el.validity.badInput)return NaN;const r=el.value.trim();return r===""?null:Number(r);}
+function run(){
+ const r=vacancyLoss({rent:num("rent"),from:document.getElementById("from").value,to:document.getElementById("to").value}),e=document.getElementById("errors"),o=document.getElementById("output");
+ if(!r.ok){o.hidden=true;e.innerHTML="<p>Please fix:</p><ul>"+r.errors.map(x=>"<li>"+x.message+"</li>").join("")+"</ul>";return;}
+ e.innerHTML="";o.hidden=false;
+ const c=[["Vacant days",String(r.days)],["Calendar months touched",String(r.months.length)],["Total rent lost",m(r.total)]];
+ document.getElementById("cards").innerHTML=c.map(x=>'<div class="result"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");
+ document.getElementById("months").innerHTML=r.months.map(x=>{const[y,mo]=x.month.split("-");return"<li>"+MN[+mo-1]+" "+y+": "+x.days+" of "+x.daysInMonth+" days → "+m(x.loss)+"</li>";}).join("");
+ document.getElementById("status").textContent="On these dates the vacancy cost "+m(r.total)+" of rent. This is lost rent only, not a net figure after expenses.";}
+["rent","from","to"].forEach(k=>{const el=document.getElementById(k);el.addEventListener("input",run);el.addEventListener("change",run);});run();
+</script>
+</main></body></html>

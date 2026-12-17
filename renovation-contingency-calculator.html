@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renovation Contingency Calculator: Contingency Amount &amp; Total Budget (Free) | Preflight Lab</title>
+<meta name="description" content="Work out a renovation contingency amount from your base budget and your own contingency percentage, the total budget it gives, and how a current cost forecast sits against both. Free, browser-only, no tracking.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}label{font-weight:700;display:block}
+input{width:100%;font-size:1.05rem;padding:10px;border:1px solid #9fb0bd;border-radius:9px;margin:5px 0}small{color:var(--muted)}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:1rem}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.result{border:1px solid var(--line);border-radius:14px;padding:16px}
+.result span{display:block;color:var(--muted);font-weight:650}.result strong{font-size:1.7rem;display:block;margin-top:4px}
+#errors{color:var(--warn);font-weight:650}a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}[hidden]{display:none!important}</style>
+</head><body><main>
+<p><a href="index.html">← All free calculators</a></p>
+<p class="badge">Free · runs in your browser · no tracking</p>
+<h1>Renovation Contingency Calculator</h1>
+<p class="lede">Turn your base budget and the contingency percentage you chose into a contingency amount and a total budget. Add your current cost forecast to see whether you are still inside the base budget, eating into the contingency, or past the total.</p>
+<p>No account or tracking code; your entries are not sent anywhere. The starting numbers are a fictional example, not a recommended contingency rate. Use one currency throughout.</p>
+<section class="panel"><h2>Your budget</h2>
+<div class="grid"><div><label for="base">Base budget</label><input id="base" type="number" inputmode="decimal" step="any" value="40000"><small>The budget before any contingency. Greater than 0.</small></div><div><label for="pct">Contingency (%)</label><input id="pct" type="number" inputmode="decimal" step="any" value="10"><small>Your own choice. This page does not suggest a rate.</small></div><div><label for="forecast">Current forecast total cost (optional)</label><input id="forecast" type="number" inputmode="decimal" step="any" value="42500"><small>One number: what you now expect the whole job to cost. Leave blank to skip.</small></div></div>
+<div id="errors" role="alert"></div></section>
+<section class="panel" id="output" aria-live="polite" hidden><h2>Result</h2><div class="results" id="cards"></div><p id="status"></p></section>
+<section class="panel"><h2>How it calculates</h2>
+<ul>
+<li><strong>Contingency amount</strong> = base budget × contingency % ÷ 100</li>
+<li><strong>Total budget</strong> = base budget + contingency amount</li>
+<li><strong>Over base budget</strong> (only with a forecast) = forecast − base budget, shown as 0 when the forecast is at or under the base budget</li>
+<li><strong>Left to total budget</strong> (only with a forecast) = total budget − forecast. A negative number means the forecast is past the total.</li>
+</ul>
+<h3>Status (only with a forecast)</h3>
+<ul>
+<li><strong>OVER TOTAL BUDGET</strong> — the forecast is more than base budget + contingency.</li>
+<li><strong>AT TOTAL BUDGET</strong> — the forecast equals the total budget exactly: nothing left, not over.</li>
+<li><strong>WITHIN BASE BUDGET</strong> — the forecast is at or under the base budget; the contingency is untouched.</li>
+<li><strong>USING CONTINGENCY</strong> — the forecast is above the base budget but below the total.</li>
+</ul>
+<p>With a 0% contingency the total budget equals the base budget, so a forecast equal to the base budget shows as AT TOTAL BUDGET.</p>
+<h3>Worked example (fictional)</h3>
+<p>Base budget 40,000 with a 10% contingency: contingency 4,000, total budget 44,000. A current forecast of 42,500 is 2,500 over the base budget and leaves 1,500 to the total. Status: USING CONTINGENCY. These are the starting numbers above. 10% here is only an example, not advice on what rate to use.</p></section>
+<section class="panel"><h2>What this page does not do</h2>
+<p>It only looks at the contingency pool. It does not build your forecast for you: no contracts, change orders, payments, pending or rejected items, no areas or rooms, and no typical renovation costs or recommended contingency rates.</p>
+<p>Related published tool: <strong>Renovation Change-Order &amp; Contingency Auditor</strong> ($12.99) — an offline .xlsx workbook that builds the forecast from signed contracts, approved change orders and remaining estimates across areas, keeps payments separate so deposits are not double counted, and shows what pending change orders would do. See the product page for exactly what it covers:<br>
+<a href="https://preflightlab.gumroad.com/l/ocadwy">https://preflightlab.gumroad.com/l/ocadwy</a><br>
+Free one-room version on Gumroad: <a href="https://preflightlab.gumroad.com/l/tpbly">https://preflightlab.gumroad.com/l/tpbly</a></p>
+<p><small>Checked in desktop Chromium at 1280px and 360px widths. Not tested on real phones or in Safari, Firefox, or Edge.</small></p></section>
+<footer><p>For planning and estimation only. Results depend entirely on the numbers you enter. This page is not a quote or valuation and does not provide construction, tax, legal, accounting, or financial advice. Built with AI assistance; the calculations were checked against independent tests.</p></footer>
+<script>
+"use strict";
+/* CALC_START */
+function contingencyPool(i){
+ const bad=m=>({ok:false,errors:[{field:"input",message:m}]});
+ if(i===null||typeof i!=="object"||Array.isArray(i))return bad("Input must be an object.");
+ const blank=v=>v===null||v===undefined||v==="",errors=[];
+ const L={base:"Base budget",pct:"Contingency %"};
+ for(const f of ["base","pct"]){const v=i[f];
+  if(blank(v)){errors.push({field:f,message:L[f]+" must be filled in."});continue;}
+  if(typeof v!=="number"||!Number.isFinite(v)){errors.push({field:f,message:L[f]+" must be a number."});continue;}
+  if(f==="base"&&v<=0)errors.push({field:f,message:"Base budget must be greater than 0."});
+  if(f==="pct"&&v<0)errors.push({field:f,message:"Contingency % cannot be negative (enter 0 for none)."});}
+ let fc=null;
+ if(!blank(i.forecast)){
+  if(typeof i.forecast!=="number"||!Number.isFinite(i.forecast))errors.push({field:"forecast",message:"Current forecast must be a number, or leave it blank."});
+  else if(i.forecast<0)errors.push({field:"forecast",message:"Current forecast cannot be negative."});
+  else fc=i.forecast;}
+ if(errors.length)return{ok:false,errors};
+ const pool=i.base*i.pct/100,total=i.base+pool;
+ const r={ok:true,pool,total,overBase:null,leftToTotal:null,status:null};
+ if(fc!==null){
+  const EPS=1e-9*Math.max(1,Math.abs(total));
+  r.overBase=Math.max(0,fc-i.base);r.leftToTotal=total-fc;
+  if(fc>total+EPS)r.status="OVER TOTAL BUDGET";
+  else if(Math.abs(fc-total)<=EPS)r.status="AT TOTAL BUDGET";
+  else if(fc<=i.base)r.status="WITHIN BASE BUDGET";
+  else r.status="USING CONTINGENCY";}
+ if([pool,total,r.overBase,r.leftToTotal].some(v=>v!==null&&!Number.isFinite(v)))return bad("Numbers are too large to calculate reliably. Check for extra digits.");
+ return r;
+}
+/* CALC_END */
+const F=["base","pct","forecast"];
+const m=n=>new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const MSG={"OVER TOTAL BUDGET":"The forecast is past base budget + contingency.","AT TOTAL BUDGET":"The forecast uses the whole contingency exactly: nothing left, not over.","WITHIN BASE BUDGET":"The forecast is inside the base budget; the contingency is untouched.","USING CONTINGENCY":"The forecast is above the base budget and is using part of the contingency."};
+function val(id){const el=document.getElementById(id);if(el.validity&&el.validity.badInput)return NaN;const r=el.value.trim();return r===""?null:Number(r);}
+function run(){const i={};F.forEach(k=>{i[k]=val(k);});
+ const r=contingencyPool(i),e=document.getElementById("errors"),o=document.getElementById("output");
+ if(!r.ok){o.hidden=true;e.innerHTML="<p>Please fix:</p><ul>"+r.errors.map(x=>"<li>"+x.message+"</li>").join("")+"</ul>";return;}
+ e.innerHTML="";o.hidden=false;
+ const c=[["Contingency amount",m(r.pool)],["Total budget (base + contingency)",m(r.total)]];
+ if(r.status!==null)c.push(["Status",r.status],["Over base budget",m(r.overBase)],["Left to total budget",r.leftToTotal<0?m(-r.leftToTotal)+" over":m(r.leftToTotal)]);
+ document.getElementById("cards").innerHTML=c.map(x=>'<div class="result"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");
+ document.getElementById("status").textContent=r.status===null?"Add a current forecast to compare it with the base and total budget.":MSG[r.status];}
+F.forEach(k=>document.getElementById(k).addEventListener("input",run));run();
+</script>
+</main></body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contract Deadline Date Calculator: Contract Date + Days (Free) | Preflight Lab</title>
+<meta name="description" content="Add the number of days from your own contract to a contract date and see the calendar date, the weekday, a weekend flag, and days left or past from a date you choose. Free, browser-only, no tracking.">
+<style>:root{--ink:#17202a;--muted:#5b6875;--line:#d8e0e7;--bg:#f4f7f9;--card:#fff;--accent:#075e54;--warn:#8a2c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+main{max-width:900px;margin:auto;padding:32px 18px 56px}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.08;margin:.2em 0}
+.lede{font-size:1.1rem;max-width:720px}.badge{display:inline-block;background:#dcefe9;color:#06483f;padding:5px 10px;border-radius:999px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}label{font-weight:700;display:block}
+input{width:100%;font-size:1.05rem;padding:10px;border:1px solid #9fb0bd;border-radius:9px;margin:5px 0}small{color:var(--muted)}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:1rem}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.result{border:1px solid var(--line);border-radius:14px;padding:16px}
+.result span{display:block;color:var(--muted);font-weight:650}.result strong{font-size:1.7rem;display:block;margin-top:4px}
+#errors{color:var(--warn);font-weight:650}a{color:#075e54;overflow-wrap:anywhere}footer{color:var(--muted);font-size:.92rem}[hidden]{display:none!important}</style>
+</head><body><main>
+<p><a href="index.html">← All free calculators</a></p>
+<p class="badge">Free · runs in your browser · no tracking</p>
+<h1>Contract Deadline Date Calculator</h1>
+<p class="lede">Copy the contract date and one day count from your own contract, and see which calendar date that lands on, what day of the week it is, and how many days are left from a date you choose.</p>
+<p>No account or tracking code; your entries are not sent anywhere. The starting numbers are a fictional example, not a standard deadline.</p>
+<section class="panel"><h2>One date</h2>
+<div class="grid"><div><label for="contract">Contract date</label><input id="contract" type="date" value="2026-12-04"><small>Counted as day 0.</small></div><div><label for="days">Days, as written in your contract</label><input id="days" type="number" inputmode="numeric" step="1" value="21"><small>A whole number from 0 to 3,650. Copy it from your contract; this page does not supply one.</small></div><div><label for="asof">As-of date (optional)</label><input id="asof" type="date" value="2026-12-17"><small>For example today. Leave blank to skip.</small></div></div>
+<div id="errors" role="alert"></div></section>
+<section class="panel" id="output" aria-live="polite" hidden><h2>Result</h2><div class="results" id="cards"></div><p id="status"></p></section>
+<section class="panel"><h2>How it calculates</h2>
+<ul>
+<li><strong>Date</strong> = contract date + the number of calendar days you entered. The contract date is day 0, so 0 days gives the contract date itself and 1 day gives the next day.</li>
+<li><strong>Weekend</strong> = the date falls on a Saturday or Sunday.</li>
+<li><strong>Days left / past</strong> (only with an as-of date) = date − as-of date, in calendar days. 0 means the date is the as-of date.</li>
+</ul>
+<p>Calendar days only. Dates are counted as calendar days, independent of your time zone. The date is <strong>never moved</strong> for weekends or holidays: a weekend date is flagged so you can check it yourself.</p>
+<p><strong>Check how your contract counts.</strong> Contracts, local rules and offices differ on whether the contract date counts as day 0 or day 1, whether business days are used, and what happens when a date falls on a weekend or holiday. Use the counting rule in your executed contract and your broker’s or office’s procedures. If your contract counts differently from this page, adjust the number of days you enter.</p>
+<h3>Worked example (fictional)</h3>
+<p>Contract date Friday 4 December 2026, a 21-day period copied from a contract. 4 December + 21 days = Friday 25 December 2026, not a weekend. As of 17 December 2026 that is 8 days away. These are the starting numbers above. 21 days is only an example, not a typical period.</p></section>
+<section class="panel"><h2>What this page does not do</h2>
+<p>It converts one day count into one date. It does not supply standard deadlines or day counts, interpret state law or contract clauses, count business days, move dates for weekends or holidays, track several items, check the order of dependent items, or total work by owner.</p>
+<p>Related published tool: <strong>Real Estate Transaction Deadline Auditor</strong> ($12.99) — an offline HTML tool that checks the dates you enter for many items and transactions against each other: overdue and due-soon items, dependencies that run backwards, weekend dates, items with no recorded touch, and open work by owner. It also supplies no standard deadlines. See the product page for exactly what it covers:<br>
+<a href="https://preflightlab.gumroad.com/l/worbz">https://preflightlab.gumroad.com/l/worbz</a><br>
+Free one-transaction version on Gumroad: <a href="https://preflightlab.gumroad.com/l/rbvauo">https://preflightlab.gumroad.com/l/rbvauo</a></p>
+<p><small>Checked in desktop Chromium at 1280px and 360px widths. Not tested on real phones or in Safari, Firefox, or Edge.</small></p></section>
+<footer><p>A date-arithmetic aid only. This page is not legal advice and does not interpret any contract, law, or regulation. Verify every date against your executed contract, addenda, and your broker’s or office’s procedures. Built with AI assistance; the calculations were checked against independent tests.</p></footer>
+<script>
+"use strict";
+/* CALC_START */
+function deadlineDate(i){
+ const bad=m=>({ok:false,errors:[{field:"input",message:m}]});
+ if(i===null||typeof i!=="object"||Array.isArray(i))return bad("Input must be an object.");
+ const MAX=3650,errors=[];
+ const dayNum=s=>{if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;
+  const y=+s.slice(0,4),mo=+s.slice(5,7),d=+s.slice(8,10);
+  if(y<1900||y>2200||mo<1||mo>12)return null;
+  const dim=new Date(Date.UTC(y,mo,0)).getUTCDate();if(d<1||d>dim)return null;
+  return Date.UTC(y,mo-1,d)/86400000;};
+ const c=dayNum(i.contractDate);
+ if(c===null)errors.push({field:"contract",message:"Contract date must be a real date (YYYY-MM-DD)."});
+ const n=i.days;
+ if(n===null||n===undefined||n==="")errors.push({field:"days",message:"Days must be filled in (0 or more)."});
+ else if(typeof n!=="number"||!Number.isFinite(n))errors.push({field:"days",message:"Days must be a number."});
+ else if(!Number.isInteger(n)||n<0)errors.push({field:"days",message:"Days must be a whole number of 0 or more."});
+ else if(n>MAX)errors.push({field:"days",message:"Days can be at most "+MAX+"."});
+ let a=null;
+ if(!(i.asOf===null||i.asOf===undefined||i.asOf==="")){a=dayNum(i.asOf);if(a===null)errors.push({field:"asof",message:"As-of date must be a real date (YYYY-MM-DD), or leave it blank."});}
+ if(errors.length)return{ok:false,errors};
+ const t=c+n,dt=new Date(t*86400000),wd=dt.getUTCDay();
+ const W=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+ const date=dt.getUTCFullYear()+"-"+String(dt.getUTCMonth()+1).padStart(2,"0")+"-"+String(dt.getUTCDate()).padStart(2,"0");
+ return{ok:true,date,weekday:W[wd],weekend:wd===0||wd===6,daysFromAsOf:a===null?null:t-a};
+}
+/* CALC_END */
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const pretty=s=>{const[y,mo,d]=s.split("-");return(+d)+" "+MN[+mo-1]+" "+y;};
+function num(id){const el=document.getElementById(id);if(el.validity&&el.validity.badInput)return NaN;const r=el.value.trim();return r===""?null:Number(r);}
+function run(){
+ const r=deadlineDate({contractDate:document.getElementById("contract").value,days:num("days"),asOf:document.getElementById("asof").value}),e=document.getElementById("errors"),o=document.getElementById("output");
+ if(!r.ok){o.hidden=true;e.innerHTML="<p>Please fix:</p><ul>"+r.errors.map(x=>"<li>"+x.message+"</li>").join("")+"</ul>";return;}
+ e.innerHTML="";o.hidden=false;
+ const c=[["Date",pretty(r.date)],["Day of week",r.weekday],["Weekend",r.weekend?"YES — check your contract":"No"]];
+ if(r.daysFromAsOf!==null)c.push(["From the as-of date",r.daysFromAsOf>0?r.daysFromAsOf+" days left":r.daysFromAsOf===0?"Falls on the as-of date":(-r.daysFromAsOf)+" days past"]);
+ document.getElementById("cards").innerHTML=c.map(x=>'<div class="result"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");
+ document.getElementById("status").textContent="Counting the contract date as day 0, this lands on "+r.weekday+" "+pretty(r.date)+". The date has not been moved for weekends or holidays; confirm the counting rule in your contract.";}
+["contract","days","asof"].forEach(k=>{const el=document.getElementById(k);el.addEventListener("input",run);el.addEventListener("change",run);});run();
+</script>
+</main></body></html>
