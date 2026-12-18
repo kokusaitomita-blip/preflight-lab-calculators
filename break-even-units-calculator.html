@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Break-Even Units Calculator — Preflight Lab</title>
+  <meta name="description" content="Free arithmetic calculator to find net revenue per unit, contribution per unit, exact and whole break-even units, target monthly profit units, and monthly profit or loss.">
+  <link rel="canonical" href="https://kokusaitomita-blip.github.io/preflight-lab-calculators/break-even-units-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Preflight Lab">
+  <meta property="og:title" content="Break-Even Units Calculator — Preflight Lab">
+  <meta property="og:description" content="Calculate net revenue per unit, contribution per unit, exact and whole break-even units, target profit volume, and current monthly profit or loss.">
+  <meta property="og:url" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/break-even-units-calculator.html">
+  <meta property="og:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Break-Even Units Calculator — Preflight Lab">
+  <meta name="twitter:description" content="Calculate net revenue per unit, contribution per unit, exact and whole break-even units, target profit volume, and current monthly profit or loss.">
+  <meta name="twitter:image" content="https://kokusaitomita-blip.github.io/preflight-lab-calculators/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Break-Even Units Calculator",
+    "url": "https://kokusaitomita-blip.github.io/preflight-lab-calculators/break-even-units-calculator.html",
+    "description": "Free arithmetic calculator for monthly fixed costs, selling price, variable unit cost, percentage and fixed per-unit fees, break-even units, target monthly profit volume, and monthly profit or loss.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Preflight Lab",
+      "url": "https://kokusaitomita-blip.github.io/preflight-lab-calculators/"
+    }
+  }
+  </script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #F6F8FB;
+      --surface: #FFFFFF;
+      --surface-subtle: #F0F4FA;
+      --border: #D5DCE6;
+      --text: #141B24;
+      --text-muted: #4A5568;
+      --accent: #2457C5;
+      --accent-dark: #1B449E;
+      --accent-tint: #EAF0FC;
+      --danger-bg: #FDF2F2;
+      --danger-border: #C53030;
+      --danger-text: #8B1E1E;
+      --radius: 10px;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent-dark);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header.site-header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 2px;
+      font-weight: 600;
+    }
+
+    main {
+      padding: 24px 0 48px;
+    }
+
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.625rem, 4vw, 2.125rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 70ch;
+      color: var(--text-muted);
+    }
+
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 820px) {
+      .calculator-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: 24px;
+      }
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .optional-tag {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .field-hint {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-tint);
+    }
+
+    .input-wrap.has-error {
+      border-color: var(--danger-border);
+      background-color: var(--danger-bg);
+    }
+
+    .input-affix {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      background-color: var(--surface-subtle);
+      color: var(--text-muted);
+      font-weight: 600;
+      border-right: 1px solid var(--border);
+      user-select: none;
+      flex: 0 0 auto;
+    }
+
+    .input-affix.suffix {
+      border-right: 0;
+      border-left: 1px solid var(--border);
+    }
+
+    input[type="number"] {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+    }
+
+    .form-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+
+    .form-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background-color: var(--surface);
+      color: var(--accent);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--accent-tint);
+    }
+
+    #error {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--danger-border);
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    #error[hidden] {
+      display: none;
+    }
+
+    #error h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    #error ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .status-banner {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      background-color: var(--accent-tint);
+      color: var(--text);
+    }
+
+    .status-banner.warning {
+      border-left-color: var(--danger-border);
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .status-banner[hidden] {
+      display: none;
+    }
+
+    .status-banner p {
+      margin: 0;
+    }
+
+    .results-primary {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 480px) {
+      .results-primary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .metric-box {
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      min-width: 0;
+    }
+
+    .metric-box.featured {
+      border-color: var(--accent);
+      background-color: var(--accent-tint);
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .metric-box.featured .metric-value {
+      color: var(--accent);
+    }
+
+    .metric-sub {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .results-list {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .result-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-row dt {
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+      flex: 1 1 180px;
+    }
+
+    .result-row dd {
+      margin: 0;
+      text-align: right;
+      font-weight: 700;
+      color: var(--text);
+      flex: 1 1 140px;
+      overflow-wrap: anywhere;
+    }
+
+    .result-detail {
+      display: block;
+      font-weight: 400;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .formula-note {
+      margin: 16px 0 0;
+      padding: 12px 14px;
+      background-color: var(--surface-subtle);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .info-sections {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 760px) {
+      .info-sections {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .info-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .info-card p,
+    .info-card ul {
+      margin: 0 0 12px;
+      color: var(--text-muted);
+    }
+
+    .info-card p:last-child,
+    .info-card ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-card ul {
+      padding-left: 20px;
+    }
+
+    .info-card li {
+      margin-bottom: 6px;
+    }
+
+    .links-section {
+      margin-top: 28px;
+    }
+
+    .link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .link-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .link-item a {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 44px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--surface);
+      text-decoration: none;
+    }
+
+    .link-item a:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-tint);
+    }
+
+    .link-title {
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .link-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 24px 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    footer.site-footer p {
+      margin: 0 0 10px;
+      max-width: 78ch;
+    }
+
+    footer.site-footer p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 399px) {
+      .card {
+        padding: 16px;
+      }
+
+      .result-row dd {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="brand">Preflight Lab</span>
+      <nav aria-label="Site navigation">
+        <a class="nav-link" href="index.html">All free calculators</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>Break-Even Units Calculator</h1>
+      <p>Enter your monthly fixed costs, selling price, variable cost per unit, and per-unit fees to calculate net revenue per unit, contribution per unit, break-even volume, target profit volume, and current monthly profit or loss.</p>
+    </div>
+
+    <div class="calculator-grid">
+      <section class="card" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading">Inputs</h2>
+        <form id="calcForm" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="fixedCosts">Monthly fixed costs</label>
+            <p class="field-hint">Recurring monthly costs that stay the same regardless of units sold.</p>
+            <div class="input-wrap" data-wrap="fixedCosts">
+              <span class="input-affix" aria-hidden="true">$</span>
+              <input id="fixedCosts" name="fixedCosts" type="number" inputmode="decimal" min="0" step="any" value="2400" required>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="price">Selling price per unit</label>
+            <p class="field-hint">Gross price charged per unit before percentage or fixed fees.</p>
+            <div class="input-wrap" data-wrap="price">
+              <span class="input-affix" aria-hidden="true">$</span>
+              <input id="price" name="price" type="number" inputmode="decimal" min="0" step="any" value="40" required>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="variableCost">Variable cost per unit</label>
+            <p class="field-hint">Direct cost incurred for each unit produced or fulfilled.</p>
+            <div class="input-wrap" data-wrap="variableCost">
+              <span class="input-affix" aria-hidden="true">$</span>
+              <input id="variableCost" name="variableCost" type="number" inputmode="decimal" min="0" step="any" value="14" required>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="feePercent">Percentage fee on price</label>
+            <p class="field-hint">Enter your own percentage fee (0 to less than 100).</p>
+            <div class="input-wrap" data-wrap="feePercent">
+              <input id="feePercent" name="feePercent" type="number" inputmode="decimal" min="0" max="99.9999" step="any" value="10" required>
+              <span class="input-affix suffix" aria-hidden="true">%</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="fixedFee">Fixed fee per unit</label>
+            <p class="field-hint">Flat per-unit transaction, listing, or handling fee you enter.</p>
+            <div class="input-wrap" data-wrap="fixedFee">
+              <span class="input-affix" aria-hidden="true">$</span>
+              <input id="fixedFee" name="fixedFee" type="number" inputmode="decimal" min="0" step="any" value="1" required>
+            </div>
+          </div>
+
+          <hr class="form-divider">
+
+          <div class="field-group">
+            <label class="field-label" for="targetProfit">Target monthly profit <span class="optional-tag">(optional)</span></label>
+            <p class="field-hint">Leave blank if you only need the break-even point.</p>
+            <div class="input-wrap" data-wrap="targetProfit">
+              <span class="input-affix" aria-hidden="true">$</span>
+              <input id="targetProfit" name="targetProfit" type="number" inputmode="decimal" min="0" step="any" value="1000">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="currentUnits">Current monthly units sold <span class="optional-tag">(optional)</span></label>
+            <p class="field-hint">Leave blank if you do not want a current volume comparison.</p>
+            <div class="input-wrap" data-wrap="currentUnits">
+              <input id="currentUnits" name="currentUnits" type="number" inputmode="decimal" min="0" step="any" value="100">
+              <span class="input-affix suffix" aria-hidden="true">units</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" id="resetDefaults">Reset example values</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+
+        <div id="error" role="alert" aria-live="assertive" hidden></div>
+
+        <div id="results" aria-live="polite">
+          <div id="statusBanner" class="status-banner" hidden>
+            <p id="statusMessage"></p>
+          </div>
+
+          <div class="results-primary">
+            <div class="metric-box featured">
+              <span class="metric-label">Whole units to break even</span>
+              <span class="metric-value" id="outWholeBreakEven">115</span>
+              <span class="metric-sub" id="outExactBreakEvenSub">Exact: 114.29 units</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Contribution per unit</span>
+              <span class="metric-value" id="outContribution">$21.00</span>
+              <span class="metric-sub" id="outNetRevenueSub">Net revenue: $35.00 / unit</span>
+            </div>
+          </div>
+
+          <dl class="results-list">
+            <div class="result-row">
+              <dt>Net revenue per unit</dt>
+              <dd>
+                <span id="outNetRevenue">$35.00</span>
+                <span class="result-detail" id="outFeeBreakdown">After $4.00 percentage fee and $1.00 fixed fee</span>
+              </dd>
+            </div>
+            <div class="result-row">
+              <dt>Contribution per unit</dt>
+              <dd>
+                <span id="outContributionRow">$21.00</span>
+                <span class="result-detail" id="outContributionDetail">Net revenue minus $14.00 variable cost</span>
+              </dd>
+            </div>
+            <div class="result-row">
+              <dt>Exact break-even units</dt>
+              <dd>
+                <span id="outExactBreakEven">114.29 units</span>
+                <span class="result-detail" id="outWholeBreakEvenDetail">Whole units needed: 115 units</span>
+              </dd>
+            </div>
+            <div class="result-row">
+              <dt>Whole units for target profit</dt>
+              <dd>
+                <span id="outTargetWhole">162 units</span>
+                <span class="result-detail" id="outTargetDetail">Exact: 161.90 units for $1,000.00 monthly profit</span>
+              </dd>
+            </div>
+            <div class="result-row">
+              <dt>Monthly profit / loss at current units</dt>
+              <dd>
+                <span id="outCurrentProfit">-$300.00</span>
+                <span class="result-detail" id="outCurrentProfitDetail">Monthly loss at 100 units</span>
+              </dd>
+            </div>
+            <div class="result-row">
+              <dt>Units short of / above break-even</dt>
+              <dd>
+                <span id="outBreakEvenGap">15 whole units short</span>
+                <span class="result-detail" id="outBreakEvenGapDetail">14.29 exact units below break-even</span>
+              </dd>
+            </div>
+          </dl>
+
+          <p class="formula-note" id="outFormulaSummary">Unit math: $40.00 price - $4.00 percentage fee - $1.00 fixed fee = $35.00 net revenue; $35.00 - $14.00 variable cost = $21.00 contribution per unit.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="info-sections">
+      <section class="card info-card" aria-labelledby="costs-heading">
+        <h2 id="costs-heading">Fixed costs vs. variable costs</h2>
+        <p><strong>Fixed costs</strong> are recurring monthly expenses that do not change directly with each unit sold, such as rent, software subscriptions, insurance, or equipment leases.</p>
+        <p><strong>Variable costs</strong> change with every unit produced or sold, such as raw materials, packaging, direct labor per item, or per-order shipping supplies.</p>
+        <p><strong>Contribution per unit</strong> is the amount left from each sale after subtracting per-unit fees and variable cost. That remainder contributes toward covering monthly fixed costs and, once fixed costs are covered, toward profit.</p>
+      </section>
+
+      <section class="card info-card" aria-labelledby="scope-heading">
+        <h2 id="scope-heading">What this calculator does and does not include</h2>
+        <p>This tool performs straight arithmetic on the numbers you enter. It does not forecast demand, recommend a selling price, or supply platform fee schedules.</p>
+        <ul>
+          <li>Unsold inventory, spoilage, and upfront bulk stock purchases are not included unless you factor them into your inputs.</li>
+          <li>Income taxes, sales taxes, VAT/GST, refunds, chargebacks, discounts, and seasonal swings are not modeled unless reflected in the figures you enter.</li>
+          <li>Results are for arithmetic illustration only and are not tax, legal, or financial advice.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card links-section" aria-labelledby="links-heading">
+      <h2 id="links-heading">Related calculators and Preflight Lab tools</h2>
+      <ul class="link-list">
+        <li class="link-item">
+          <a href="index.html">
+            <span class="link-title">All free calculators</span>
+            <span class="link-desc">Browse the full set of Preflight Lab arithmetic calculators.</span>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="price-floor-checker.html">
+            <span class="link-title">Price Floor Checker</span>
+            <span class="link-desc">Check the minimum unit price needed to cover variable costs and fees.</span>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="marketplace-fee-calculator.html">
+            <span class="link-title">Marketplace Fee Calculator</span>
+            <span class="link-desc">Calculate net proceeds after custom percentage and fixed fees.</span>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="guides/how-to-calculate-break-even-units.html">
+            <span class="link-title">How to calculate break-even units</span>
+            <span class="link-desc">Step-by-step guide with two worked examples from this calculator.</span>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="https://preflightlab.gumroad.com/l/vjvpwd" rel="noopener noreferrer">
+            <span class="link-title">Marketplace Seller Fee &amp; Listing Auditor</span>
+            <span class="link-desc">Published Preflight Lab workbook tool on Gumroad.</span>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="https://preflightlab.gumroad.com/l/wrssl" rel="noopener noreferrer">
+            <span class="link-title">Bakery Recipe Cost Auditor</span>
+            <span class="link-desc">Published Preflight Lab recipe costing tool on Gumroad.</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Disclaimer:</strong> This calculator provides arithmetic calculations only and does not constitute tax, legal, accounting, or financial advice. All calculations run locally in your browser with no accounts, cookies, browser storage, or tracking.</p>
+      <p><strong>AI-assisted disclosure:</strong> This calculator page was drafted with AI assistance and reviewed for arithmetic accuracy. Verify all inputs and outputs against your own records before making business decisions.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var DEFAULTS = {
+        fixedCosts: '2400',
+        price: '40',
+        variableCost: '14',
+        feePercent: '10',
+        fixedFee: '1',
+        targetProfit: '1000',
+        currentUnits: '100'
+      };
+
+      var FIELD_META = [
+        { id: 'fixedCosts', label: 'Monthly fixed costs', required: true },
+        { id: 'price', label: 'Selling price per unit', required: true },
+        { id: 'variableCost', label: 'Variable cost per unit', required: true },
+        { id: 'feePercent', label: 'Percentage fee on price', required: true, maxExclusive: 100 },
+        { id: 'fixedFee', label: 'Fixed fee per unit', required: true },
+        { id: 'targetProfit', label: 'Target monthly profit', required: false },
+        { id: 'currentUnits', label: 'Current monthly units sold', required: false }
+      ];
+
+      var inputs = {};
+      var wraps = {};
+      FIELD_META.forEach(function (meta) {
+        inputs[meta.id] = document.getElementById(meta.id);
+        wraps[meta.id] = document.querySelector('[data-wrap="' + meta.id + '"]');
+      });
+
+      var errorEl = document.getElementById('error');
+      var resultsEl = document.getElementById('results');
+      var statusBannerEl = document.getElementById('statusBanner');
+      var statusMessageEl = document.getElementById('statusMessage');
+
+      var outWholeBreakEven = document.getElementById('outWholeBreakEven');
+      var outExactBreakEvenSub = document.getElementById('outExactBreakEvenSub');
+      var outContribution = document.getElementById('outContribution');
+      var outNetRevenueSub = document.getElementById('outNetRevenueSub');
+      var outNetRevenue = document.getElementById('outNetRevenue');
+      var outFeeBreakdown = document.getElementById('outFeeBreakdown');
+      var outContributionRow = document.getElementById('outContributionRow');
+      var outContributionDetail = document.getElementById('outContributionDetail');
+      var outExactBreakEven = document.getElementById('outExactBreakEven');
+      var outWholeBreakEvenDetail = document.getElementById('outWholeBreakEvenDetail');
+      var outTargetWhole = document.getElementById('outTargetWhole');
+      var outTargetDetail = document.getElementById('outTargetDetail');
+      var outCurrentProfit = document.getElementById('outCurrentProfit');
+      var outCurrentProfitDetail = document.getElementById('outCurrentProfitDetail');
+      var outBreakEvenGap = document.getElementById('outBreakEvenGap');
+      var outBreakEvenGapDetail = document.getElementById('outBreakEvenGapDetail');
+      var outFormulaSummary = document.getElementById('outFormulaSummary');
+      var resetBtn = document.getElementById('resetDefaults');
+
+      function addCommas(numStr) {
+        var parts = numStr.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return parts.join('.');
+      }
+
+      function formatMoney(value) {
+        if (!Number.isFinite(value)) {
+          return '—';
+        }
+        var normalized = Math.abs(value) < 1e-9 ? 0 : value;
+        var fixed = Math.abs(normalized).toFixed(2);
+        var sign = (normalized < 0 && fixed !== '0.00') ? '-' : '';
+        return sign + '$' + addCommas(fixed);
+      }
+
+      function formatExactUnits(value) {
+        if (!Number.isFinite(value)) {
+          return '—';
+        }
+        var normalized = Math.abs(value) < 1e-9 ? 0 : value;
+        var fixed = Math.abs(normalized).toFixed(2);
+        var sign = (normalized < 0 && fixed !== '0.00') ? '-' : '';
+        return sign + addCommas(fixed);
+      }
+
+      function formatWholeUnits(value) {
+        if (!Number.isFinite(value)) {
+          return '—';
+        }
+        var rounded = Math.abs(value) < 1e-9 ? 0 : Math.round(value);
+        var sign = rounded < 0 ? '-' : '';
+        return sign + addCommas(String(Math.abs(rounded)));
+      }
+
+      function formatDisplayCount(value) {
+        if (!Number.isFinite(value)) {
+          return '—';
+        }
+        var normalized = Math.abs(value) < 1e-9 ? 0 : value;
+        if (Math.abs(normalized - Math.round(normalized)) < 1e-9) {
+          return formatWholeUnits(normalized);
+        }
+        return formatExactUnits(normalized);
+      }
+
+      function ceilUnits(exactValue) {
+        if (!Number.isFinite(exactValue) || exactValue <= 0) {
+          return 0;
+        }
+        return Math.ceil(exactValue * (1 - 1e-12));
+      }
+
+      function unitWord(count) {
+        return Math.abs(count - 1) < 1e-9 ? 'unit' : 'units';
+      }
+
+      function clearErrors() {
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+        FIELD_META.forEach(function (meta) {
+          inputs[meta.id].removeAttribute('aria-invalid');
+          if (wraps[meta.id]) {
+            wraps[meta.id].classList.remove('has-error');
+          }
+        });
+      }
+
+      function showErrors(errors) {
+        errorEl.textContent = '';
+        var heading = document.createElement('h3');
+        heading.textContent = 'Check your inputs';
+        errorEl.appendChild(heading);
+
+        var list = document.createElement('ul');
+        errors.forEach(function (err) {
+          var li = document.createElement('li');
+          li.textContent = err.message;
+          list.appendChild(li);
+
+          if (err.id && inputs[err.id]) {
+            inputs[err.id].setAttribute('aria-invalid', 'true');
+            if (wraps[err.id]) {
+              wraps[err.id].classList.add('has-error');
+            }
+          }
+        });
+        errorEl.appendChild(list);
+        errorEl.hidden = false;
+
+        statusBannerEl.hidden = true;
+        outWholeBreakEven.textContent = '—';
+        outExactBreakEvenSub.textContent = 'Fix input errors to calculate';
+        outContribution.textContent = '—';
+        outNetRevenueSub.textContent = '—';
+        outNetRevenue.textContent = '—';
+        outFeeBreakdown.textContent = '—';
+        outContributionRow.textContent = '—';
+        outContributionDetail.textContent = '—';
+        outExactBreakEven.textContent = '—';
+        outWholeBreakEvenDetail.textContent = '—';
+        outTargetWhole.textContent = '—';
+        outTargetDetail.textContent = '—';
+        outCurrentProfit.textContent = '—';
+        outCurrentProfitDetail.textContent = '—';
+        outBreakEvenGap.textContent = '—';
+        outBreakEvenGapDetail.textContent = '—';
+        outFormulaSummary.textContent = 'Enter valid non-negative numbers (with percentage fee under 100%) to view unit economics.';
+      }
+
+      function parseField(meta) {
+        var el = inputs[meta.id];
+        var raw = el.value.trim();
+
+        if (el.validity && el.validity.badInput) {
+          return { error: meta.label + ' must be a valid finite number.' };
+        }
+
+        if (raw === '') {
+          if (meta.required) {
+            return { error: meta.label + ' is required.' };
+          }
+          return { empty: true, value: null };
+        }
+
+        var num = Number(raw);
+        if (!Number.isFinite(num)) {
+          return { error: meta.label + ' must be a finite number.' };
+        }
+        if (num < 0) {
+          return { error: meta.label + ' must be 0 or greater.' };
+        }
+        if (typeof meta.maxExclusive === 'number' && num >= meta.maxExclusive) {
+          return { error: meta.label + ' must be less than ' + meta.maxExclusive + '%.' };
+        }
+        return { empty: false, value: num };
+      }
+
+      function calculate() {
+        clearErrors();
+
+        var parsed = {};
+        var errors = [];
+
+        FIELD_META.forEach(function (meta) {
+          var res = parseField(meta);
+          if (res.error) {
+            errors.push({ id: meta.id, message: res.error });
+          } else {
+            parsed[meta.id] = res;
+          }
+        });
+
+        if (errors.length > 0) {
+          showErrors(errors);
+          return;
+        }
+
+        var fixedCosts = parsed.fixedCosts.value;
+        var price = parsed.price.value;
+        var variableCost = parsed.variableCost.value;
+        var feePercent = parsed.feePercent.value;
+        var fixedFee = parsed.fixedFee.value;
+        var hasTarget = !parsed.targetProfit.empty;
+        var targetProfit = hasTarget ? parsed.targetProfit.value : null;
+        var hasCurrent = !parsed.currentUnits.empty;
+        var currentUnits = hasCurrent ? parsed.currentUnits.value : null;
+
+        var percentFeeAmount = price * (feePercent / 100);
+        var netRevenue = price - percentFeeAmount - fixedFee;
+        var contribution = netRevenue - variableCost;
+
+        if (!Number.isFinite(percentFeeAmount) || !Number.isFinite(netRevenue) || !Number.isFinite(contribution)) {
+          showErrors([{ id: null, message: 'Input values are too large to calculate cleanly. Enter smaller numbers.' }]);
+          return;
+        }
+
+        outNetRevenue.textContent = formatMoney(netRevenue);
+        outFeeBreakdown.textContent = 'After ' + formatMoney(percentFeeAmount) + ' percentage fee and ' + formatMoney(fixedFee) + ' fixed fee';
+        outContribution.textContent = formatMoney(contribution);
+        outContributionRow.textContent = formatMoney(contribution);
+        outNetRevenueSub.textContent = 'Net revenue: ' + formatMoney(netRevenue) + ' / unit';
+        outContributionDetail.textContent = 'Net revenue minus ' + formatMoney(variableCost) + ' variable cost';
+        outFormulaSummary.textContent =
+          'Unit math: ' + formatMoney(price) + ' price - ' + formatMoney(percentFeeAmount) +
+          ' percentage fee - ' + formatMoney(fixedFee) + ' fixed fee = ' + formatMoney(netRevenue) +
+          ' net revenue; ' + formatMoney(netRevenue) + ' - ' + formatMoney(variableCost) +
+          ' variable cost = ' + formatMoney(contribution) + ' contribution per unit.';
+
+        if (hasCurrent) {
+          var currentProfit = (contribution * currentUnits) - fixedCosts;
+          if (!Number.isFinite(currentProfit)) {
+            showErrors([{ id: 'currentUnits', message: 'Current monthly profit calculation exceeded finite limits. Enter smaller numbers.' }]);
+            return;
+          }
+          outCurrentProfit.textContent = formatMoney(currentProfit);
+          var profitLabel = Math.abs(currentProfit) < 0.005 ? 'Break-even' : (currentProfit > 0 ? 'Monthly profit' : 'Monthly loss');
+          outCurrentProfitDetail.textContent = profitLabel + ' at ' + formatDisplayCount(currentUnits) + ' ' + unitWord(currentUnits);
+        } else {
+          outCurrentProfit.textContent = 'Not entered';
+          outCurrentProfitDetail.textContent = 'Enter current monthly units sold to calculate';
+        }
+
+        if (contribution <= 0) {
+          statusBannerEl.className = 'status-banner warning';
+          statusMessageEl.textContent =
+            'No number of units breaks even at these inputs. Contribution per unit is ' +
+            formatMoney(contribution) + ' ($0.00 or less), so additional sales do not cover fixed costs.';
+          statusBannerEl.hidden = false;
+
+          outWholeBreakEven.textContent = 'No break-even';
+          outExactBreakEvenSub.textContent = 'Contribution per unit must be above $0.00';
+          outExactBreakEven.textContent = 'No break-even';
+          outWholeBreakEvenDetail.textContent = 'No number of units breaks even at these inputs';
+
+          if (hasTarget) {
+            outTargetWhole.textContent = 'No break-even';
+            outTargetDetail.textContent = 'Target profit of ' + formatMoney(targetProfit) + ' cannot be reached when contribution is $0.00 or less';
+          } else {
+            outTargetWhole.textContent = 'Not entered';
+            outTargetDetail.textContent = 'Target profit requires a positive contribution per unit';
+          }
+
+          if (hasCurrent) {
+            outBreakEvenGap.textContent = 'No break-even';
+            outBreakEvenGapDetail.textContent = 'No number of units breaks even at these inputs';
+          } else {
+            outBreakEvenGap.textContent = 'Not entered';
+            outBreakEvenGapDetail.textContent = 'Enter current monthly units sold to compare';
+          }
+          return;
+        }
+
+        statusBannerEl.hidden = true;
+        statusBannerEl.className = 'status-banner';
+        statusMessageEl.textContent = '';
+
+        var exactBreakEven = fixedCosts === 0 ? 0 : (fixedCosts / contribution);
+        var wholeBreakEven = fixedCosts === 0 ? 0 : ceilUnits(exactBreakEven);
+
+        if (!Number.isFinite(exactBreakEven) || !Number.isFinite(wholeBreakEven)) {
+          showErrors([{ id: 'fixedCosts', message: 'Break-even calculation exceeded finite limits. Enter smaller numbers.' }]);
+          return;
+        }
+
+        outWholeBreakEven.textContent = formatWholeUnits(wholeBreakEven);
+        outExactBreakEvenSub.textContent = 'Exact: ' + formatExactUnits(exactBreakEven) + ' ' + unitWord(exactBreakEven);
+        outExactBreakEven.textContent = formatExactUnits(exactBreakEven) + ' ' + unitWord(exactBreakEven);
+        outWholeBreakEvenDetail.textContent = 'Whole units needed: ' + formatWholeUnits(wholeBreakEven) + ' ' + unitWord(wholeBreakEven);
+
+        if (hasTarget) {
+          var totalNeeded = fixedCosts + targetProfit;
+          var exactTarget = totalNeeded === 0 ? 0 : (totalNeeded / contribution);
+          var wholeTarget = totalNeeded === 0 ? 0 : ceilUnits(exactTarget);
+
+          if (!Number.isFinite(exactTarget) || !Number.isFinite(wholeTarget)) {
+            showErrors([{ id: 'targetProfit', message: 'Target profit calculation exceeded finite limits. Enter smaller numbers.' }]);
+            return;
+          }
+
+          outTargetWhole.textContent = formatWholeUnits(wholeTarget) + ' ' + unitWord(wholeTarget);
+          outTargetDetail.textContent =
+            'Exact: ' + formatExactUnits(exactTarget) + ' ' + unitWord(exactTarget) +
+            ' for ' + formatMoney(targetProfit) + ' monthly profit';
+        } else {
+          outTargetWhole.textContent = 'Not entered';
+          outTargetDetail.textContent = 'Enter a target monthly profit to calculate units needed';
+        }
+
+        if (hasCurrent) {
+          var exactDiff = currentUnits - exactBreakEven;
+          if (Math.abs(exactDiff) <= 1e-9) {
+            outBreakEvenGap.textContent = 'At break-even';
+            outBreakEvenGapDetail.textContent = '0.00 units from break-even';
+          } else if (exactDiff < 0) {
+            var exactShort = exactBreakEven - currentUnits;
+            var wholeShort = ceilUnits(exactShort);
+            outBreakEvenGap.textContent = formatWholeUnits(wholeShort) + ' whole ' + unitWord(wholeShort) + ' short';
+            outBreakEvenGapDetail.textContent = formatExactUnits(exactShort) + ' exact ' + unitWord(exactShort) + ' below break-even';
+          } else {
+            var exactAbove = currentUnits - exactBreakEven;
+            var wholeAbove = Math.floor((currentUnits - wholeBreakEven) + 1e-9);
+            outBreakEvenGap.textContent = formatExactUnits(exactAbove) + ' ' + unitWord(exactAbove) + ' above break-even';
+            if (wholeAbove >= 1) {
+              outBreakEvenGapDetail.textContent =
+                formatWholeUnits(wholeAbove) + ' whole ' + unitWord(wholeAbove) + ' above the ' +
+                formatWholeUnits(wholeBreakEven) + '-unit whole break-even mark';
+            } else {
+              outBreakEvenGapDetail.textContent =
+                'At the ' + formatWholeUnits(wholeBreakEven) + '-unit whole break-even mark';
+            }
+          }
+        } else {
+          outBreakEvenGap.textContent = 'Not entered';
+          outBreakEvenGapDetail.textContent = 'Enter current monthly units sold to compare against break-even';
+        }
+      }
+
+      FIELD_META.forEach(function (meta) {
+        inputs[meta.id].addEventListener('input', calculate);
+        inputs[meta.id].addEventListener('change', calculate);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        Object.keys(DEFAULTS).forEach(function (key) {
+          inputs[key].value = DEFAULTS[key];
+        });
+        calculate();
+      });
+
+      calculate();
+    })();
+  </script>
+</body>
+</html>
