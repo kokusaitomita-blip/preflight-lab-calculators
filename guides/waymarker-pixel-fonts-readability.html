@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waymarker Pixel Fonts: keeping pixel text readable at small sizes | Preflight Lab</title>
+<meta name="description" content="Why pixel fonts turn mushy at small sizes and how to keep them readable: integer sizes, no smoothing, and the free Regular demo vs the full 4-font $4.99 set.">
+<style>body{font:17px/1.65 system-ui,sans-serif;color:#1c2430;max-width:860px;margin:0 auto;padding:24px 18px 56px}h1{font-size:30px;line-height:1.25}h2{margin-top:34px}h3{margin-top:22px}a{color:#0b5cad;overflow-wrap:anywhere}img{max-width:100%;height:auto}figure{margin:18px 0}figcaption{font-size:14px;color:#475569}</style></head><body>
+<p><a href="../index.html">&larr; All free calculators and guides</a></p>
+<h1>Waymarker Pixel Fonts: keeping pixel text readable at small sizes</h1>
+<p><em>A guide by Preflight Lab, the maker of Waymarker Pixel Fonts.</em></p>
+<p>If you are an indie game developer whose pixel font turns mushy the moment it lands in a small HUD, tooltip, or dialogue box, the culprit is usually a mix of font choices and rendering settings. Waymarker Pixel Fonts is a pack of 4 readable game UI fonts (TTF) from Preflight Lab, with each font covering 195 characters, designed to keep compact interface text clear during play. This guide walks through the general readability rules behind the set and shows how to test the free Regular demo inside your own game before buying.</p>
+<h2>The readability rules this set follows</h2>
+<figure><img src="assets/fonts-regular-specimen.png" alt="Waymarker Regular free demo font specimen"><figcaption>Actual specimen image included in the free Waymarker Regular demo.</figcaption></figure>
+<p>Pixel text behaves differently from standard vector typography. The rules below are general game-UI readability practices—not engine-specific presets or extra product specifications—that help small pixel fonts stay crisp on screen:</p>
+<li><strong>Use integer point sizes:</strong> Always render pixel fonts at whole-number integer sizes rather than fractional scales. Non-integer sizing forces the renderer to stretch some pixel rows or columns more than others, which breaks stroke consistency and makes small characters look uneven.</li><li><strong>Disable anti-aliasing and texture smoothing:</strong> Turn off anti-aliasing, subpixel smoothing, and linear filtering on the font texture in your engine&#x27;s import or rendering settings. Smoothing blurs hard pixel edges into grey fringes, which quickly turns compact text muddy.</li><li><strong>Give lines clear vertical spacing:</strong> Cramped line spacing makes ascenders, descenders, and punctuation run into neighboring lines inside multi-line dialogue boxes and descriptions. Adding comfortable vertical breathing room helps players track across lines without losing their place.</li><li><strong>Maintain strong contrast:</strong> Small pixel letterforms lose clarity fast against noisy backgrounds or low-contrast UI panels. Place light text over dark, solid backing—or dark text over light backing—so every glyph remains readable at a glance.</li>
+<h2>Try the free Regular demo first</h2>
+<p>The fastest way to know whether a pixel font fits your UI is to drop it into your actual project at your target game resolution. A free Regular demo font is available on the Waymarker Pixel Fonts itch.io page so you can run a live test in your own engine setup.</p>
+<p>Build a quick test screen and check these areas of your interface:</p>
+<li><strong>Your own dialogue lines:</strong> Paste real passages from your game script into your dialogue box and inspect them at normal playing distance. Check word rhythm, punctuation clarity, and how comfortable longer sentences feel to read.</li><li><strong>Numbers:</strong> Put the demo font into health readouts, timers, prices, item counts, and stat screens. Verify that digits stay distinct from one another both when static and when values tick rapidly during gameplay.</li><li><strong>ALL-CAPS labels:</strong> Test button prompts, menu headers, status tags, and inventory tabs in uppercase. ALL-CAPS labels often sit in tight boxes, so confirm that words remain cleanly separated and easy to scan inside narrow UI frames.</li>
+<h2>Free demo vs full set</h2>
+<p>| Option | What is included | Price |</p>
+<p>| --- | --- | --- |</p>
+<p>| Free demo | 1 font (Regular) | Free |</p>
+<p>| Full set | 4 readable game UI fonts (TTF), 195 characters per font | $4.99 |</p>
+<p>Both options are available on the same itch.io product page. Use the free Regular demo to check your sizing, texture filtering, line spacing, and contrast in-engine, then pick up the full set of 4 fonts for $4.99 when you are ready for the complete pack.</p>
+<h2>FAQ</h2>
+<p><strong>What file format are the fonts delivered in?</strong></p>
+<p>Waymarker Pixel Fonts are delivered in TTF format.</p>
+<p><strong>What is the character coverage?</strong></p>
+<p>Each font covers 195 characters.</p>
+<p><strong>Can I try the fonts before buying, and where can I check the licence?</strong></p>
+<p>Yes—a free Regular demo font is available on the same itch.io page so you can test it in your own project first. For licence questions, see the licence on the product page.</p>
+<h2>Get Waymarker Pixel Fonts</h2>
+<p>Ready to test how your game UI reads at small sizes? <a href="https://preflightlab3d.itch.io/waymarker-pixel-fonts-4-readable-game-ui-fonts">Download the free Regular demo on itch.io</a> to try it with your own dialogue lines, numbers, and ALL-CAPS labels. When you are ready for all 4 TTF fonts (195 characters per font) for $4.99, <a href="https://preflightlab3d.itch.io/waymarker-pixel-fonts-4-readable-game-ui-fonts">get the full Waymarker Pixel Fonts set on itch.io</a>.</p>
+<h2>Sources</h2>
+<li>Waymarker Pixel Fonts on itch.io: <a href="https://preflightlab3d.itch.io/waymarker-pixel-fonts-4-readable-game-ui-fonts">https://preflightlab3d.itch.io/waymarker-pixel-fonts-4-readable-game-ui-fonts</a></li>
+</body></html>

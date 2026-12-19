@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price Floor Worked Example: Why a $160 Price Still Loses Money at a 20% Fee | Preflight Lab</title>
+<meta name="description" content="A fictional worked example run through the free Price Floor Checker formula: costs of $100 and a 20% fee mean break-even is $125, not $120 — and the price for a $40 target profit is $175.">
+<style>body{font:17px/1.65 system-ui,sans-serif;color:#1c2430;max-width:860px;margin:0 auto;padding:24px 18px 56px}h1{font-size:30px;line-height:1.25}h2{margin-top:34px}a{color:#0b5cad;overflow-wrap:anywhere}.note{background:#eef4fb;border-left:4px solid #0b5cad;padding:12px 16px}.wrap{overflow-x:auto}table{border-collapse:collapse;min-width:520px;margin:12px 0}th,td{border:1px solid #cbd5e1;padding:7px 10px;text-align:left}th{background:#f1f5f9}</style></head><body>
+<p><a href="../index.html">&larr; All free calculators and guides</a></p>
+<h1>Price floor worked example: why a $160 price still loses money at a 20% fee</h1>
+<p class="note"><strong>Fictional data only.</strong> The numbers below are the worked example built into the free Price Floor Checker's own test suite (52 assertions, all passing). The fee rate is an editable example placeholder, not any marketplace's current rate — always enter your own.</p>
+<h2>The mistake: adding the fee on top of costs</h2>
+<p>If your costs for one job are $100 and the platform takes 20%, the instinctive price is $120 — costs plus 20%. But the fee is charged on the <em>selling price</em>, not on your costs. At $120 the fee is $24, leaving $96: a $4 loss on every sale. The checker solves the fee against the price itself: <code>price × (1 − fee rate) = costs + profit</code>.</p>
+<h2>The worked example (costs $100, fee 20%)</h2>
+<div class="wrap"><table>
+<tr><th>Question</th><th>Answer</th><th>Check</th></tr>
+<tr><td>Break-even price (profit $0)</td><td>$125.00</td><td>Fee at $125 is $25 → $100 left = costs exactly</td></tr>
+<tr><td>Price for $40 target profit</td><td>$175.00</td><td>Fee at $175 is $35 → $140 left = $100 costs + $40 profit</td></tr>
+<tr><td>Profit at a $200 current price</td><td>$60.00 (30% margin)</td><td>Fee $40 → $160 left − $100 costs</td></tr>
+<tr><td>Deepest safe discount from $200</td><td>37.5% (down to the $125 floor)</td><td>Below $125 every sale loses money</td></tr>
+</table></div>
+<h2>Sensitivity: what moves the floor</h2>
+<p>The checker also re-runs the floor when inputs slip: direct/variable costs +10% lifts the break-even floor to $127.50 in the test case's sensitivity set-up, time +20% to $140.00, and monthly volume −25% to $131.25. The point is not the exact numbers — it is that a floor computed once, on optimistic inputs, is usually too low.</p>
+<h2>Run your own numbers (free)</h2>
+<p>The free Price Floor Checker runs offline in your browser as a single HTML file — no account, nothing uploaded. Enter your own costs, time, fee rate and monthly volume, and it returns your break-even price, target-profit price, current margin and maximum safe discount: <a href="../price-floor-checker.html">Price Floor Checker (free)</a>.</p>
+<h2>When a floor is not enough</h2>
+<p>A floor tells you the lowest survivable price for one item. It does not audit a whole catalogue. The published auditors that use the same fee-against-price logic per product line:</p>
+<ul>
+<li>Bakery Recipe Cost Auditor ($24, free edition available): <a href="https://preflightlab.gumroad.com/l/wrssl">https://preflightlab.gumroad.com/l/wrssl</a></li>
+<li>Cleaning Route Profit Auditor ($14.99, free edition available): <a href="https://preflightlab.gumroad.com/l/ulflbd">https://preflightlab.gumroad.com/l/ulflbd</a></li>
+<li>Freelance Hold &amp; Capacity Auditor ($24, free edition available): <a href="https://preflightlab.gumroad.com/l/opicxz">https://preflightlab.gumroad.com/l/opicxz</a></li>
+<li>Irregular Income Budget Auditor ($9.99): <a href="https://preflightlab.gumroad.com/l/orxjey">https://preflightlab.gumroad.com/l/orxjey</a></li>
+</ul>
+<p><em>Not tax or accounting advice. The checker does not calculate income tax or consumption tax / VAT.</em></p>
+</body></html>

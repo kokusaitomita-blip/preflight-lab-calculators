@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waymarker Pixel UI Icons: a 113-icon HUD worked example | Preflight Lab</title>
+<meta name="description" content="A worked-example guide to the 113 readable 16x16 Waymarker Pixel UI Icons: a HUD mock-up from the actual icons, blur-free scaling rules, free demo vs the full $2.99 set.">
+<style>body{font:17px/1.65 system-ui,sans-serif;color:#1c2430;max-width:860px;margin:0 auto;padding:24px 18px 56px}h1{font-size:30px;line-height:1.25}h2{margin-top:34px}h3{margin-top:22px}a{color:#0b5cad;overflow-wrap:anywhere}img{max-width:100%;height:auto}figure{margin:18px 0}figcaption{font-size:14px;color:#475569}</style></head><body>
+<p><a href="../index.html">&larr; All free calculators and guides</a></p>
+<h1>Waymarker Pixel UI Icons: a 113-icon HUD worked example</h1>
+<p><em>A worked-example guide by the maker, Preflight Lab.</em></p>
+<p>This guide is written by Preflight Lab for indie game developers building pixel-art user interfaces. It walks through a HUD mock-up assembled directly from Waymarker Pixel UI Icons so you can inspect how readable 16x16 icons sit together in a live interface layout before downloading. It also outlines practical rendering settings for sharp pixel UI and explains how the free demo pack compares with the full 113-icon set.</p>
+<h2>What the HUD example shows</h2>
+<figure><img src="assets/icons-hud-example.jpg" alt="HUD mock-up built from Waymarker Pixel UI Icons"><figcaption>Actual preview image from Waymarker Pixel UI Icons showing a HUD mock-up built from the icons in the pack, not a screenshot of a shipped game.</figcaption></figure><figure><img src="assets/icons-all.jpg" alt="All Waymarker Pixel UI Icons preview"><figcaption>Actual preview of the icon set from the product files.</figcaption></figure>
+<p><em>Caption: Actual preview image from Waymarker Pixel UI Icons showing a HUD mock-up built from the icons in the pack, not a screenshot of a shipped game.</em></p>
+<p>The preview layout groups icons into common HUD and menu slots to show consistent visual weight, spacing, and silhouette clarity across an interface:</p>
+<li><strong>Health</strong>: Status icons anchored in the HUD readout so players can check vitality at a glance without heavy visual clutter over gameplay.</li><li><strong>Inventory</strong>: Compact item-screen and slot indicators designed to fit inside tight pixel grids while leaving clear breathing room around frames and item art.</li><li><strong>Settings</strong>: Utility and menu controls for pause and options panels so system screens match the pixel density and contrast of the in-game HUD.</li><li><strong>Dialogue prompts</strong>: Small interaction and progression cues positioned beside dialogue boxes to guide player input without competing with pixel text.</li>
+<p>Because every icon shares the same 16x16 canvas and consistent pixel-art readability, separate HUD areas read as a single cohesive interface rather than mismatched assets.</p>
+<h2>How to use 16x16 icons without blur</h2>
+<p>Pixel-art icons lose their crispness quickly if an engine filters or scales them like high-resolution artwork. Keep 16x16 icons sharp across displays by combining three standard setup practices:</p>
+<li><strong>Nearest-neighbour filtering</strong>: Disable bilinear or linear smoothing on imported icon textures and switch texture sampling to nearest-neighbour (often called point filtering). This preserves hard pixel boundaries instead of blurring adjacent pixels together.</li><li><strong>Integer scaling</strong>: Scale the 16x16 sprites only by whole-number multiples of their native size. Fractional scaling stretches individual pixel rows and columns unevenly, creating distorted outlines and shimmering edges when UI elements move.</li><li><strong>UI scale steps</strong>: Offer discrete whole-number UI scale steps in your display settings and snap HUD containers to whole-pixel coordinates. Pairing integer canvas scaling with pixel-snapped alignment keeps icon proportions identical on both small windows and high-resolution monitors.</li>
+<h2>Free demo vs full set</h2>
+<p>Waymarker Pixel UI Icons is available in two options on the same itch.io page:</p>
+<li><strong>Free demo pack</strong>: Built so you can try the icons in your own engine, test your nearest-neighbour and integer-scaling setup, and check readability against your game&#x27;s palette before buying.</li><li><strong>Full set</strong>: Includes all 113 readable 16x16 game UI icons for $2.99.</li>
+<h2>FAQ</h2>
+<h3>Which game engines work with Waymarker Pixel UI Icons?</h3>
+<p>The icons are PNG sprites, so they work in any game engine that imports PNG files.</p>
+<h3>What are the licence terms?</h3>
+<p>See the licence on the product page.</p>
+<h3>Can I try the icons before buying?</h3>
+<p>Yes. A free demo pack is available on the same itch.io product page so you can test the icons in your project before purchasing the full set.</p>
+<h2>Try the demo or get the full set</h2>
+<p>Ready to test the icons in your own HUD layout? <a href="https://preflightlab3d.itch.io/waymarker-pixel-ui-icons-113-readable-16x16-game-ui-icons">Download the free demo pack on itch.io</a> to check how the 16x16 sprites render in your project, or <a href="https://preflightlab3d.itch.io/waymarker-pixel-ui-icons-113-readable-16x16-game-ui-icons">get the full 113-icon Waymarker Pixel UI Icons set ($2.99) on itch.io</a>.</p>
+<h2>Sources</h2>
+<li>Waymarker Pixel UI Icons — Preflight Lab on itch.io: https://preflightlab3d.itch.io/waymarker-pixel-ui-icons-113-readable-16x16-game-ui-icons</li>
+</body></html>

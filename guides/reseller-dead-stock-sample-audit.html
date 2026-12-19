@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dead-Stock Sample Audit: 8 SKUs, One Priced Below Its Fee Floor | Preflight Lab</title>
+<meta name="description" content="A fictional inventory audit run by the published Reseller Dead-Stock & Fee Auditor's own core code: age buckets, capital tied up, break-even prices after fees, and one SKU listed below its floor.">
+<style>body{font:17px/1.65 system-ui,sans-serif;color:#1c2430;max-width:860px;margin:0 auto;padding:24px 18px 56px}h1{font-size:30px;line-height:1.25}h2{margin-top:34px}a{color:#0b5cad;overflow-wrap:anywhere}.note{background:#eef4fb;border-left:4px solid #0b5cad;padding:12px 16px}.wrap{overflow-x:auto}table{border-collapse:collapse;min-width:520px;margin:12px 0}th,td{border:1px solid #cbd5e1;padding:7px 10px;text-align:left}th{background:#f1f5f9}.cards{display:flex;flex-wrap:wrap;gap:10px}.card{border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px}.card b{display:block;font-size:21px}code{overflow-wrap:anywhere}</style></head><body>
+<p><a href="../index.html">&larr; All free calculators and guides</a></p>
+<h1>Dead-stock sample audit: 8 SKUs, one priced below its fee floor</h1>
+<p class="note"><strong>Fictional data only.</strong> Every SKU, platform, date and amount below is the sample inventory built into the tool itself. This is not a real seller, customer or case study. Every result was produced by running the published tool's own audit core (40/40 tests passing) on the inputs shown, as of 2026-12-16. Fee percentages and fixed fees in the sample are editable example placeholders, not current marketplace rates &mdash; always enter your own.</p>
+<h2>What the audit found</h2>
+<div class="cards">
+<div class="card"><b>8 SKUs / 12 units</b>sample inventory</div>
+<div class="card"><b>$194.00</b>capital tied up (cost + other cost)</div>
+<div class="card"><b>32.2%</b>of capital in dead stock (180+ days)</div>
+<div class="card"><b>1 SKU</b>listed below its break-even floor</div>
+</div>
+<h2>Per-SKU results</h2>
+<div class="wrap"><table>
+<tr><th>SKU</th><th>Item</th><th>Age (days)</th><th>Bucket</th><th>List price</th><th>Break-even after fees</th><th>Markdown room</th><th>Verdict</th></tr>
+<tr><td>SKU-001</td><td>Vintage Denim Jacket, Size L</td><td>21</td><td>fresh</td><td>$48.00</td><td>$29.09</td><td>$18.91 (39.4%)</td><td>ok</td></tr>
+<tr><td>SKU-002</td><td>Canvas Tote Bag</td><td>41</td><td>fresh</td><td>$24.00</td><td>$10.63</td><td>$13.37 (55.7%)</td><td>ok</td></tr>
+<tr><td>SKU-003</td><td>Wireless Mechanical Keyboard</td><td>72</td><td>watch</td><td>$65.00</td><td>$48.63</td><td>$16.37 (25.2%)</td><td>watch</td></tr>
+<tr><td>SKU-004</td><td>Wool Overcoat, Charcoal</td><td>123</td><td>stale</td><td>$70.00</td><td>$39.45</td><td>$30.55 (43.6%)</td><td>markdown candidate</td></tr>
+<tr><td>SKU-005</td><td>Hardcover Art Book Set</td><td>137</td><td>stale</td><td>$22.00</td><td>$26.83</td><td>-$4.83 (-22.0%)</td><td><strong>below floor</strong></td></tr>
+<tr><td>SKU-006</td><td>Ceramic Coffee Mug</td><td>250</td><td>dead</td><td>$18.00</td><td>$13.12</td><td>$4.88 (27.1%)</td><td>dead stock</td></tr>
+<tr><td>SKU-007</td><td>Leather Messenger Bag</td><td>276</td><td>dead</td><td>$95.00</td><td>$53.75</td><td>$41.25 (43.4%)</td><td>dead stock</td></tr>
+<tr><td>SKU-008</td><td>Retro 12&quot; Vinyl Record</td><td>&mdash;</td><td>unknown</td><td>$28.00</td><td>$10.00</td><td>$18.00 (64.3%)</td><td>unknown age (no acquired date)</td></tr>
+</table></div>
+<p>Capital by bucket: fresh $36.00, watch $34.00, stale $41.50, dead $62.50, unknown $20.00.</p>
+<h2>How to read it</h2>
+<p>SKU-005 is the point of the audit. At a $22.00 list price with $7.50 shipping and a 15% example fee, it cannot break even: the floor is $26.83. A discount on this item does not &ldquo;move it faster at a smaller profit&rdquo; &mdash; it deepens a loss that already exists at full price. The two dead-stock SKUs hold $62.50 of the $194.00 tied up, which is the money available to free first.</p>
+<h2>Run it on your own inventory</h2>
+<p>Free edition (same checks and formulas, up to 5 items, no CSV export): <a href="https://preflightlab.gumroad.com/l/htnmqs?utm_source=github&amp;utm_medium=guide&amp;utm_campaign=sample_audit&amp;utm_content=reseller_sample">https://preflightlab.gumroad.com/l/htnmqs</a></p>
+<p>Full edition ($9, no item limit, adds CSV export): <a href="https://preflightlab.gumroad.com/l/azqhll?utm_source=github&amp;utm_medium=guide&amp;utm_campaign=sample_audit&amp;utm_content=reseller_sample_paid">https://preflightlab.gumroad.com/l/azqhll</a></p>
+<p>Runs offline in your browser as a single HTML file. No account, no subscription. This is pricing arithmetic, not bookkeeping, accounting or tax advice. This tool was developed with AI assistance, under human direction and verification.</p>
+<h2>Questions this audit answers</h2>
+<p><strong>What inventory does this sample audit cover?</strong></p>
+<p>This fictional sample covers 8 SKUs (12 units) as of 2026-12-16, with $194.00 in total capital tied up, to show how the Reseller Dead-Stock &amp; Fee Auditor evaluates aging stock and fee margins.</p>
+<p><strong>How much capital is tied up in dead stock?</strong></p>
+<p>Dead stock aged 180+ days holds $62.50, representing 32.2% of the $194.00 total capital tied up in the sample.</p>
+<p><strong>How does the audit spot listings priced below break-even?</strong></p>
+<p>It compares each listing price against its break-even price after fees. For example, SKU-005 Hardcover Art Book Set lists at $22.00 with a $26.83 break-even price after fees, putting it below floor with markdown room of -$4.83 (-22.0%).</p>
+<p><strong>Are the sample fee rates current marketplace rates?</strong></p>
+<p>No. The fee rates in the sample are editable example placeholders, not current marketplace rates. You can adjust them inside the tool, which runs offline as a single HTML file.</p>
+<p><strong>What is included in the free edition versus the full edition?</strong></p>
+<p>The free edition supports up to 5 items with no CSV export. The full edition is $9 with no item limit and CSV export included.</p>
+</body></html>

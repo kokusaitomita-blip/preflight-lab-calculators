@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debt Payoff Sample Audit: A Minimum Payment Below the Interest It Has to Cover | Preflight Lab</title>
+<meta name="description" content="A fictional debt audit run by the published Debt Payoff Stress Auditor's own core code: one minimum payment below first-month interest, and what an extra $50 a month changes.">
+<style>body{font:17px/1.65 system-ui,sans-serif;color:#1c2430;max-width:860px;margin:0 auto;padding:24px 18px 56px}h1{font-size:30px;line-height:1.25}h2{margin-top:34px}a{color:#0b5cad;overflow-wrap:anywhere}.note{background:#eef4fb;border-left:4px solid #0b5cad;padding:12px 16px}.wrap{overflow-x:auto}table{border-collapse:collapse;min-width:520px;margin:12px 0}th,td{border:1px solid #cbd5e1;padding:7px 10px;text-align:left}th{background:#f1f5f9}.cards{display:flex;flex-wrap:wrap;gap:10px}.card{border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px}.card b{display:block;font-size:21px}code{overflow-wrap:anywhere}</style></head><body>
+<p><a href="../index.html">&larr; All free calculators and guides</a></p>
+<h1>Debt payoff sample audit: a minimum payment below the interest it has to cover</h1>
+<p class="note"><strong>Fictional data only.</strong> Card A, the store card, the personal loan and the BNPL plan below are the sample debts shipped with the tool. This is not a real borrower, customer or case study, and the figures are not averages or benchmarks. Every result was produced by running the published tool's own audit core (31/31 tests passing) on the inputs shown, starting January 2027.</p>
+<h2>The invented inputs</h2>
+<div class="wrap"><table>
+<tr><th>Debt</th><th>Balance</th><th>APR</th><th>Minimum</th><th>First-month interest</th><th>Principal inside the minimum</th><th>Flag</th></tr>
+<tr><td>Card A</td><td>$4,800</td><td>24.99%</td><td>$95.00</td><td>$99.96</td><td>-$4.96</td><td><strong>CRITICAL: minimum is below first-month interest &mdash; the balance grows on the minimum alone</strong></td></tr>
+<tr><td>Store card</td><td>$650</td><td>19.99%</td><td>$25.00</td><td>$10.83</td><td>$14.17</td><td>&mdash;</td></tr>
+<tr><td>Personal loan</td><td>$7,200</td><td>8.5%</td><td>$160.00</td><td>$51.00</td><td>$109.00</td><td>&mdash;</td></tr>
+<tr><td>BNPL plan</td><td>$420</td><td>0%</td><td>$70.00</td><td>$0.00</td><td>$70.00</td><td>&mdash;</td></tr>
+</table></div>
+<p>Total balance $13,070. Total minimums $350.00 a month.</p>
+<h2>Three ways the same debts play out</h2>
+<div class="wrap"><table>
+<tr><th>Strategy</th><th>Monthly budget</th><th>Result</th><th>Total interest</th><th>Total paid</th></tr>
+<tr><td>Minimums only</td><td>$350.00</td><td><strong>Never pays off</strong> within the tool's 50-year simulation cap, because Card A grows on its minimum</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td>Avalanche (+$50 extra, highest APR first)</td><td>$400.00</td><td>Debt-free in 42 months (June 2030)</td><td>$3,638.95</td><td>$16,708.95</td></tr>
+<tr><td>Snowball (+$50 extra, smallest balance first)</td><td>$400.00</td><td>Debt-free in 42 months (June 2030)</td><td>$3,716.26</td><td>$16,786.26</td></tr>
+</table></div>
+<p>The stress test is the first row, not the last two. Before comparing avalanche and snowball &mdash; a $77.31 interest difference here &mdash; check whether any single minimum fails to cover its own first month of interest. If one does, no ordering strategy fixes it; the payment itself has to change.</p>
+<h2>Run it on your own debts</h2>
+<p>Free edition (same checks and formulas, up to 3 debts, no CSV export, no monthly schedule): <a href="https://preflightlab.gumroad.com/l/jtsrsy?utm_source=github&amp;utm_medium=guide&amp;utm_campaign=sample_audit&amp;utm_content=debt_sample">https://preflightlab.gumroad.com/l/jtsrsy</a></p>
+<p>Full edition ($6.99): <a href="https://preflightlab.gumroad.com/l/aiebbi?utm_source=github&amp;utm_medium=guide&amp;utm_campaign=sample_audit&amp;utm_content=debt_sample_paid">https://preflightlab.gumroad.com/l/aiebbi</a></p>
+<p>Runs offline in your browser as a single HTML file. Your numbers never leave your computer. This is payoff arithmetic on the inputs you enter, not financial, debt or tax advice. This tool was developed with AI assistance, under human direction and verification.</p>
+<h2>Questions this audit answers</h2>
+
+<p><strong>Why does the minimums-only plan never pay off?</strong> In this fictional sample of 4 debts totalling $13,070 starting January 2027, total minimums are $350.00 a month, but Card A ($4,800 at 24.99% APR) has a $95.00 minimum that is below its first-month interest of $99.96. Because Card A's balance grows on the minimum alone, minimums-only never pays off within the tool's 50-year simulation cap.</p>
+
+<p><strong>What changes if you add $50 extra a month?</strong> Raising the budget to $400.00 a month pays off all 4 debts in 42 months (June 2030) under both avalanche and snowball. Total interest is $3,638.95 under avalanche and $3,716.26 under snowball, a difference of $77.31.</p>
+
+<p><strong>What is the difference between the free edition and the full edition?</strong> The free edition allows up to 3 debts with no CSV export and no monthly schedule. The full edition is $6.99 for setups beyond the free edition's limits, such as this 4-debt sample.</p>
+
+<p><strong>Does the Debt Payoff Stress Auditor send my numbers online?</strong> No. The tool runs offline as a single HTML file, and your numbers never leave your computer.</p>
+
+<p><strong>Is this sample audit financial advice?</strong> No. This is a fictional sample showing payoff arithmetic, not financial advice.</p>
+</body></html>
