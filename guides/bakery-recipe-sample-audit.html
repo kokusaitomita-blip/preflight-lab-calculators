@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bakery Recipe Cost Sample Audit: Five Recipes and a Butter Price Shock | Preflight Lab</title>
+<link rel="canonical" href="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/bakery-recipe-sample-audit.html">
+<meta name="description" content="A synthetic five-recipe sample audit showing how to read cost per unit, food-cost percentage, margin, target price, input errors, and an ingredient price shock.">
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#1d2430;background:#f7f5f1}main{max-width:980px;margin:auto;padding:40px 20px 64px}h1{font-size:2.2rem;line-height:1.15}h2{margin-top:2.2rem}.note,.card{background:#fff;border:1px solid #ddd3c4;border-radius:12px;padding:16px 20px}.wrap{overflow-x:auto;background:#fff;border:1px solid #ddd3c4;border-radius:12px}table{border-collapse:collapse;min-width:820px;width:100%}th,td{padding:10px 12px;text-align:right;border-bottom:1px solid #eee5d8;white-space:nowrap}th:first-child,td:first-child,td:last-child{text-align:left}a{color:#8a3b12;font-weight:650}.cta{display:inline-block;margin:6px 10px 6px 0;padding:10px 16px;background:#8a3b12;color:#fff;border-radius:8px;text-decoration:none}small{color:#5b6470}</style></head>
+<body><main>
+<p><a href="../">Preflight Lab calculators and guides</a></p>
+<h1>Bakery recipe cost sample audit: five recipes and a butter price shock</h1>
+<p class="note"><strong>Synthetic data only.</strong> The bakery, pack prices, recipes, labor times, and selling prices below were invented for this worked example. They are not market prices, a benchmark, or financial advice. Every result was produced by running the paid Bakery Recipe Cost Auditor's own calculation code on the synthetic inputs.</p>
+<h2>What was audited</h2>
+<p>Five valid recipes share one pantry (flour, butter, sugar, eggs, dark chocolate, cream, and almonds, each with its own pack size, pack price, and waste percentage). All five use a $20.00 hourly labor rate, a 3% selling fee, and a 35% target margin. Labor, batch overhead, and packaging are included, so this is more than an ingredient-only cost. A sixth recipe deliberately contains a unit error.</p>
+<div class="wrap"><table><thead><tr><th>Recipe</th><th>Yield</th><th>Current price</th><th>Ingredients / batch</th><th>Labor / batch</th><th>Full cost / unit</th><th>Food cost</th><th>Margin</th><th>Price for target</th><th>Reading</th></tr></thead><tbody>
+<tr><td>Sourdough loaf</td><td>24</td><td>$8.50</td><td>$14.15</td><td>$30.00</td><td>$2.79</td><td>6.9%</td><td>64.2%</td><td>$4.50</td><td>Meets target margin</td></tr>
+<tr><td>Butter croissant</td><td>48</td><td>$5.25</td><td>$46.72</td><td>$60.00</td><td>$2.90</td><td>18.5%</td><td>41.8%</td><td>$4.67</td><td>Meets target margin</td></tr>
+<tr><td>Chocolate cake slice</td><td>16</td><td>$7.00</td><td>$51.73</td><td>$50.00</td><td>$8.20</td><td>46.2%</td><td>-20.1%</td><td>$13.22</td><td>Loss at current price</td></tr>
+<tr><td>Almond tart</td><td>20</td><td>$8.75</td><td>$47.71</td><td>$40.00</td><td>$5.79</td><td>27.3%</td><td>30.9%</td><td>$9.33</td><td>Below target margin</td></tr>
+<tr><td>Chocolate muffin</td><td>36</td><td>$4.50</td><td>$39.85</td><td>$25.00</td><td>$2.33</td><td>24.6%</td><td>45.2%</td><td>$3.76</td><td>Meets target margin</td></tr>
+</tbody></table></div>
+<h2>How to read the flags</h2>
+<p><strong>Food cost alone understates the problem.</strong> The chocolate cake slice already has a food cost of 46.2%, but 150 labor minutes spread over only 16 slices lifts the full cost to $8.20 against a $7.00 price. After the 3% fee it loses money on every slice in this synthetic case; $13.22 is the arithmetic price that would reach the entered 35% target if nothing else changed.</p>
+<p><strong>“Profitable” and “on target” are different questions.</strong> The almond tart earns 30.9%, so it is not a loss, but it still misses the 35% target entered for the audit. The sourdough, croissant, and muffin meet the target at their synthetic prices. Sorting by margin rather than by ingredient cost shows where labor and yield, not just expensive ingredients, are doing the damage.</p>
+<p><strong>Bad inputs should stop, not silently convert.</strong> The sixth recipe, a lemon bar, enters cream as 300 g while the pantry pack is measured in litres. The auditor returns “Check input” with this message: <em>Unit dimension mismatch for Cream: recipe uses g (mass) but pantry pack uses l (volume).</em> It is excluded from both tables instead of guessing a density.</p>
+<h2>Stress test: all ingredients +8%, butter a further +40%</h2>
+<p>The same five recipes were rerun with the auditor's price-shock inputs. The butter increase compounds on top of the general increase. Prices, yields, labor, and sales volume are held fixed, so this is an arithmetic sensitivity check, not a forecast.</p>
+<div class="wrap"><table><thead><tr><th>Recipe</th><th>Cost / unit before</th><th>Cost / unit after</th><th>Margin before</th><th>Margin after</th><th>Price for target after</th><th>Reading</th></tr></thead><tbody>
+<tr><td>Sourdough loaf</td><td>$2.79</td><td>$2.84</td><td>64.2%</td><td>63.6%</td><td>$4.58</td><td>Meets target margin</td></tr>
+<tr><td>Butter croissant</td><td>$2.90</td><td>$3.29</td><td>41.8%</td><td>34.3%</td><td>$5.31</td><td>Below target margin</td></tr>
+<tr><td>Chocolate cake slice</td><td>$8.20</td><td>$8.78</td><td>-20.1%</td><td>-28.4%</td><td>$14.16</td><td>Loss at current price</td></tr>
+<tr><td>Almond tart</td><td>$5.79</td><td>$6.28</td><td>30.9%</td><td>25.2%</td><td>$10.13</td><td>Below target margin</td></tr>
+<tr><td>Chocolate muffin</td><td>$2.33</td><td>$2.60</td><td>45.2%</td><td>39.3%</td><td>$4.19</td><td>Meets target margin</td></tr>
+</tbody></table></div>
+<p>The useful result is the crossing, not the average. The butter croissant moves from 41.8% to 34.3% and drops below the 35% target, while the flour-led sourdough stays comfortably above it. That tells the owner which recipe to reprice, resize, or re-engineer first if a supplier quote moves — and which prices do not need a blanket increase.</p>
+<h2>Run it on your own recipes</h2>
+<div class="card"><p>The offline Bakery Recipe Cost Auditor bundle keeps a shared pantry, audits multiple recipes with labor, overhead, packaging, fees, waste, and target margin, flags unit mismatches, and includes the price-shock check and a batch scaler. A free one-recipe version is also available.</p>
+<p><a class="cta" href="https://preflightlab.gumroad.com/l/wrssl?utm_source=preflight_lab&utm_medium=sample_audit&utm_campaign=bakery_sample_20261218">Bakery Recipe Cost Auditor bundle</a><a class="cta" href="https://preflightlab.gumroad.com/l/zysvr?utm_source=preflight_lab&utm_medium=sample_audit&utm_campaign=bakery_sample_20261218">Free one-recipe calculator</a></p></div>
+<p><small>Disclosure: this page and the synthetic example were prepared with AI assistance; the figures were generated mechanically from the product's calculation code. No tracking code is included on this page. Results depend entirely on the numbers entered and do not promise sales or profit.</small></p>
+</main></body></html>

@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent Ledger Sample Audit: Arrears Aging, a Duplicate Row and an Expired Lease | Preflight Lab</title>
+<link rel="canonical" href="https://kokusaitomita-blip.github.io/preflight-lab-calculators/guides/landlord-rent-ledger-sample-audit.html">
+<meta name="description" content="A synthetic rent-ledger audit run by the published tool's own code: arrears by age, tenant credit, a possible duplicate row, an invalid date, lease status and net after expenses.">
+<style>body{font:17px/1.65 system-ui,sans-serif;color:#1c2430;max-width:860px;margin:0 auto;padding:24px 18px 56px}h1{font-size:30px;line-height:1.25}h2{margin-top:34px}a{color:#0b5cad;overflow-wrap:anywhere}.note{background:#eef4fb;border-left:4px solid #0b5cad;padding:12px 16px}.wrap{overflow-x:auto}table{border-collapse:collapse;min-width:520px;margin:12px 0}th,td{border:1px solid #cbd5e1;padding:7px 10px;text-align:left}th{background:#f1f5f9}.cards{display:flex;flex-wrap:wrap;gap:10px}.card{border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px}.card b{display:block;font-size:21px}code{overflow-wrap:anywhere}</style></head><body>
+<p><a href="../index.html">← All free calculators and guides</a></p>
+<h1>Rent ledger sample audit: arrears by age, a duplicate row and an expired lease</h1>
+<p class="note"><strong>Synthetic data only.</strong> Cedar Court, Birch House and every tenant, date and amount below were invented for this page. This is not a real landlord, customer or case study, and the figures are not averages or benchmarks. Every result was produced by running the published tool's own audit code on the inputs shown, as of 2026-12-18.</p>
+<p>A vacancy calculator answers one question about empty days. A ledger audit asks a different one: if you paste the units, rent rows, vacancies and expenses you already keep, which rows disagree with each other, how old is the money still owed, and what should you check before trusting the total?</p>
+<h2>The invented inputs</h2>
+<p>Three units across two properties, seven ledger rows (one deliberately repeated, one with an impossible date, one not yet due), one open vacancy and three expenses (one dated after the as-of date).</p>
+<div class="wrap"><table><thead><tr><th>Property / unit</th><th>Due date</th><th>Due</th><th>Paid</th></tr></thead><tbody><tr><td>Cedar Court / 1</td><td>2026-09-01</td><td>$1,600.00</td><td>$1,600.00</td></tr><tr><td>Cedar Court / 1</td><td>2026-10-01</td><td>$1,600.00</td><td>$700.00</td></tr><tr><td>Cedar Court / 1</td><td>2026-11-01</td><td>$1,600.00</td><td>$0.00</td></tr><tr><td>Cedar Court / 1</td><td>2026-11-01</td><td>$1,600.00</td><td>$0.00</td></tr><tr><td>Cedar Court / 2</td><td>2026-11-01</td><td>$1,550.00</td><td>$1,650.00</td></tr><tr><td>Cedar Court / 1</td><td>2027-01-01</td><td>$1,600.00</td><td>$0.00</td></tr><tr><td>Birch House / Whole</td><td>2026-02-30</td><td>$2,200.00</td><td>$0.00</td></tr></tbody></table></div>
+<h2>What the audit returned</h2>
+<div class="cards">
+<div class="card">Due to date<b>$7,950.00</b></div><div class="card">Collected<b>$3,950.00</b></div>
+<div class="card">Outstanding<b>$4,100.00</b></div><div class="card">Tenant credit<b>$100.00</b></div>
+<div class="card">Collection rate<b>49.69%</b></div><div class="card">Net after expenses<b>$3,500.00</b></div></div>
+<h3>Warnings first — they change how you read every total</h3>
+<ul><li><code>Possible duplicate ledger row: Cedar Court|1|2026-11-01</code></li><li><code>Ledger row 7: invalid due_date '2026-02-30' — skipped</code></li></ul>
+<p>The repeated 2026-11-01 row for Cedar Court unit 1 is <em>flagged, not removed</em>: both copies still sit in the totals above, so outstanding rent is overstated by one month until a person confirms whether it was a paste error or a genuine second charge. The 2026-02-30 row cannot exist, so it was skipped entirely. An audit that silently deleted either row would look cleaner and be less trustworthy.</p>
+<h3>Arrears by age</h3>
+<div class="wrap"><table><thead><tr><th>Bucket</th><th>Amount</th></tr></thead><tbody><tr><td>Not yet due</td><td>$1,600.00</td></tr><tr><td>Due today</td><td>$0.00</td></tr><tr><td>1-30</td><td>$0.00</td></tr><tr><td>31-60</td><td>$3,200.00</td></tr><tr><td>61-90</td><td>$900.00</td></tr><tr><td>90+</td><td>$0.00</td></tr></tbody></table></div>
+<p>Age matters more than the headline balance: the part-paid October row and the November rows land in different buckets, while the January 2027 row is shown as not yet due and kept out of due-to-date totals. Unit 2 overpaid, and that $100.00 is reported as tenant credit rather than netted against another tenant's arrears.</p>
+<h3>Leases, vacancy and expenses</h3>
+<div class="wrap"><table><thead><tr><th>Unit</th><th>Lease status</th><th>Days to end</th></tr></thead><tbody><tr><td>Cedar Court / 1</td><td>Expiring within 90 days</td><td>72</td></tr><tr><td>Cedar Court / 2</td><td>Expired</td><td>-18</td></tr><tr><td>Birch House / Whole</td><td>No lease end recorded</td><td>—</td></tr></tbody></table></div>
+<p>Unit 2's lease had already expired by the as-of date even though rent was still being recorded — exactly the mismatch a rent-only spreadsheet hides. Birch House shows 17 vacant days and $1,206.45 of prorated lost rent (open vacancy, counted to the as-of date). Expenses counted are $450.00; the future-dated insurance row is excluded, so net is collected rent minus expenses to date, not a forecast.</p>
+<h2>How to read your own run</h2>
+<ol><li>Clear the warnings before quoting any total — duplicates inflate, invalid dates vanish.</li>
+<li>Read the aging buckets, not just outstanding rent; old small balances and new large ones need different actions.</li>
+<li>Check credits and expired leases unit by unit; totals can hide both.</li>
+<li>Remember the boundaries: this is arithmetic on rows you supply. It does not verify bank deposits, judge late-fee or eviction rules, or give tax or legal advice.</li></ol>
+<h2>Run it on your own rows</h2>
+<p>The tool runs offline in your browser; your ledger is not uploaded. Free version: <a href="https://preflightlab.gumroad.com/l/bqozfw?utm_source=preflight_lab&utm_medium=sample_audit&utm_campaign=landlord_ledger_sample_20261218">https://preflightlab.gumroad.com/l/bqozfw?utm_source=preflight_lab&utm_medium=sample_audit&utm_campaign=landlord_ledger_sample_20261218</a><br>Full Landlord Rent Ledger &amp; Vacancy Auditor: <a href="https://preflightlab.gumroad.com/l/wvploz?utm_source=preflight_lab&utm_medium=sample_audit&utm_campaign=landlord_ledger_sample_20261218">https://preflightlab.gumroad.com/l/wvploz?utm_source=preflight_lab&utm_medium=sample_audit&utm_campaign=landlord_ledger_sample_20261218</a></p>
+<p><small>AI-assisted page and tool; the sample data is synthetic and all figures above come from executing the tool's own code. No tracking code on this page.</small></p>
+</body></html>

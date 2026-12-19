@@ -1,0 +1,13 @@
+severity,area,code,message
+error,seating,ACCESSIBILITY_MISMATCH,"Guest ""Ruth Ellis"" requires accessible seating, but table ""Birch"" is not accessible."
+error,seating,APART_VIOLATED,"Apart constraint violated: ""Ruth Ellis"" and ""Nia Brooks"" are both seated at table ""Birch""."
+error,seating,CONFIRMED_UNSEATED,"Confirmed guest ""Theo Brooks"" is not assigned to any table."
+error,seating,DECLINED_SEATED,"Declined guest ""Leo Park"" is still assigned to table ""Aster""."
+error,seating,TABLE_OVER_CAPACITY,"Table ""Birch"" is over capacity: 3 seated (confirmed + pending) exceeds capacity of 2 by 1."
+error,seating,TOGETHER_VIOLATED,"Together constraint violated: ""Maya Chen"" (table ""Aster"") and ""Theo Brooks"" (unseated) must be seated at the same table."
+error,seating,UNKNOWN_TABLE,"Guest ""Ben Ruiz"" is assigned to unknown table ""Table X""."
+error,timeline,LOCATION_OVERLAP,"Location ""Hall"" has overlapping events: ""Room setup"" (09:00-10:30) and ""Flowers"" (10:15-11:15)."
+error,payments,PAYMENT_OVERDUE,"Payment to ""Fictional Caterer"" is overdue by 6 day(s): $2,400.00 was due 2027-04-25."
+error,payments,PAYMENT_OVERPAID,"Vendor ""Fictional Bakery"" is overpaid by $50.00 (paid $550.00 vs total $500.00)."
+error,payments,PAYMENT_STATUS_MISMATCH,"Vendor ""Fictional Band"" is marked ""paid"" but still has $800.00 remaining."
+warning,seating,PENDING_SEATED,"Pending guest ""Ivy Park"" is assigned to table ""Cedar"" before RSVP confirmation."
